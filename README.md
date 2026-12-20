@@ -2,9 +2,9 @@
 
 An end-to-end machine learning platform for demand forecasting and intelligent inventory optimization.
 
-**Status · Phase 2 — Data Acquisition and Data Engineering (in progress)**
+**Status · Phase 3 — Exploratory Data Analysis (in progress)**
 
-The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phase 2 awaits approval. Forecasts, replenishment, the API, dashboard and deployment remain future work.
+The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phase 2 was approved and merged. Forecasts, replenishment, the API, dashboard and deployment remain future work.
 
 [Dataset comparison](docs/datasets.md) · [Data contract](docs/data-contract.md) · [Pipeline guide](docs/data-pipeline.md)
 
