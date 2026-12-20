@@ -1,6 +1,6 @@
 # SmartSupply AI development roadmap
 
-Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 closed with [PR #1](https://github.com/migueeltort/SmartSupply-AI/pull/1) at `bc803dd`. See the [full audit](docs/phase-2-audit.md). Phase 3 is in progress under the [temporal protocol](docs/temporal-protocol.md). Phases 4–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
+Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 closed with [PR #1](https://github.com/migueeltort/SmartSupply-AI/pull/1) at `bc803dd`. See the [full audit](docs/phase-2-audit.md). Phase 3 closed with [PR #2](https://github.com/migueeltort/SmartSupply-AI/pull/2) at `e71786b`. Phase 4 is in progress under the [temporal protocol](docs/temporal-protocol.md). Phases 5–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
 
 ## Phase 1: Project Foundation
 
