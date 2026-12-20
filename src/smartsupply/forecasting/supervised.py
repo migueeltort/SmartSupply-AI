@@ -13,6 +13,7 @@ from .baselines import HORIZON
 from .features import features
 from .series import DAY, ORIGINS, Panel
 
+INNER = (date(2011, 8, 11), date(2011, 8, 18), date(2011, 9, 8))
 WEEK = HORIZON * DAY
 FIRST = START + ((ORIGINS[0] - START).days % HORIZON) * DAY
 
@@ -25,7 +26,7 @@ class Fold:
     excluded_weeks: tuple[str, ...]
 
     def validate(self) -> None:
-        if self.origin not in ORIGINS or self.current.empty or self.train.empty:
+        if self.origin not in INNER + ORIGINS or self.current.empty or self.train.empty:
             raise ValueError("Missing or invalid forecast panel")
         for frame in (self.train, self.current):
             if frame.duplicated(["forecast_origin", "product_id"]).any() or any(
@@ -51,12 +52,25 @@ def folds(
 ) -> Iterator[Fold]:
     if until not in ORIGINS:
         raise ValueError("Origin outside validation")
+    yield from scheduled_folds(
+        panel, (until,) if single else tuple(t for t in ORIGINS if t <= until)
+    )
+
+
+def scheduled_folds(panel: Panel, schedule: tuple[date, ...]) -> Iterator[Fold]:
+    if (
+        not schedule
+        or tuple(sorted(set(schedule))) != schedule
+        or any(t not in INNER + ORIGINS for t in schedule)
+    ):
+        raise ValueError("Invalid development schedule")
+    until = schedule[-1]
     history: list[pd.DataFrame] = []
     excluded: list[str] = []
     origin = FIRST
     while origin <= until:
         current = features(panel, origin)
-        if origin in ORIGINS and (not single or origin == until):
+        if origin in schedule:
             if not history:
                 raise ValueError("No complete training weeks")
             yield Fold(

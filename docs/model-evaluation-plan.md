@@ -1,6 +1,6 @@
 # Phase 6A · Model evaluation plan
 
-**Design only.** Execution requires separate Phase 6B approval. The [temporal protocol](temporal-protocol.md) remains in force. No final outcomes informed this plan.
+**Infrastructure implemented.** A real development run requires separate approval. The [temporal protocol](temporal-protocol.md) remains in force. No final outcomes informed this plan.
 
 ## Decision and evidence
 
@@ -69,3 +69,15 @@ Publish the observed paired differences even if unfavorable, per-week metrics, c
 ## Deep learning decision
 
 Defer PyTorch and LSTMs. The first fit has only 34 usable weekly origins despite many product rows. Eight development weeks and small, uneven gains give little support for extra training cost. Reconsider only with longer histories, a specific sequential signal missed by tabular models, an independent evaluation period and a separate compute budget.
+
+## Development CLI
+
+From the repository root with the Phase 5 environment active, preview the fixed schedule without opening any data. Only the second command performs fits. Use it once after authorization. The third command verifies saved artifact hashes and prints the selection without refitting.
+
+```sh
+scripts/ml-python -m smartsupply.forecasting.experiment plan
+scripts/ml-python -m smartsupply.forecasting.experiment run
+scripts/ml-python -m smartsupply.forecasting.experiment results
+```
+
+The runner accepts only the pinned development prefix and fixed schedules. It has no final evaluation command. Under the ignored `data/evaluation/` directory, `fits.json` logs attempts, settings, label cutoffs and timings. `search.json` records inner scores and locked specifications. `predictions.csv` shares a single label and key across all four forecast columns. `results.json` records the checks, metrics, environment and hashes. An existing output directory blocks repeat execution, including after an interruption. Inspect the ledger and account for attempted fits before any recovery. Never restart to obtain a better result.
