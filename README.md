@@ -2,9 +2,9 @@
 
 An end-to-end machine learning platform for demand forecasting and intelligent inventory optimization.
 
-**Status · Phase 5 — Machine Learning Forecasting (environment preparation)**
+**Status · Phase 5 — Machine Learning Forecasting (pending review)**
 
-The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phases 1–4 have been approved. [Explore the training data](docs/exploratory-data-analysis.md) or open the [notebook](notebooks/03_exploratory_data_analysis.ipynb). [Phase 4](https://github.com/migueeltort/SmartSupply-AI/pull/3) established the [weekly baselines](docs/baseline-forecasting.md). Phase 5 will compare supervised models on the same 30,266 product-weeks.
+The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phases 1–4 have been approved. [Explore the training data](docs/exploratory-data-analysis.md) or open the [notebook](notebooks/03_exploratory_data_analysis.ipynb). [Phase 4](https://github.com/migueeltort/SmartSupply-AI/pull/3) established the [weekly baselines](docs/baseline-forecasting.md). [Phase 5](docs/machine-learning-forecasting.md) compares four supervised models on the same 30,266 product-weeks.
 
 [Dataset comparison](docs/datasets.md) · [Data contract](docs/data-contract.md) · [Pipeline guide](docs/data-pipeline.md)
 
@@ -34,7 +34,7 @@ A modular monolith will keep business logic in one Python package. A future API 
 | Foundation | Python 3.12, venv, pip, setuptools, type annotations, Pytest, Ruff configuration and GitHub Actions workflow |
 | Data pipeline | Python CSV and XML readers, temporary SQLite storage, SHA-256 snapshots and JSON reports |
 | Exploration and weekly baselines | Python standard library, deterministic CSV and JSON reports, SVG charts |
-| Machine learning (planned) | Pandas, NumPy, scikit-learn and XGBoost. PyTorch requires evidence of added value. |
+| Machine learning | NumPy, pandas, scikit-learn, XGBoost on CPU and optional local Joblib exports |
 | Product (planned) | PostgreSQL, SQLAlchemy, FastAPI, React and TypeScript |
 | Delivery (planned) | Docker, Compose, CI/CD and a cost-reviewed AWS deployment |
 
@@ -43,7 +43,7 @@ A modular monolith will keep business logic in one Python package. A future API 
 | Path | Purpose |
 | --- | --- |
 | `src/smartsupply/` | Installable Python package and command entry point |
-| `tests/` | Installed-package and data pipeline tests |
+| `tests/` | Offline package, data, temporal isolation and model tests |
 | `.github/workflows/` | Python check workflow |
 | `docs/` | Architecture and technical decisions |
 | `data/`, `notebooks/`, `scripts/` | Local data policy, exploration rules and automation conventions |
@@ -58,13 +58,13 @@ Use Git and CPython 3.12 with pip. Open the repository root in a POSIX shell. Th
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
+python -m pip install --only-binary=:all: -r requirements-dev.txt -r requirements-ml.txt
 python -m pip install --no-build-isolation -e .
 python -m pip check
 python -m smartsupply --version
 ```
 
-On Windows use `py -3.12 -m venv .venv` and `.venv\Scripts\Activate.ps1` in PowerShell. The development requirements include the pinned build backend and test dependencies from `requirements-test.txt`. For a test-only environment substitute that file in the install command. Ruff requires the full development installation.
+On Windows use `py -3.12 -m venv .venv` and `.venv\Scripts\Activate.ps1` in PowerShell. The development requirements include the pinned build backend and test dependencies from `requirements-test.txt`. The full test suite also needs the ML requirements. The ingestion and baseline commands can run without the ML libraries.
 
 ## Prepare sales data
 
@@ -107,6 +107,21 @@ The [validation report](docs/baseline-forecasting.md) recommends a 28-day moving
 
 ![Weekly baseline errors](docs/baselines/errors.svg)
 
+## Compare supervised forecasts
+
+[Read the validation study](docs/machine-learning-forecasting.md) or inspect the [paired metrics](docs/ml/metrics.json). XGBoost reduced MAE by 1.23% versus MA28. MA28 was closer in 21,383 cases, and Ridge had the lowest RMSE. The four reserved weeks remain untouched.
+
+![Weekly errors on identical product panels](docs/ml/errors.svg)
+
+On Intel macOS, use the repository launcher to supply the scikit-learn wheel's OpenMP runtime to XGBoost. It only changes the child process. See the [offline setup and commands](docs/machine-learning-forecasting.md#reproduce-locally). On Linux or Windows, use `python` in place of `scripts/ml-python`.
+
+```sh
+scripts/ml-python -m smartsupply.forecasting ml backtest
+scripts/ml-python -m smartsupply.forecasting ml scores
+scripts/ml-python -m smartsupply.forecasting ml inspect --product 23166
+scripts/ml-python -m smartsupply.forecasting ml report --output data/ml/reproduced
+```
+
 ## Testing
 
 Run these checks at the repository root with the virtual environment active.
@@ -114,10 +129,10 @@ Run these checks at the repository root with the virtual environment active.
 ```sh
 python -m ruff check .
 python -m ruff format --check .
-python -m pytest -q
+scripts/ml-python -m pytest -q
 ```
 
-Tests launch the installed package in an isolated interpreter from a temporary directory. They cover the original CLI, ingestion, malformed sources, chronology, duplicate handling, zero sales, missing observations, checksums and repeat runs. CI uses synthetic fixtures and requires no dataset download. The [CI definition](.github/workflows/ci.yml) runs the checks on pull requests targeting main and pushes to main. It has no deployment step.
+Tests launch the installed package in an isolated interpreter from a temporary directory. They cover the original CLI, ingestion, malformed sources, chronology, duplicate handling, zero sales, missing observations, checksums, supervised model fits, shared panels and repeat runs. CI uses synthetic fixtures and requires no dataset download. The [CI definition](.github/workflows/ci.yml) runs the checks on pull requests targeting main and pushes to main. It has no deployment step.
 
 ## Development roadmap
 
