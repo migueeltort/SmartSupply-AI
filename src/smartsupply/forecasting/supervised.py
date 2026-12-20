@@ -1,0 +1,76 @@
+"""Advance by seven closed days. Release outcomes only after their horizon."""
+
+from collections.abc import Iterator
+from dataclasses import dataclass
+from datetime import date
+
+import pandas as pd
+
+from smartsupply.eda.protocol import START
+
+from .backtesting import weekly_labels
+from .baselines import HORIZON
+from .features import features
+from .series import DAY, ORIGINS, Panel
+
+WEEK = HORIZON * DAY
+FIRST = START + ((ORIGINS[0] - START).days % HORIZON) * DAY
+
+
+@dataclass(frozen=True)
+class Fold:
+    origin: date
+    train: pd.DataFrame
+    current: pd.DataFrame
+    excluded_weeks: tuple[str, ...]
+
+    def validate(self) -> None:
+        if self.origin not in ORIGINS or self.current.empty or self.train.empty:
+            raise ValueError("Missing or invalid forecast panel")
+        for frame in (self.train, self.current):
+            if frame.duplicated(["forecast_origin", "product_id"]).any() or any(
+                t.weekday() != 3 or t < START or start != t + DAY or end != t + WEEK
+                for t, start, end in frame[
+                    ["forecast_origin", "target_start", "target_end"]
+                ]
+                .drop_duplicates()
+                .itertuples(index=False, name=None)
+            ):
+                raise ValueError("Invalid origin or horizon keys")
+        if (
+            self.train.target_end.max() > self.origin
+            or (self.train.age < HORIZON).any()
+            or not self.current.forecast_origin.eq(self.origin).all()
+            or "actual_units" in self.current
+        ):
+            raise ValueError("Incomplete label or invalid as-of split")
+
+
+def folds(
+    panel: Panel, until: date = ORIGINS[-1], *, single: bool = False
+) -> Iterator[Fold]:
+    if until not in ORIGINS:
+        raise ValueError("Origin outside validation")
+    history: list[pd.DataFrame] = []
+    excluded: list[str] = []
+    origin = FIRST
+    while origin <= until:
+        current = features(panel, origin)
+        if origin in ORIGINS and (not single or origin == until):
+            if not history:
+                raise ValueError("No complete training weeks")
+            yield Fold(
+                origin, pd.concat(history, ignore_index=True), current, tuple(excluded)
+            )
+        if origin == until:
+            break
+        # The next fit is at least one full week later.
+        actual, missing = weekly_labels(panel, origin)
+        if missing:
+            excluded.append(origin.isoformat())
+        elif not current.empty:
+            labeled = current.loc[current.age >= HORIZON].copy()
+            if not labeled.empty:
+                labeled["actual_units"] = [actual[k] for k in labeled.product_id]
+                history.append(labeled)
+        origin += WEEK

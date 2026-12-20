@@ -16,4 +16,8 @@ if [[ $(uname -s) == Darwin && $(uname -m) == x86_64 ]]; then
     export DYLD_LIBRARY_PATH="$libs${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
 fi
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+if [[ -d "$root/.git" || -f "$root/.git" ]]; then
+    SMARTSUPPLY_REVISION=$(git -C "$root" rev-parse HEAD)
+    export SMARTSUPPLY_REVISION
+fi
 exec "$venv/bin/python" "$@"

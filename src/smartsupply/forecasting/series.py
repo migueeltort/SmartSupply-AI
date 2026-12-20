@@ -44,6 +44,13 @@ def load(root: Path, stop: date = FINAL) -> Panel:
 def known(panel: Panel, origin: date) -> dict[str, Series]:
     if origin not in ORIGINS:
         raise ValueError("Only the eight approved validation origins are allowed")
+    return history_through(panel, origin)
+
+
+def history_through(panel: Panel, origin: date) -> dict[str, Series]:
+    """Include only observations available by the specified close."""
+    if not START <= origin <= ORIGINS[-1]:
+        raise ValueError("Origin outside development history")
     series: dict[str, Series] = defaultdict(list)
     for i in range((origin - START).days + 1):
         day = START + i * DAY
@@ -95,9 +102,7 @@ def regularize(series: Series, origin: date, gaps: list[date], sku: str) -> Regu
     if not series or series[-1][0] > origin or origin not in ORIGINS:
         raise ValueError("Invalid history for this origin")
     start = series[0][0]
-    values = [0] * ((origin - start).days + 1)
-    for day, n in series:
-        values[(day - start).days] = n
+    values = calendar_values(series, origin)
     imputed = values.copy()
     for day in gaps:
         offset = (day - start).days
@@ -111,3 +116,14 @@ def regularize(series: Series, origin: date, gaps: list[date], sku: str) -> Regu
         if adjusted[offset] >= 74215:
             adjusted[offset] -= 74215
     return Regular(tuple(values), tuple(imputed), tuple(adjusted))
+
+
+def calendar_values(series: Series, origin: date) -> list[int]:
+    """Phase 4 calendar convention, shared with historical supervised rows."""
+    if not series or series[-1][0] > origin:
+        raise ValueError("Expected a nonempty closed history")
+    start = series[0][0]
+    values = [0] * ((origin - start).days + 1)
+    for day, n in series:
+        values[(day - start).days] = n
+    return values
