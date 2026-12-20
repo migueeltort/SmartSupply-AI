@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="528" viewBox="0 0 920 528" font-family="Arial, Helvetica, sans-serif">
+<title>Monthly gross sales</title>
+<desc>All observed dates • September ends on the 15th</desc>
+<rect width="100%" height="100%" fill="white"/>
+<rect width="8" height="83" fill="#00796f"/>
+<text x="32.0" y="38.0" text-anchor="start" fill="#183349" font-size="26" font-weight="700">Monthly gross sales</text>
+<text x="32.0" y="68.0" text-anchor="start" fill="#4d657b" font-size="16" font-weight="400">All observed dates • September ends on the 15th</text>
+<text x="180.0" y="110.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">2010-12</text>
+<rect x="198" y="95" width="590" height="20" rx="3" fill="#f2f6f8"/>
+<rect x="198" y="95" width="501.93" height="20" rx="3" fill="#00796f"/>
+<text x="880.0" y="110.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">360,598</text>
+<text x="180.0" y="146.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">2011-01</text>
+<rect x="198" y="131" width="590" height="20" rx="3" fill="#f2f6f8"/>
+<rect x="198" y="131" width="550.74" height="20" rx="3" fill="#00796f"/>
+<text x="880.0" y="146.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">395,667</text>
+<text x="180.0" y="182.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">2011-02</text>
+<rect x="198" y="167" width="590" height="20" rx="3" fill="#f2f6f8"/>
+<rect x="198" y="167" width="397.76" height="20" rx="3" fill="#00796f"/>
+<text x="880.0" y="182.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">285,762</text>
+<text x="180.0" y="218.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">2011-03</text>
+<rect x="198" y="203" width="590" height="20" rx="3" fill="#f2f6f8"/>
+<rect x="198" y="203" width="532.51" height="20" rx="3" fill="#00796f"/>
+<text x="880.0" y="218.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">382,568</text>
+<text x="180.0" y="254.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">2011-04</text>
+<rect x="198" y="239" width="590" height="20" rx="3" fill="#f2f6f8"/>
+<rect x="198" y="239" width="432.90" height="20" rx="3" fill="#00796f"/>
+<text x="880.0" y="254.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">311,008</text>
+<text x="180.0" y="290.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">2011-05</text>
+<rect x="198" y="275" width="590" height="20" rx="3" fill="#f2f6f8"/>
+<rect x="198" y="275" width="553.33" height="20" rx="3" fill="#00796f"/>
+<text x="880.0" y="290.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">397,525</text>
+<text x="180.0" y="326.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">2011-06</text>
+<rect x="198" y="311" width="590" height="20" rx="3" fill="#f2f6f8"/>
+<rect x="198" y="311" width="547.36" height="20" rx="3" fill="#00796f"/>
+<text x="880.0" y="326.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">393,236</text>
+<text x="180.0" y="362.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">2011-07</text>
+<rect x="198" y="347" width="590" height="20" rx="3" fill="#f2f6f8"/>
+<rect x="198" y="347" width="563.79" height="20" rx="3" fill="#00796f"/>
+<text x="880.0" y="362.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">405,043</text>
+<text x="180.0" y="398.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">2011-08</text>
+<rect x="198" y="383" width="590" height="20" rx="3" fill="#f2f6f8"/>
+<rect x="198" y="383" width="590.00" height="20" rx="3" fill="#315889"/>
+<text x="880.0" y="398.0" text-anchor="end" fill="#315889" font-size="16" font-weight="600">423,872</text>
+<text x="180.0" y="434.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">2011-09</text>
+<rect x="198" y="419" width="590" height="20" rx="3" fill="#f2f6f8"/>
+<rect x="198" y="419" width="369.33" height="20" rx="3" fill="#00796f"/>
+<text x="880.0" y="434.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">265,338</text>
+<text x="460.0" y="489.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="600">Gross units</text>
+<text x="32.0" y="516.0" text-anchor="start" fill="#4d657b" font-size="12" font-weight="400">UCI ONLINE RETAIL  /  TRAINING ONLY  •  01 DEC 2010 – 15 SEP 2011</text>
+<text x="890.0" y="516.0" text-anchor="end" fill="#00796f" font-size="12" font-weight="700">SMARTSUPPLY AI</text>
+</svg>
