@@ -2,7 +2,7 @@
 
 An end-to-end machine learning platform for demand forecasting and intelligent inventory optimization.
 
-**Status · Phase 1 — Project Foundation (in progress)**
+**Status · Phase 1 — Project Foundation (complete)**
 
 The installable Python package currently exposes help and version information. The repository includes smoke tests, a CI workflow definition and a development plan. Data ingestion, forecasting, replenishment, the API, the dashboard and deployment are all future work.
 
