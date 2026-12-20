@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smartsupply-ai"
+version = "0.1.0.dev0"
+description = "An end-to-end machine learning platform for demand forecasting and intelligent inventory optimization."
+readme = "README.md"
+authors = [{ name = "Miguel Tort Soler" }]
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers --import-mode=importlib"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ANN", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]

@@ -1,0 +1,47 @@
+# Architecture decisions
+
+## One application, explicit boundaries
+
+The only executable today is the package information command. The diagram describes the target design. Arrows show calls or data flow. Each Python box belongs to the same application and release.
+
+```mermaid
+flowchart LR
+    Web[React dashboard] --> HTTP[FastAPI adapter]
+    HTTP --> Cases[Application use cases]
+    Batch[Batch commands] --> Cases
+    Cases --> Data[Data validation and preparation]
+    Cases --> Forecast[Training, backtesting and prediction]
+    Cases --> Stock[Inventory policies]
+    Cases --> Storage[Persistence adapter]
+    Storage --> DB[(PostgreSQL)]
+```
+
+Keep a single composition point for wiring dependencies. Batch jobs can run separately from request handling with the same package and environment. Serve persisted forecast runs by default so reads do not trigger retraining. Consider a service split only after measuring an independent scaling or reliability requirement.
+
+## Module ownership as features arrive
+
+| Under `src/smartsupply/` | Responsibility | Boundary |
+| --- | --- | --- |
+| `data/` | Parse, validate and normalize inputs | Preserve source identity, event time and availability time. Never silently fill unknown sales with zero. |
+| `forecasting/` | Share feature logic between fitting and prediction. Own evaluation and temporal folds. | Accept explicit cutoffs, horizons and versioned inputs. Return forecasts independently of HTTP or SQL. |
+| `inventory/` | Translate dated demand forecasts and inventory position into decisions | Take forecasts as values. Know nothing about model classes. |
+| `application/` | Coordinate imports, experiments, predictions and replenishment | Pass typed inputs between modules and define storage needs as they emerge. |
+| `persistence/` | SQLAlchemy mappings, transactions and queries | Keep ORM objects inside the adapter. Enforce uniqueness and referential integrity in PostgreSQL. |
+| `api/` | Validate requests and serialize results | Call application use cases. Keep HTTP errors out of the domain. |
+
+The Python package is the backend. A second top-level backend tree would duplicate ownership and complicate imports. Create a module when it has behavior to test. No empty packages, service broker, feature store or orchestration platform are needed today.
+
+## Decision trace and evaluation
+
+A future run should identify its dataset fingerprint, code revision, environment, seed, parameters, forecast origin, horizon and product keys. Track the location dimension only if the source supports it. Record units and time zone. Store observations and predictions separately so actuals can arrive later without overwriting forecasts.
+
+At each origin, restrict input to records actually available then. Fit transforms inside the training fold. Only known future covariates may cross the origin. Reserve a final time window for one evaluation of the selected approach. Compare models on matching products, dates and horizons. Include error slices and the behavior of intermittent series.
+
+Inventory decisions also require stock on hand, pending deliveries, lead times and a service objective. If unavailable, label scenario assumptions and simulate them separately from observed sales. Evaluate lost units and holding exposure alongside forecast error. A lower error alone does not establish a better ordering policy.
+
+## Technology choices
+
+- **Python 3.12, pip and setuptools** give one installable package with pinned development dependencies. A single supported Python minor keeps local and CI checks comparable. Ruff enforces annotation presence. It does not prove type correctness.
+- **Pandas and NumPy** suit an initial in-memory dataset. Measure memory use before adopting distributed processing. Start with naive forecasts, then scikit-learn and XGBoost for tabular lag features. Consider PyTorch only if time-based validation shows a useful gain relative to compute, latency and maintenance.
+- **PostgreSQL and SQLAlchemy** will support consistent inventory records and analytical queries. Use FastAPI for typed HTTP contracts and OpenAPI. React with TypeScript will consume those contracts when stable.
+- **GitHub Actions** starts with read-only checks. Defer Docker and Compose until there are multiple runtime dependencies. Choose AWS services only after specifying load, budget, identity boundaries and teardown. No resources are provisioned by this design.
