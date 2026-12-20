@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" font-family="Arial, Helvetica, sans-serif">
+<title>Distribution of absolute errors</title>
+<desc>Percent of scored product-weeks • Unit bins include the lower bound</desc>
+<rect width="100%" height="100%" fill="white"/>
+<rect width="8" height="83" fill="#00796f"/>
+<text x="32.0" y="38.0" text-anchor="start" fill="#183349" font-size="26" font-weight="700">Distribution of absolute errors</text>
+<text x="32.0" y="68.0" text-anchor="start" fill="#4d657b" font-size="16" font-weight="400">Percent of scored product-weeks • Unit bins include the lower bound</text>
+<text x="189.8" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">&lt;1</text>
+<text x="283.2" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">1–5</text>
+<text x="376.8" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">5–10</text>
+<text x="470.2" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">10–25</text>
+<text x="563.8" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">25–50</text>
+<text x="657.2" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">50–100</text>
+<text x="750.8" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">100–500</text>
+<text x="844.2" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">≥500</text>
+<text x="128.0" y="147.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Naive</text>
+<rect x="143.00" y="124" width="90.50" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="189.8" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">40.98</text>
+<rect x="236.50" y="124" width="90.50" height="35" rx="4" fill="#315889" opacity="0.463"/>
+<text x="283.2" y="147.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">12.78</text>
+<rect x="330.00" y="124" width="90.50" height="35" rx="4" fill="#315889" opacity="0.442"/>
+<text x="376.8" y="147.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">7.20</text>
+<rect x="423.50" y="124" width="90.50" height="35" rx="4" fill="#315889" opacity="0.644"/>
+<text x="470.2" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">11.34</text>
+<rect x="517.00" y="124" width="90.50" height="35" rx="4" fill="#315889" opacity="0.734"/>
+<text x="563.8" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">8.25</text>
+<rect x="610.50" y="124" width="90.50" height="35" rx="4" fill="#315889" opacity="0.902"/>
+<text x="657.2" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">7.63</text>
+<rect x="704.00" y="124" width="90.50" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="750.8" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">9.93</text>
+<rect x="797.50" y="124" width="90.50" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="844.2" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">1.89</text>
+<text x="128.0" y="185.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Seasonal</text>
+<rect x="143.00" y="162" width="90.50" height="35" rx="4" fill="#315889" opacity="0.838"/>
+<text x="189.8" y="185.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">37.06</text>
+<rect x="236.50" y="162" width="90.50" height="35" rx="4" fill="#315889" opacity="0.641"/>
+<text x="283.2" y="185.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">18.45</text>
+<rect x="330.00" y="162" width="90.50" height="35" rx="4" fill="#315889" opacity="0.510"/>
+<text x="376.8" y="185.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">8.49</text>
+<rect x="423.50" y="162" width="90.50" height="35" rx="4" fill="#315889" opacity="0.746"/>
+<text x="470.2" y="185.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">13.31</text>
+<rect x="517.00" y="162" width="90.50" height="35" rx="4" fill="#315889" opacity="0.740"/>
+<text x="563.8" y="185.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">8.33</text>
+<rect x="610.50" y="162" width="90.50" height="35" rx="4" fill="#315889" opacity="0.786"/>
+<text x="657.2" y="185.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">6.58</text>
+<rect x="704.00" y="162" width="90.50" height="35" rx="4" fill="#315889" opacity="0.664"/>
+<text x="750.8" y="185.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">6.98</text>
+<rect x="797.50" y="162" width="90.50" height="35" rx="4" fill="#315889" opacity="0.426"/>
+<text x="844.2" y="185.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">0.80</text>
+<text x="128.0" y="223.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">MA14</text>
+<rect x="143.00" y="200" width="90.50" height="35" rx="4" fill="#315889" opacity="0.838"/>
+<text x="189.8" y="223.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">37.06</text>
+<rect x="236.50" y="200" width="90.50" height="35" rx="4" fill="#315889" opacity="0.640"/>
+<text x="283.2" y="223.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">18.41</text>
+<rect x="330.00" y="200" width="90.50" height="35" rx="4" fill="#315889" opacity="0.569"/>
+<text x="376.8" y="223.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">9.60</text>
+<rect x="423.50" y="200" width="90.50" height="35" rx="4" fill="#315889" opacity="0.725"/>
+<text x="470.2" y="223.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">12.90</text>
+<rect x="517.00" y="200" width="90.50" height="35" rx="4" fill="#315889" opacity="0.741"/>
+<text x="563.8" y="223.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">8.34</text>
+<rect x="610.50" y="200" width="90.50" height="35" rx="4" fill="#315889" opacity="0.795"/>
+<text x="657.2" y="223.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">6.66</text>
+<rect x="704.00" y="200" width="90.50" height="35" rx="4" fill="#315889" opacity="0.615"/>
+<text x="750.8" y="223.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">6.41</text>
+<rect x="797.50" y="200" width="90.50" height="35" rx="4" fill="#315889" opacity="0.343"/>
+<text x="844.2" y="223.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">0.62</text>
+<text x="128.0" y="261.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">MA28</text>
+<rect x="143.00" y="238" width="90.50" height="35" rx="4" fill="#315889" opacity="0.826"/>
+<text x="189.8" y="261.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">36.51</text>
+<rect x="236.50" y="238" width="90.50" height="35" rx="4" fill="#315889" opacity="0.666"/>
+<text x="283.2" y="261.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">19.23</text>
+<rect x="330.00" y="238" width="90.50" height="35" rx="4" fill="#315889" opacity="0.569"/>
+<text x="376.8" y="261.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">9.61</text>
+<rect x="423.50" y="238" width="90.50" height="35" rx="4" fill="#315889" opacity="0.708"/>
+<text x="470.2" y="261.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">12.57</text>
+<rect x="517.00" y="238" width="90.50" height="35" rx="4" fill="#315889" opacity="0.757"/>
+<text x="563.8" y="261.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">8.54</text>
+<rect x="610.50" y="238" width="90.50" height="35" rx="4" fill="#315889" opacity="0.794"/>
+<text x="657.2" y="261.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">6.65</text>
+<rect x="704.00" y="238" width="90.50" height="35" rx="4" fill="#315889" opacity="0.613"/>
+<text x="750.8" y="261.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">6.39</text>
+<rect x="797.50" y="238" width="90.50" height="35" rx="4" fill="#315889" opacity="0.290"/>
+<text x="844.2" y="261.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">0.51</text>
+<text x="128.0" y="299.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Mean</text>
+<rect x="143.00" y="276" width="90.50" height="35" rx="4" fill="#315889" opacity="0.580"/>
+<text x="189.8" y="299.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">24.77</text>
+<rect x="236.50" y="276" width="90.50" height="35" rx="4" fill="#315889" opacity="0.793"/>
+<text x="283.2" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">23.26</text>
+<rect x="330.00" y="276" width="90.50" height="35" rx="4" fill="#315889" opacity="0.705"/>
+<text x="376.8" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">12.17</text>
+<rect x="423.50" y="276" width="90.50" height="35" rx="4" fill="#315889" opacity="0.901"/>
+<text x="470.2" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">16.31</text>
+<rect x="517.00" y="276" width="90.50" height="35" rx="4" fill="#315889" opacity="0.857"/>
+<text x="563.8" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">9.76</text>
+<rect x="610.50" y="276" width="90.50" height="35" rx="4" fill="#315889" opacity="0.799"/>
+<text x="657.2" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">6.70</text>
+<rect x="704.00" y="276" width="90.50" height="35" rx="4" fill="#315889" opacity="0.620"/>
+<text x="750.8" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">6.46</text>
+<rect x="797.50" y="276" width="90.50" height="35" rx="4" fill="#315889" opacity="0.318"/>
+<text x="844.2" y="299.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">0.56</text>
+<text x="128.0" y="337.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">SES</text>
+<rect x="143.00" y="314" width="90.50" height="35" rx="4" fill="#315889" opacity="0.856"/>
+<text x="189.8" y="337.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">37.91</text>
+<rect x="236.50" y="314" width="90.50" height="35" rx="4" fill="#315889" opacity="0.616"/>
+<text x="283.2" y="337.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">17.65</text>
+<rect x="330.00" y="314" width="90.50" height="35" rx="4" fill="#315889" opacity="0.562"/>
+<text x="376.8" y="337.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">9.47</text>
+<rect x="423.50" y="314" width="90.50" height="35" rx="4" fill="#315889" opacity="0.719"/>
+<text x="470.2" y="337.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">12.79</text>
+<rect x="517.00" y="314" width="90.50" height="35" rx="4" fill="#315889" opacity="0.733"/>
+<text x="563.8" y="337.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">8.24</text>
+<rect x="610.50" y="314" width="90.50" height="35" rx="4" fill="#315889" opacity="0.814"/>
+<text x="657.2" y="337.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">6.84</text>
+<rect x="704.00" y="314" width="90.50" height="35" rx="4" fill="#315889" opacity="0.618"/>
+<text x="750.8" y="337.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">6.44</text>
+<rect x="797.50" y="314" width="90.50" height="35" rx="4" fill="#315889" opacity="0.361"/>
+<text x="844.2" y="337.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">0.66</text>
+<text x="128.0" y="375.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Croston</text>
+<rect x="143.00" y="352" width="90.50" height="35" rx="4" fill="#315889" opacity="0.361"/>
+<text x="189.8" y="375.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">14.33</text>
+<rect x="236.50" y="352" width="90.50" height="35" rx="4" fill="#315889" opacity="0.901"/>
+<text x="283.2" y="375.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">26.71</text>
+<rect x="330.00" y="352" width="90.50" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="376.8" y="375.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">16.23</text>
+<rect x="423.50" y="352" width="90.50" height="35" rx="4" fill="#315889" opacity="0.918"/>
+<text x="470.2" y="375.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">16.64</text>
+<rect x="517.00" y="352" width="90.50" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="563.8" y="375.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">10.53</text>
+<rect x="610.50" y="352" width="90.50" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="657.2" y="375.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">7.80</text>
+<rect x="704.00" y="352" width="90.50" height="35" rx="4" fill="#315889" opacity="0.669"/>
+<text x="750.8" y="375.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">7.03</text>
+<rect x="797.50" y="352" width="90.50" height="35" rx="4" fill="#315889" opacity="0.388"/>
+<text x="844.2" y="375.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">0.72</text>
+<text x="128.0" y="413.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">SBA</text>
+<rect x="143.00" y="390" width="90.50" height="35" rx="4" fill="#315889" opacity="0.369"/>
+<text x="189.8" y="413.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">14.72</text>
+<rect x="236.50" y="390" width="90.50" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="283.2" y="413.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">27.30</text>
+<rect x="330.00" y="390" width="90.50" height="35" rx="4" fill="#315889" opacity="0.898"/>
+<text x="376.8" y="413.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">15.82</text>
+<rect x="423.50" y="390" width="90.50" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="470.2" y="413.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">16.68</text>
+<rect x="517.00" y="390" width="90.50" height="35" rx="4" fill="#315889" opacity="0.899"/>
+<text x="563.8" y="413.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">10.27</text>
+<rect x="610.50" y="390" width="90.50" height="35" rx="4" fill="#315889" opacity="0.911"/>
+<text x="657.2" y="413.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">7.71</text>
+<rect x="704.00" y="390" width="90.50" height="35" rx="4" fill="#315889" opacity="0.650"/>
+<text x="750.8" y="413.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">6.81</text>
+<rect x="797.50" y="390" width="90.50" height="35" rx="4" fill="#315889" opacity="0.370"/>
+<text x="844.2" y="413.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">0.68</text>
+<text x="460.0" y="461.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="600">Absolute error (units) • Darker means a larger share within each bin</text>
+<text x="32.0" y="488.0" text-anchor="start" fill="#4d657b" font-size="12" font-weight="400">UCI ONLINE RETAIL  /  VALIDATION ONLY  •  16 SEP – 10 NOV 2011</text>
+<text x="890.0" y="488.0" text-anchor="end" fill="#00796f" font-size="12" font-weight="700">SMARTSUPPLY AI</text>
+</svg>

@@ -28,11 +28,12 @@ Phase 1 is complete. [Verified foundation workflow](https://github.com/migueelto
 
 ## Phase 4: Baseline Forecasting
 
-- **Objective** — Establish reference errors for each horizon.
+- **Objective** — Establish reference errors for the approved seven-day horizon.
 - **Tasks** — Implement last-value, seasonal naive and trailing-mean forecasts. Use rolling-origin backtesting with training strictly before each evaluation window. Define short-history fallback and missing-target rules.
 - **Deliverables** — Baseline implementations, fold manifest, dated predictions and metric tests.
 - **Dependencies** — Phase 3 horizon, seasonal periods and split protocol.
 - **Acceptance** — Hand-calculated examples match MAE (mean absolute error), RMSE (root mean squared error) and WAPE (sum of absolute errors divided by sum of absolute actuals, expressed as a percentage). Report WAPE as undefined for zero denominator and include counts. Tests prove training labels were available at each origin and all models score the same eligible rows.
+- **Evidence** — [Validation report](docs/baseline-forecasting.md), [folds and metrics](docs/baselines/metrics.json) and [offline tests](tests/test_forecasting.py). Publication, CI verification and review remain pending.
 
 ## Phase 5: Machine Learning Forecasting
 
