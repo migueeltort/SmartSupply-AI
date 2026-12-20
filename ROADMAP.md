@@ -1,6 +1,6 @@
 # SmartSupply AI development roadmap
 
-Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phases 2–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
+Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 is in progress. Phases 3–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
 
 ## Phase 1: Project Foundation
 

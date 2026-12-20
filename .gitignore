@@ -57,3 +57,13 @@ outputs/
 *.joblib
 *.pt
 *.onnx
+# Raw archives and local pipeline artifacts, including custom data roots
+*.zip
+*.csv.gz
+*.xls
+*.xlsm
+raw/
+processed/
+samples/
+quality.json
+manifest.json

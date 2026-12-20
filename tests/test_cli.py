@@ -35,3 +35,24 @@ def test_rejects_unknown_options(tmp_path: Path) -> None:
     result = run_cli(tmp_path, "--unknown")
     assert result.returncode == 2
     assert "--unknown" in result.stderr
+
+
+def test_data_commands(tmp_path: Path) -> None:
+    source = tmp_path / "synthetic.csv"
+    source.write_text(
+        "InvoiceNo,InvoiceDate,StockCode,Quantity\n"
+        "123456,2011-06-02,12345,0\n"
+        "123457,2011-06-01,12345,4\n"
+    )
+    result = run_cli(tmp_path, "import", "--file", str(source))
+    assert result.returncode == 0, result.stderr
+    sha = result.stdout.strip()
+    assert len(sha) == 64
+    for action in ("validate", "process", "report"):
+        result = run_cli(tmp_path, action, sha)
+        assert result.returncode == 0, result.stderr
+        assert '"processed_rows": 2' in result.stdout
+        assert '"zero_sales_days": 1' in result.stdout
+    bad = run_cli(tmp_path, "import", "--file", "missing.csv")
+    assert bad.returncode == 2 and "missing.csv" in bad.stderr
+    assert "Traceback" not in bad.stderr

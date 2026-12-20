@@ -2,7 +2,7 @@
 
 ## One application, explicit boundaries
 
-The only executable today is the package information command. The diagram describes the target design. Arrows show calls or data flow. Each Python box belongs to the same application and release.
+The CLI now calls the [data pipeline](data-pipeline.md) directly. Snapshot storage, input readers and daily aggregation live under `src/smartsupply/data/`. SQLite is temporary local working storage. PostgreSQL application persistence remains planned. The diagram describes the target design. Arrows show calls or data flow. Each Python box belongs to the same application and release.
 
 ```mermaid
 flowchart LR
