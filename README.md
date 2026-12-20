@@ -2,9 +2,9 @@
 
 An end-to-end machine learning platform for demand forecasting and intelligent inventory optimization.
 
-**Status · Phase 3 — Exploratory Data Analysis (in progress)**
+**Status · Phase 4 — Baseline Forecasting (in progress)**
 
-The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phase 2 was approved and merged. [Explore the training data](docs/exploratory-data-analysis.md) or open the [notebook](notebooks/03_exploratory_data_analysis.ipynb). Forecasts, replenishment, the API, dashboard and deployment remain future work.
+The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phases 2 and 3 were approved and merged. [Explore the training data](docs/exploratory-data-analysis.md) or open the [notebook](notebooks/03_exploratory_data_analysis.ipynb). Phase 4 adds a [weekly baseline comparison](docs/baseline-forecasting.md). Learned models, replenishment, the API, dashboard and deployment remain future work.
 
 [Dataset comparison](docs/datasets.md) · [Data contract](docs/data-contract.md) · [Pipeline guide](docs/data-pipeline.md)
 
@@ -21,7 +21,7 @@ The goal is to make the reasoning behind an order traceable, from the sales reco
 | Question | Planned capability |
 | --- | --- |
 | What happened? | Extend the offline analysis with interactive filtering. |
-| What might sell next? | Generate product forecasts and compare simple baselines and learned models at the same historical cutoffs. |
+| What might sell next? | Compare learned forecasts with the existing baselines at the same historical cutoffs. |
 | What should we order? | Estimate stockout risk and propose order dates and quantities under explicit lead-time and stock assumptions. |
 | How well does it work? | Track forecast errors and inventory KPIs. Expose forecasts through a REST API and a browser dashboard. |
 
@@ -33,7 +33,8 @@ A modular monolith will keep business logic in one Python package. A future API 
 | --- | --- |
 | Foundation | Python 3.12, venv, pip, setuptools, type annotations, Pytest, Ruff configuration and GitHub Actions workflow |
 | Data pipeline | Python CSV and XML readers, temporary SQLite storage, SHA-256 snapshots and JSON reports |
-| Analysis and modeling (planned) | Pandas, NumPy, scikit-learn and XGBoost. PyTorch requires evidence of added value. |
+| Exploration and weekly baselines | Python standard library, deterministic CSV and JSON reports, SVG charts |
+| Machine learning (planned) | Pandas, NumPy, scikit-learn and XGBoost. PyTorch requires evidence of added value. |
 | Product (planned) | PostgreSQL, SQLAlchemy, FastAPI, React and TypeScript |
 | Delivery (planned) | Docker, Compose, CI/CD and a cost-reviewed AWS deployment |
 
@@ -48,7 +49,7 @@ A modular monolith will keep business logic in one Python package. A future API 
 | `data/`, `notebooks/`, `scripts/` | Local data policy, exploration rules and automation conventions |
 | `frontend/`, `infrastructure/` | Design notes for later phases |
 
-Ingestion lives in `src/smartsupply/data/` and descriptive analysis in `src/smartsupply/eda/`. The [roadmap](ROADMAP.md) lists their dependencies.
+Ingestion lives in `src/smartsupply/data/`, descriptive analysis in `src/smartsupply/eda/` and weekly backtesting in `src/smartsupply/forecasting/`. The [roadmap](ROADMAP.md) lists their dependencies.
 
 ## Getting started
 
@@ -91,6 +92,20 @@ python -m smartsupply.eda
 ```
 
 The notebook can also run from the checked-in aggregates without the raw data. The [temporal protocol](docs/temporal-protocol.md) reserves the last four eligible weeks for final evaluation.
+
+## Validate weekly forecasts
+
+With the audited daily-v2 sales file present, compare eight methods on the same eligible products over eight expanding windows.
+
+```sh
+python -m smartsupply.forecasting backtest
+python -m smartsupply.forecasting scores
+python -m smartsupply.forecasting report
+```
+
+The [validation report](docs/baseline-forecasting.md) recommends a 28-day moving average as a reference. It scored 27.97 units MAE and 71.23% WAPE across 30,266 product-weeks. The target is gross recorded orders. Final evaluation remains locked.
+
+![Weekly baseline errors](docs/baselines/errors.svg)
 
 ## Testing
 

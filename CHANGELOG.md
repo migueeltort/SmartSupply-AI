@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Recorded Phase 3 approval and specified the seven-day validation protocol.
+- Added eight distinct baseline forecasts, expanding-window evaluation, product inspection, paired metrics and sensitivity checks for missing records and a training reversal.
+- Added local reproduction instructions, validation aggregates and eight SVG comparisons. Added offline tests for eligibility, temporal isolation, known answers and repeatability.
+
 - Recorded Phase 2 approval and the chronological protocol for Phase 3.
 - Added a daily-v2 analysis command, training-only segmentation, eleven SVG figures, a notebook and a separate integrity audit.
 - Added offline tests for temporal isolation, aggregation, segmentation and repeatable output.

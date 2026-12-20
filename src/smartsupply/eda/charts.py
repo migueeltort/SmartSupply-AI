@@ -38,6 +38,7 @@ def figure(
     content: list[str],
     axis: str,
     height: int = 480,
+    footer: str = "UCI ONLINE RETAIL  /  TRAINING ONLY  •  01 DEC 2010 – 15 SEP 2011",
 ) -> None:
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="920" '
@@ -54,7 +55,7 @@ def figure(
         label(
             32,
             height - 12,
-            "UCI ONLINE RETAIL  /  TRAINING ONLY  •  01 DEC 2010 – 15 SEP 2011",
+            footer,
             12,
             color=MUTED,
         ),

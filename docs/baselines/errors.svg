@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" font-family="Arial, Helvetica, sans-serif">
+<title>Absolute and quadratic errors</title>
+<desc>Lower is better • Each column has its own intensity scale</desc>
+<rect width="100%" height="100%" fill="white"/>
+<rect width="8" height="83" fill="#00796f"/>
+<text x="32.0" y="38.0" text-anchor="start" fill="#183349" font-size="26" font-weight="700">Absolute and quadratic errors</text>
+<text x="32.0" y="68.0" text-anchor="start" fill="#4d657b" font-size="16" font-weight="400">Lower is better • Each column has its own intensity scale</text>
+<text x="267.7" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">MAE</text>
+<text x="517.0" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">RMSE</text>
+<text x="766.3" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">Median SKU MAE</text>
+<text x="128.0" y="147.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Naive</text>
+<rect x="143.00" y="124" width="246.33" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="267.7" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">56.51</text>
+<rect x="392.33" y="124" width="246.33" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="517.0" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">334.91</text>
+<rect x="641.67" y="124" width="246.33" height="35" rx="4" fill="#315889" opacity="0.773"/>
+<text x="766.3" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">8.19</text>
+<text x="128.0" y="185.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Seasonal</text>
+<rect x="143.00" y="162" width="246.33" height="35" rx="4" fill="#315889" opacity="0.545"/>
+<text x="267.7" y="185.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">31.87</text>
+<rect x="392.33" y="162" width="246.33" height="35" rx="4" fill="#315889" opacity="0.373"/>
+<text x="517.0" y="185.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">121.78</text>
+<rect x="641.67" y="162" width="246.33" height="35" rx="4" fill="#315889" opacity="0.582"/>
+<text x="766.3" y="185.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">6.00</text>
+<text x="128.0" y="223.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">MA14</text>
+<rect x="143.00" y="200" width="246.33" height="35" rx="4" fill="#315889" opacity="0.505"/>
+<text x="267.7" y="223.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">29.22</text>
+<rect x="392.33" y="200" width="246.33" height="35" rx="4" fill="#315889" opacity="0.336"/>
+<text x="517.0" y="223.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">107.40</text>
+<rect x="641.67" y="200" width="246.33" height="35" rx="4" fill="#315889" opacity="0.560"/>
+<text x="766.3" y="223.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">5.75</text>
+<text x="128.0" y="261.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">MA28</text>
+<rect x="143.00" y="238" width="246.33" height="35" rx="4" fill="#315889" opacity="0.486"/>
+<text x="267.7" y="261.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">27.97</text>
+<rect x="392.33" y="238" width="246.33" height="35" rx="4" fill="#315889" opacity="0.318"/>
+<text x="517.0" y="261.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">100.63</text>
+<rect x="641.67" y="238" width="246.33" height="35" rx="4" fill="#315889" opacity="0.541"/>
+<text x="766.3" y="261.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">5.53</text>
+<text x="128.0" y="299.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Mean</text>
+<rect x="143.00" y="276" width="246.33" height="35" rx="4" fill="#315889" opacity="0.528"/>
+<text x="267.7" y="299.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">30.72</text>
+<rect x="392.33" y="276" width="246.33" height="35" rx="4" fill="#315889" opacity="0.341"/>
+<text x="517.0" y="299.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">109.56</text>
+<rect x="641.67" y="276" width="246.33" height="35" rx="4" fill="#315889" opacity="0.795"/>
+<text x="766.3" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">8.44</text>
+<text x="128.0" y="337.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">SES</text>
+<rect x="143.00" y="314" width="246.33" height="35" rx="4" fill="#315889" opacity="0.510"/>
+<text x="267.7" y="337.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">29.60</text>
+<rect x="392.33" y="314" width="246.33" height="35" rx="4" fill="#315889" opacity="0.337"/>
+<text x="517.0" y="337.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">107.77</text>
+<rect x="641.67" y="314" width="246.33" height="35" rx="4" fill="#315889" opacity="0.568"/>
+<text x="766.3" y="337.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">5.84</text>
+<text x="128.0" y="375.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Croston</text>
+<rect x="143.00" y="352" width="246.33" height="35" rx="4" fill="#315889" opacity="0.616"/>
+<text x="267.7" y="375.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">36.54</text>
+<rect x="392.33" y="352" width="246.33" height="35" rx="4" fill="#315889" opacity="0.534"/>
+<text x="517.0" y="375.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">184.45</text>
+<rect x="641.67" y="352" width="246.33" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="766.3" y="375.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">9.88</text>
+<text x="128.0" y="413.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">SBA</text>
+<rect x="143.00" y="390" width="246.33" height="35" rx="4" fill="#315889" opacity="0.602"/>
+<text x="267.7" y="413.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">35.59</text>
+<rect x="392.33" y="390" width="246.33" height="35" rx="4" fill="#315889" opacity="0.516"/>
+<text x="517.0" y="413.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">177.73</text>
+<rect x="641.67" y="390" width="246.33" height="35" rx="4" fill="#315889" opacity="0.901"/>
+<text x="766.3" y="413.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">9.66</text>
+<text x="460.0" y="461.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="600">Seven-day error (units) • Darker cells indicate larger values</text>
+<text x="32.0" y="488.0" text-anchor="start" fill="#4d657b" font-size="12" font-weight="400">UCI ONLINE RETAIL  /  VALIDATION ONLY  •  16 SEP – 10 NOV 2011</text>
+<text x="890.0" y="488.0" text-anchor="end" fill="#00796f" font-size="12" font-weight="700">SMARTSUPPLY AI</text>
+</svg>

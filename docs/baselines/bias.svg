@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="503" viewBox="0 0 920 503" font-family="Arial, Helvetica, sans-serif">
+<title>Signed forecast bias</title>
+<desc>Predicted minus recorded units • Zero indicates no average offset</desc>
+<rect width="100%" height="100%" fill="white"/>
+<rect width="8" height="83" fill="#00796f"/>
+<text x="32.0" y="38.0" text-anchor="start" fill="#183349" font-size="26" font-weight="700">Signed forecast bias</text>
+<text x="32.0" y="68.0" text-anchor="start" fill="#4d657b" font-size="16" font-weight="400">Predicted minus recorded units • Zero indicates no average offset</text>
+<text x="130.0" y="129.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">Naive</text>
+<rect x="500.0" y="114" width="300.0" height="21" fill="#c34e24" rx="3"/>
+<text x="810.0" y="130.0" text-anchor="start" fill="#c34e24" font-size="16" font-weight="600">+19.48</text>
+<text x="130.0" y="169.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">Seasonal</text>
+<rect x="488.9" y="154" width="11.1" height="21" fill="#00796f" rx="3"/>
+<text x="478.9" y="170.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">-0.72</text>
+<text x="130.0" y="209.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">MA14</text>
+<rect x="484.2" y="194" width="15.8" height="21" fill="#00796f" rx="3"/>
+<text x="474.2" y="210.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">-1.03</text>
+<text x="130.0" y="249.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">MA28</text>
+<rect x="465.2" y="234" width="34.8" height="21" fill="#00796f" rx="3"/>
+<text x="455.2" y="250.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">-2.26</text>
+<text x="130.0" y="289.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">Mean</text>
+<rect x="396.5" y="274" width="103.5" height="21" fill="#00796f" rx="3"/>
+<text x="386.5" y="290.0" text-anchor="end" fill="#00796f" font-size="16" font-weight="600">-6.72</text>
+<text x="130.0" y="329.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">SES</text>
+<rect x="500.0" y="314" width="25.6" height="21" fill="#c34e24" rx="3"/>
+<text x="535.6" y="330.0" text-anchor="start" fill="#c34e24" font-size="16" font-weight="600">+1.66</text>
+<text x="130.0" y="369.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">Croston</text>
+<rect x="500.0" y="354" width="97.0" height="21" fill="#c34e24" rx="3"/>
+<text x="607.0" y="370.0" text-anchor="start" fill="#c34e24" font-size="16" font-weight="600">+6.30</text>
+<text x="130.0" y="409.0" text-anchor="end" fill="#183349" font-size="16" font-weight="400">SBA</text>
+<rect x="500.0" y="394" width="61.9" height="21" fill="#c34e24" rx="3"/>
+<text x="571.9" y="410.0" text-anchor="start" fill="#c34e24" font-size="16" font-weight="600">+4.02</text>
+<text x="420.0" y="95.0" text-anchor="end" fill="#00796f" font-size="15" font-weight="400">Underforecast</text>
+<text x="580.0" y="95.0" text-anchor="start" fill="#c34e24" font-size="15" font-weight="400">Overforecast</text>
+<path d="M500 105V427" stroke="#4d657b"/>
+<text x="460.0" y="464.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="600">Mean error per product-week (units)</text>
+<text x="32.0" y="491.0" text-anchor="start" fill="#4d657b" font-size="12" font-weight="400">UCI ONLINE RETAIL  /  VALIDATION ONLY  •  16 SEP – 10 NOV 2011</text>
+<text x="890.0" y="491.0" text-anchor="end" fill="#00796f" font-size="12" font-weight="700">SMARTSUPPLY AI</text>
+</svg>
