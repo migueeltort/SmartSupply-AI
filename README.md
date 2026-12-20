@@ -2,9 +2,9 @@
 
 An end-to-end machine learning platform for demand forecasting and intelligent inventory optimization.
 
-**Status · Phase 4 — Baseline Forecasting (in progress)**
+**Status · Phase 5 — Machine Learning Forecasting (environment preparation)**
 
-The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phases 2 and 3 were approved and merged. [Explore the training data](docs/exploratory-data-analysis.md) or open the [notebook](notebooks/03_exploratory_data_analysis.ipynb). Phase 4 adds a [weekly baseline comparison](docs/baseline-forecasting.md). Learned models, replenishment, the API, dashboard and deployment remain future work.
+The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phases 1–4 have been approved. [Explore the training data](docs/exploratory-data-analysis.md) or open the [notebook](notebooks/03_exploratory_data_analysis.ipynb). [Phase 4](https://github.com/migueeltort/SmartSupply-AI/pull/3) established the [weekly baselines](docs/baseline-forecasting.md). Phase 5 will compare supervised models on the same 30,266 product-weeks.
 
 [Dataset comparison](docs/datasets.md) · [Data contract](docs/data-contract.md) · [Pipeline guide](docs/data-pipeline.md)
 
@@ -126,7 +126,7 @@ Tests launch the installed package in an isolated interpreter from a temporary d
 3. **Phases 7–9** — Simulate inventory policies and expose results through the database, API and dashboard.
 4. **Phases 10–13** — Harden, package, deploy with approval and publish reproducible evidence.
 
-See [all 13 phases and acceptance criteria](ROADMAP.md). No performance claims are available yet.
+See [all 13 phases and acceptance criteria](ROADMAP.md). The final four weeks remain reserved for Phase 6.
 
 ## Author
 

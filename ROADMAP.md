@@ -1,6 +1,6 @@
 # SmartSupply AI development roadmap
 
-Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 closed with [PR #1](https://github.com/migueeltort/SmartSupply-AI/pull/1) at `bc803dd`. See the [full audit](docs/phase-2-audit.md). Phase 3 closed with [PR #2](https://github.com/migueeltort/SmartSupply-AI/pull/2) at `e71786b`. Phase 4 is in progress under the [temporal protocol](docs/temporal-protocol.md). Phases 5–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
+Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 closed with [PR #1](https://github.com/migueeltort/SmartSupply-AI/pull/1) at `bc803dd`. See the [full audit](docs/phase-2-audit.md). Phase 3 closed with [PR #2](https://github.com/migueeltort/SmartSupply-AI/pull/2) at `e71786b`. Phase 4 closed with [PR #3](https://github.com/migueeltort/SmartSupply-AI/pull/3) at `646545d`. Phase 5 is in preparation under the [temporal protocol](docs/temporal-protocol.md). Phases 6–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
 
 ## Phase 1: Project Foundation
 
@@ -33,7 +33,7 @@ Phase 1 is complete. [Verified foundation workflow](https://github.com/migueelto
 - **Deliverables** — Baseline implementations, fold manifest, dated predictions and metric tests.
 - **Dependencies** — Phase 3 horizon, seasonal periods and split protocol.
 - **Acceptance** — Hand-calculated examples match MAE (mean absolute error), RMSE (root mean squared error) and WAPE (sum of absolute errors divided by sum of absolute actuals, expressed as a percentage). Report WAPE as undefined for zero denominator and include counts. Tests prove training labels were available at each origin and all models score the same eligible rows.
-- **Evidence** — [Validation report](docs/baseline-forecasting.md), [folds and metrics](docs/baselines/metrics.json) and [offline tests](tests/test_forecasting.py). Publication, CI verification and review remain pending.
+- **Evidence** — [Validation report](docs/baseline-forecasting.md), [folds and metrics](docs/baselines/metrics.json) and [offline tests](tests/test_forecasting.py). The approved comparison covers eight validation weeks and 1,188,551 recorded units across 30,266 eligible product-weeks per model. MA28 and Seasonal are the Phase 5 references.
 
 ## Phase 5: Machine Learning Forecasting
 
