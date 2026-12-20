@@ -2,9 +2,9 @@
 
 An end-to-end machine learning platform for demand forecasting and intelligent inventory optimization.
 
-**Status · Phase 5 — Machine Learning Forecasting (pending review)**
+**Status · Phase 6A — [Model evaluation plan](docs/model-evaluation-plan.md)**
 
-The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phases 1–4 have been approved. [Explore the training data](docs/exploratory-data-analysis.md) or open the [notebook](notebooks/03_exploratory_data_analysis.ipynb). [Phase 4](https://github.com/migueeltort/SmartSupply-AI/pull/3) established the [weekly baselines](docs/baseline-forecasting.md). [Phase 5](docs/machine-learning-forecasting.md) compares four supervised models on the same 30,266 product-weeks.
+The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phases 1–5 have been approved. [Explore the training data](docs/exploratory-data-analysis.md) or open the [notebook](notebooks/03_exploratory_data_analysis.ipynb). [Phase 4](https://github.com/migueeltort/SmartSupply-AI/pull/3) established the [weekly baselines](docs/baseline-forecasting.md). [Phase 5](docs/machine-learning-forecasting.md) compares four supervised models on the same 30,266 product-weeks.
 
 [Dataset comparison](docs/datasets.md) · [Data contract](docs/data-contract.md) · [Pipeline guide](docs/data-pipeline.md)
 

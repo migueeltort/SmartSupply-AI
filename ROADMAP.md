@@ -1,6 +1,6 @@
 # SmartSupply AI development roadmap
 
-Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 closed with [PR #1](https://github.com/migueeltort/SmartSupply-AI/pull/1) at `bc803dd`. See the [full audit](docs/phase-2-audit.md). Phase 3 closed with [PR #2](https://github.com/migueeltort/SmartSupply-AI/pull/2) at `e71786b`. Phase 4 closed with [PR #3](https://github.com/migueeltort/SmartSupply-AI/pull/3) at `646545d`. Phase 5 is implemented locally and pending review under the [temporal protocol](docs/temporal-protocol.md). Phases 6–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
+Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 closed with [PR #1](https://github.com/migueeltort/SmartSupply-AI/pull/1) at `bc803dd`. See the [full audit](docs/phase-2-audit.md). Phase 3 closed with [PR #2](https://github.com/migueeltort/SmartSupply-AI/pull/2) at `e71786b`. Phase 4 closed with [PR #3](https://github.com/migueeltort/SmartSupply-AI/pull/3) at `646545d`. Phase 5 closed with [PR #4](https://github.com/migueeltort/SmartSupply-AI/pull/4) at `5d7d3ba`. Phase 6A covers the [evaluation plan](docs/model-evaluation-plan.md). Phase 6B awaits approval. Phases 7–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
 
 ## Phase 1: Project Foundation
 
@@ -42,7 +42,7 @@ Phase 1 is complete. [Verified foundation workflow](https://github.com/migueelto
 - **Deliverables** — Training and prediction commands, feature definitions, experiment manifests and validation predictions.
 - **Dependencies** — Phase 4 baselines and shared backtesting harness.
 - **Acceptance** — Changing future observations cannot change earlier features or forecasts. Repeated runs reproduce results within a stated tolerance. Candidates and baselines cover identical folds. Any PyTorch trial requires a documented hypothesis and compute budget.
-- **Evidence** — [Study](docs/machine-learning-forecasting.md), [paired metrics](docs/ml/metrics.json), [timing manifest](docs/ml/timing.json) and [offline model tests](tests/test_ml.py). All six methods use the same eight folds. Remote CI and approval are pending.
+- **Evidence** — [Study](docs/machine-learning-forecasting.md), [paired metrics](docs/ml/metrics.json), [timing manifest](docs/ml/timing.json) and [offline model tests](tests/test_ml.py). All six methods use the same eight folds. PR #4 passed CI and was approved and merged.
 
 ## Phase 6: Model Evaluation and Improvement
 

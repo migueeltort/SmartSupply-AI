@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Closed Phase 5 after PR #4 and documented the Phase 6A evaluation design. Optimization and final evaluation remain pending.
+
 - Added 20 origin-bounded features and CPU training for Ridge, Random Forest, histogram gradient boosting and XGBoost. Recorded validation errors, paired differences, fallback counts, feature diagnostics and ten SVG charts.
 - Added the forecasting ML subcommands, optional local model exports, the Intel Mac OpenMP launcher, pinned ML dependencies and Linux CPU workflow installation.
 - Added offline regression tests for label availability, future-data changes, paired evaluation, reproducibility and local persistence.
