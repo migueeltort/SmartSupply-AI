@@ -1,0 +1,19 @@
+#!/bin/bash
+# Keep the loader path local to this process and its children.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+venv=${VIRTUAL_ENV:-"$root/.venv"}
+if [[ ! -x "$venv/bin/python" ]]; then
+    echo "Activate the Python 3.12 project environment first." >&2
+    exit 1
+fi
+if [[ $(uname -s) == Darwin && $(uname -m) == x86_64 ]]; then
+    libs="$venv/lib/python3.12/site-packages/sklearn/.dylibs"
+    if [[ ! -r "$libs/libomp.dylib" ]]; then
+        echo "Missing scikit-learn OpenMP runtime. Install requirements-ml.txt." >&2
+        exit 1
+    fi
+    export DYLD_LIBRARY_PATH="$libs${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+fi
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+exec "$venv/bin/python" "$@"
