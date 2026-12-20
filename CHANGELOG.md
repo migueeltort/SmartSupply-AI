@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Added 20 origin-bounded features and CPU training for Ridge, Random Forest, histogram gradient boosting and XGBoost. Recorded validation errors, paired differences, fallback counts, feature diagnostics and ten SVG charts.
+- Added the forecasting ML subcommands, optional local model exports, the Intel Mac OpenMP launcher, pinned ML dependencies and Linux CPU workflow installation.
+- Added offline regression tests for label availability, future-data changes, paired evaluation, reproducibility and local persistence.
+
+- Recorded Phase 4 approval and the merge of PR #3. Retained MA28 and Seasonal as paired validation references for Phase 5.
+
 - Recorded Phase 3 approval and specified the seven-day validation protocol.
 - Added eight distinct baseline forecasts, expanding-window evaluation, product inspection, paired metrics and sensitivity checks for missing records and a training reversal.
 - Added local reproduction instructions, validation aggregates and eight SVG comparisons. Added offline tests for eligibility, temporal isolation, known answers and repeatability.

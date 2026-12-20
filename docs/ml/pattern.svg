@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="424" viewBox="0 0 920 424" font-family="Arial, Helvetica, sans-serif">
+<title>Error by pattern</title>
+<desc>Initial cohorts • S = stable, V = variable • Dash = zero volume</desc>
+<rect width="100%" height="100%" fill="white"/>
+<rect width="8" height="83" fill="#00796f"/>
+<text x="32.0" y="38.0" text-anchor="start" fill="#183349" font-size="26" font-weight="700">Error by pattern</text>
+<text x="32.0" y="68.0" text-anchor="start" fill="#4d657b" font-size="16" font-weight="400">Initial cohorts • S = stable, V = variable • Dash = zero volume</text>
+<text x="205.3" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">entrant</text>
+<text x="330.0" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">Freq. S</text>
+<text x="454.7" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">Freq. V</text>
+<text x="579.3" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">Sparse S</text>
+<text x="704.0" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">Sparse V</text>
+<text x="828.7" y="110.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="600">Unknown</text>
+<text x="128.0" y="147.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">MA28</text>
+<rect x="143.00" y="124" width="121.67" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="205.3" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">121.87</text>
+<rect x="267.67" y="124" width="121.67" height="35" rx="4" fill="#315889" opacity="0.806"/>
+<text x="330.0" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">59.38</text>
+<rect x="392.33" y="124" width="121.67" height="35" rx="4" fill="#315889" opacity="0.797"/>
+<text x="454.7" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">68.01</text>
+<rect x="517.00" y="124" width="121.67" height="35" rx="4" fill="#315889" opacity="0.686"/>
+<text x="579.3" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">87.77</text>
+<rect x="641.67" y="124" width="121.67" height="35" rx="4" fill="#315889" opacity="0.838"/>
+<text x="704.0" y="147.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">80.94</text>
+<rect x="766.33" y="124" width="121.67" height="35" rx="4" fill="#315889" opacity="0.476"/>
+<text x="828.7" y="147.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">175.83</text>
+<text x="128.0" y="185.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Seasonal</text>
+<rect x="143.00" y="162" width="121.67" height="35" rx="4" fill="#315889" opacity="0.861"/>
+<text x="205.3" y="185.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">113.55</text>
+<rect x="267.67" y="162" width="121.67" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="330.0" y="185.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">68.42</text>
+<rect x="392.33" y="162" width="121.67" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="454.7" y="185.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">79.36</text>
+<rect x="517.00" y="162" width="121.67" height="35" rx="4" fill="#315889" opacity="0.753"/>
+<text x="579.3" y="185.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">97.12</text>
+<rect x="641.67" y="162" width="121.67" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="704.0" y="185.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">89.50</text>
+<rect x="766.33" y="162" width="121.67" height="35" rx="4" fill="#315889" opacity="0.504"/>
+<text x="828.7" y="185.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">187.65</text>
+<text x="128.0" y="223.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Ridge</text>
+<rect x="143.00" y="200" width="121.67" height="35" rx="4" fill="#315889" opacity="0.769"/>
+<text x="205.3" y="223.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">100.48</text>
+<rect x="267.67" y="200" width="121.67" height="35" rx="4" fill="#315889" opacity="0.845"/>
+<text x="330.0" y="223.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">62.47</text>
+<rect x="392.33" y="200" width="121.67" height="35" rx="4" fill="#315889" opacity="0.788"/>
+<text x="454.7" y="223.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">67.14</text>
+<rect x="517.00" y="200" width="121.67" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="579.3" y="223.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">120.60</text>
+<rect x="641.67" y="200" width="121.67" height="35" rx="4" fill="#315889" opacity="0.881"/>
+<text x="704.0" y="223.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">85.43</text>
+<rect x="766.33" y="200" width="121.67" height="35" rx="4" fill="#315889" opacity="0.488"/>
+<text x="828.7" y="223.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="400">181.05</text>
+<text x="128.0" y="261.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Forest</text>
+<rect x="143.00" y="238" width="121.67" height="35" rx="4" fill="#315889" opacity="0.811"/>
+<text x="205.3" y="261.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">106.48</text>
+<rect x="267.67" y="238" width="121.67" height="35" rx="4" fill="#315889" opacity="0.839"/>
+<text x="330.0" y="261.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">61.96</text>
+<rect x="392.33" y="238" width="121.67" height="35" rx="4" fill="#315889" opacity="0.792"/>
+<text x="454.7" y="261.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">67.53</text>
+<rect x="517.00" y="238" width="121.67" height="35" rx="4" fill="#315889" opacity="0.795"/>
+<text x="579.3" y="261.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">103.03</text>
+<rect x="641.67" y="238" width="121.67" height="35" rx="4" fill="#315889" opacity="0.870"/>
+<text x="704.0" y="261.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">84.26</text>
+<rect x="766.33" y="238" width="121.67" height="35" rx="4" fill="#315889" opacity="0.811"/>
+<text x="828.7" y="261.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">317.43</text>
+<text x="128.0" y="299.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">HistGB</text>
+<rect x="143.00" y="276" width="121.67" height="35" rx="4" fill="#315889" opacity="0.807"/>
+<text x="205.3" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">105.92</text>
+<rect x="267.67" y="276" width="121.67" height="35" rx="4" fill="#315889" opacity="0.843"/>
+<text x="330.0" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">62.26</text>
+<rect x="392.33" y="276" width="121.67" height="35" rx="4" fill="#315889" opacity="0.792"/>
+<text x="454.7" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">67.57</text>
+<rect x="517.00" y="276" width="121.67" height="35" rx="4" fill="#315889" opacity="0.779"/>
+<text x="579.3" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">100.82</text>
+<rect x="641.67" y="276" width="121.67" height="35" rx="4" fill="#315889" opacity="0.843"/>
+<text x="704.0" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">81.48</text>
+<rect x="766.33" y="276" width="121.67" height="35" rx="4" fill="#315889" opacity="0.876"/>
+<text x="828.7" y="299.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">344.85</text>
+<text x="128.0" y="337.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">XGBoost</text>
+<rect x="143.00" y="314" width="121.67" height="35" rx="4" fill="#315889" opacity="0.805"/>
+<text x="205.3" y="337.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">105.57</text>
+<rect x="267.67" y="314" width="121.67" height="35" rx="4" fill="#315889" opacity="0.838"/>
+<text x="330.0" y="337.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">61.92</text>
+<rect x="392.33" y="314" width="121.67" height="35" rx="4" fill="#315889" opacity="0.779"/>
+<text x="454.7" y="337.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">66.38</text>
+<rect x="517.00" y="314" width="121.67" height="35" rx="4" fill="#315889" opacity="0.805"/>
+<text x="579.3" y="337.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">104.41</text>
+<rect x="641.67" y="314" width="121.67" height="35" rx="4" fill="#315889" opacity="0.844"/>
+<text x="704.0" y="337.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">81.55</text>
+<rect x="766.33" y="314" width="121.67" height="35" rx="4" fill="#315889" opacity="0.920"/>
+<text x="828.7" y="337.0" text-anchor="middle" fill="white" font-size="16" font-weight="400">363.63</text>
+<text x="460.0" y="385.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="600">WAPE (%) • Darker cells indicate larger errors within each cohort</text>
+<text x="32.0" y="412.0" text-anchor="start" fill="#4d657b" font-size="12" font-weight="400">UCI ONLINE RETAIL  /  VALIDATION ONLY  •  16 SEP – 10 NOV 2011</text>
+<text x="890.0" y="412.0" text-anchor="end" fill="#00796f" font-size="12" font-weight="700">SMARTSUPPLY AI</text>
+</svg>

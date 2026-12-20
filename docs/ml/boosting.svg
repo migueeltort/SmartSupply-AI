@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="480" viewBox="0 0 920 480" font-family="Arial, Helvetica, sans-serif">
+<title>Boosted forecasts</title>
+<desc>Seven-day gross units • Eligible products only</desc>
+<rect width="100%" height="100%" fill="white"/>
+<rect width="8" height="83" fill="#00796f"/>
+<text x="32.0" y="38.0" text-anchor="start" fill="#183349" font-size="26" font-weight="700">Boosted forecasts</text>
+<text x="32.0" y="68.0" text-anchor="start" fill="#4d657b" font-size="16" font-weight="400">Seven-day gross units • Eligible products only</text>
+<path d="M104 373H872" stroke="#dce6ec"/>
+<text x="90.0" y="378.0" text-anchor="end" fill="#183349" font-size="15" font-weight="400">0</text>
+<path d="M104 314H872" stroke="#dce6ec"/>
+<text x="90.0" y="319.0" text-anchor="end" fill="#183349" font-size="15" font-weight="400">47,702</text>
+<path d="M104 255H872" stroke="#dce6ec"/>
+<text x="90.0" y="260.0" text-anchor="end" fill="#183349" font-size="15" font-weight="400">95,404</text>
+<path d="M104 196H872" stroke="#dce6ec"/>
+<text x="90.0" y="201.0" text-anchor="end" fill="#183349" font-size="15" font-weight="400">143,106</text>
+<path d="M104 137H872" stroke="#dce6ec"/>
+<text x="90.0" y="142.0" text-anchor="end" fill="#183349" font-size="15" font-weight="400">190,808</text>
+<text x="112.0" y="399.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">09-15</text>
+<text x="219.0" y="399.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">09-22</text>
+<text x="326.0" y="399.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">09-29</text>
+<text x="433.0" y="399.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">10-06</text>
+<text x="540.0" y="399.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">10-13</text>
+<text x="647.0" y="399.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">10-20</text>
+<text x="754.0" y="399.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">10-27</text>
+<text x="861.0" y="399.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">11-03</text>
+<path d="M130 102h35" stroke="#183349" stroke-width="3" />
+<text x="172.0" y="108.0" text-anchor="start" fill="#183349" font-size="16" font-weight="600">Recorded</text>
+<polyline points="112,185.98 219,210.53 326,176.23 433,212.79 540,192.87 647,204.33 754,194.21 861,137.00" fill="none" stroke="#183349" stroke-width="3" />
+<circle cx="112" cy="185.98" r="4" fill="#183349"/>
+<circle cx="219" cy="210.53" r="4" fill="#183349"/>
+<circle cx="326" cy="176.23" r="4" fill="#183349"/>
+<circle cx="433" cy="212.79" r="4" fill="#183349"/>
+<circle cx="540" cy="192.87" r="4" fill="#183349"/>
+<circle cx="647" cy="204.33" r="4" fill="#183349"/>
+<circle cx="754" cy="194.21" r="4" fill="#183349"/>
+<circle cx="861" cy="137.00" r="4" fill="#183349"/>
+<path d="M320 102h35" stroke="#00796f" stroke-width="3" />
+<text x="362.0" y="108.0" text-anchor="start" fill="#00796f" font-size="16" font-weight="600">Seasonal</text>
+<polyline points="112,203.78 219,175.90 326,210.37 433,162.83 540,211.64 647,185.06 754,197.97 861,193.40" fill="none" stroke="#00796f" stroke-width="3" />
+<circle cx="112" cy="203.78" r="4" fill="#00796f"/>
+<circle cx="219" cy="175.90" r="4" fill="#00796f"/>
+<circle cx="326" cy="210.37" r="4" fill="#00796f"/>
+<circle cx="433" cy="162.83" r="4" fill="#00796f"/>
+<circle cx="540" cy="211.64" r="4" fill="#00796f"/>
+<circle cx="647" cy="185.06" r="4" fill="#00796f"/>
+<circle cx="754" cy="197.97" r="4" fill="#00796f"/>
+<circle cx="861" cy="193.40" r="4" fill="#00796f"/>
+<path d="M510 102h35" stroke="#c34e24" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="552.0" y="108.0" text-anchor="start" fill="#c34e24" font-size="16" font-weight="600">HistGB</text>
+<polyline points="112,208.88 219,181.70 326,194.93 433,168.74 540,198.52 647,175.02 754,187.48 861,175.79" fill="none" stroke="#c34e24" stroke-width="3" stroke-dasharray="6 4"/>
+<circle cx="112" cy="208.88" r="4" fill="#c34e24"/>
+<circle cx="219" cy="181.70" r="4" fill="#c34e24"/>
+<circle cx="326" cy="194.93" r="4" fill="#c34e24"/>
+<circle cx="433" cy="168.74" r="4" fill="#c34e24"/>
+<circle cx="540" cy="198.52" r="4" fill="#c34e24"/>
+<circle cx="647" cy="175.02" r="4" fill="#c34e24"/>
+<circle cx="754" cy="187.48" r="4" fill="#c34e24"/>
+<circle cx="861" cy="175.79" r="4" fill="#c34e24"/>
+<path d="M700 102h35" stroke="#8054ae" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="742.0" y="108.0" text-anchor="start" fill="#8054ae" font-size="16" font-weight="600">XGBoost</text>
+<polyline points="112,214.46 219,186.35 326,193.67 433,170.51 540,196.58 647,175.04 754,188.41 861,177.92" fill="none" stroke="#8054ae" stroke-width="3" stroke-dasharray="6 4"/>
+<circle cx="112" cy="214.46" r="4" fill="#8054ae"/>
+<circle cx="219" cy="186.35" r="4" fill="#8054ae"/>
+<circle cx="326" cy="193.67" r="4" fill="#8054ae"/>
+<circle cx="433" cy="170.51" r="4" fill="#8054ae"/>
+<circle cx="540" cy="196.58" r="4" fill="#8054ae"/>
+<circle cx="647" cy="175.04" r="4" fill="#8054ae"/>
+<circle cx="754" cy="188.41" r="4" fill="#8054ae"/>
+<circle cx="861" cy="177.92" r="4" fill="#8054ae"/>
+<text x="460.0" y="441.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="600">Forecast origin at Thursday close (MM-DD)</text>
+<text x="32.0" y="468.0" text-anchor="start" fill="#4d657b" font-size="12" font-weight="400">UCI ONLINE RETAIL  /  VALIDATION ONLY  •  16 SEP – 10 NOV 2011</text>
+<text x="890.0" y="468.0" text-anchor="end" fill="#00796f" font-size="12" font-weight="700">SMARTSUPPLY AI</text>
+</svg>

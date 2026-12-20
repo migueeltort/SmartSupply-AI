@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 from time import perf_counter
 
-from smartsupply.eda.protocol import START
+from smartsupply.eda.protocol import FINAL, START
 
 from .baselines import HORIZON, MODELS, Forecaster, check_history, checked_value
 from .series import DAY, ORIGINS, Panel, known, regularize, segments, silent_days
@@ -77,10 +77,7 @@ def backtest(panel: Panel, models: dict[str, Forecaster] | None = None) -> Exper
         predictions = issue(panel, origin, models, exp.timings)
         start = origin + DAY
         end = origin + HORIZON * DAY
-        missing = silent_days(panel, start, end)
-        actual: Counter[str] = Counter()
-        for i in range(HORIZON):
-            actual.update(panel.get(start + i * DAY, {}))
+        actual, missing = weekly_labels(panel, origin)
         cold = actual.keys() - predictions.keys()
         exp.folds.append(
             {
@@ -115,3 +112,15 @@ def backtest(panel: Panel, models: dict[str, Forecaster] | None = None) -> Exper
                 )
             )
     return exp
+
+
+def weekly_labels(panel: Panel, origin: date) -> tuple[Counter[str], list[date]]:
+    """Gross totals and unexpected catalog silence for one development week."""
+    start = origin + DAY
+    end = origin + HORIZON * DAY
+    if origin < START or end >= FINAL:
+        raise ValueError("Target outside development history")
+    actual: Counter[str] = Counter()
+    for i in range(HORIZON):
+        actual.update(panel.get(start + i * DAY, {}))
+    return actual, silent_days(panel, start, end)

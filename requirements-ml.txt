@@ -1,0 +1,16 @@
+# Phase 5 CPU environment for CPython 3.12.
+# Install separately from the baseline tools using binary wheels only.
+numpy==2.2.6
+pandas==2.2.3
+scikit-learn==1.6.1
+xgboost==2.1.4 ; sys_platform != "linux"
+xgboost-cpu==2.1.4 ; sys_platform == "linux"
+
+# Required by the packages above. Joblib is a scikit-learn dependency.
+scipy==1.15.3
+joblib==1.5.1
+threadpoolctl==3.6.0
+python-dateutil==2.9.0.post0
+six==1.17.0
+pytz==2025.2
+tzdata==2025.2
