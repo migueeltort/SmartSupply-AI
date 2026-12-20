@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed false price rejections in numeric Excel cells, added field-level trimming counts and bounded XML records. Regenerate daily-v2 outputs before use.
+
 - Added local CSV, XLSX and ZIP import, an explicit UCI download command and SHA-256 snapshot manifests.
 - Added daily product sales processing, optional product scope, quarantine indexes and JSON quality reports.
 - Added offline pipeline and CLI tests, source comparison, data contract and reproduction instructions.

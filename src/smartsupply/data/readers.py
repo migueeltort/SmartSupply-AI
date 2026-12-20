@@ -4,6 +4,7 @@ import csv
 import re
 from collections.abc import Iterator
 from datetime import datetime, timedelta
+from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -41,12 +42,13 @@ def elements(book: ZipFile, name: str, tag: str) -> Iterator[ET.Element]:
     ready: list[ET.Element] = []
     builder: ET.TreeBuilder | None = None
     depth = 0
+    nodes = size = 0
 
     def reject_dtd(*args: object) -> None:
         raise ValueError("DTD declarations are not allowed in workbooks")
 
     def start(key: str, attrs: dict[str, str]) -> None:
-        nonlocal builder, depth
+        nonlocal builder, depth, nodes, size
         depth += 1
         if depth > 64:
             raise ValueError("Unexpected XML depth")
@@ -55,7 +57,11 @@ def elements(book: ZipFile, name: str, tag: str) -> Iterator[ET.Element]:
             if builder is not None:
                 raise ValueError("Unexpected nested record")
             builder = ET.TreeBuilder()
+            nodes = size = 0
         if builder is not None:
+            nodes += 1
+            if nodes > 4096:
+                raise ValueError("Oversized XML record")
             builder.start(key, attrs)
 
     def end(key: str) -> None:
@@ -69,7 +75,11 @@ def elements(book: ZipFile, name: str, tag: str) -> Iterator[ET.Element]:
                 builder = None
 
     def data(text: str) -> None:
+        nonlocal size
         if builder is not None:
+            size += len(text)
+            if size > 1024**2:
+                raise ValueError("Oversized XML text")
             builder.data(text)
 
     parser.StartDoctypeDeclHandler = reject_dtd
@@ -105,6 +115,20 @@ def cell_value(cell: ET.Element, strings: list[str]) -> str:
     return value
 
 
+def excel_price(value: str) -> str:
+    """Recover the shortest round-trip decimal of an Excel numeric cell."""
+    if not re.fullmatch(
+        r"[0-9]{1,32}(?:\.[0-9]{1,32})?(?:[eE][+-]?[0-9]{1,3})?", value
+    ):
+        return value
+    amount = Decimal(value)
+    if amount.is_zero():
+        return "0"
+    if not -12 <= amount.adjusted() <= 9:
+        return value
+    return format(Decimal(str(float(value))), "f")
+
+
 def workbook_rows(book: ZipFile) -> Iterator[Row]:
     names = book.namelist()
     sheet = "xl/worksheets/sheet1.xml"
@@ -125,6 +149,8 @@ def workbook_rows(book: ZipFile) -> Iterator[Row]:
         for node in elements(book, "xl/workbook.xml", "workbookPr")
     ):
         raise ValueError("Unsupported Excel 1904 date system")
+    if shared in names and book.getinfo(shared).file_size > 32 * 1024**2:
+        raise ValueError("Shared string table exceeds the UCI adapter limit")
     strings = (
         [text_value(node) for node in elements(book, shared, "si")]
         if shared in names
@@ -134,7 +160,10 @@ def workbook_rows(book: ZipFile) -> Iterator[Row]:
     for row in elements(book, sheet, "row"):
         cells = {}
         for cell in row.iter(NS + "c"):
-            ref = cell.get("r", "").rstrip("0123456789")
+            address = cell.get("r", "")
+            if not re.fullmatch(r"[A-Z]{1,3}[1-9][0-9]{0,6}", address):
+                raise ValueError("Invalid workbook cell address")
+            ref = address.rstrip("0123456789")
             if not ref or ref in cells:
                 raise ValueError("Invalid workbook column reference")
             cells[ref] = cell
@@ -148,6 +177,8 @@ def workbook_rows(book: ZipFile) -> Iterator[Row]:
                 raise ValueError("Unexpected column in worksheet")
             key = columns[ref]
             value = cell_value(cell, strings)
+            if key == "unitprice" and cell.get("t", "n") == "n":
+                value = excel_price(value)
             if key == "invoicedate" and cell.get("t", "n") == "n" and value:
                 try:
                     serial = float(value)

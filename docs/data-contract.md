@@ -1,4 +1,4 @@
-# Daily sales contract · daily-v1
+# Daily sales contract · daily-v2
 
 ## Common output
 
@@ -38,3 +38,9 @@ UCI leaves store, category, promotion and stock availability empty. Explicit zer
 ## Temporal boundaries
 
 The next phase must define the horizon and time boundaries before exploring training data. The invoice timestamp records an event. Actual ingestion or late-correction times are unknown. Treat a full day's aggregate as unavailable until that day closes and document any assumed reporting delay. Never use same-day realized prices or totals to forecast that day. Whole-file statistics and gap counts are audit outputs only. Do not select products by future activity, backfill from later dates or learn preprocessing on the holdout. Fit any future transformation independently inside each training window.
+
+## Numeric XLSX cells
+
+The reader interprets numeric Excel prices as binary64 and expands their shortest round-trip representation before validation and duplicate comparison. This handles scientific notation and serialization noise. Text cells and CSV literals retain the decimal rule above. The raw snapshot preserves original representations. See the [audit](phase-2-audit.md) for before and after counts.
+
+`trimmed_accepted_rows` counts accepted records with any outer whitespace removed. `trimmed_accepted_fields` counts changes by recognized UCI field. A record can contribute to multiple field counts.

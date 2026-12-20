@@ -49,8 +49,8 @@ python -m pytest -q tests/test_data.py tests/test_cli.py
 data/
   raw/<sha256>/source.{zip,xlsx,csv}
   raw/<sha256>/manifest.json
-  processed/daily-v1/<sha256>/{sales.csv,quarantine.csv,quality.json}
-  samples/daily-v1/<sha256>/<hex-product>/{sales.csv,quarantine.csv,quality.json}
+  processed/daily-v2/<sha256>/{sales.csv,quarantine.csv,quality.json}
+  samples/daily-v2/<sha256>/<hex-product>/{sales.csv,quarantine.csv,quality.json}
 ```
 
 ## Laptop constraints and trade-offs

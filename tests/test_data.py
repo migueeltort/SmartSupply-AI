@@ -153,7 +153,7 @@ def test_integrity(tmp_path: Path, invoices: Path) -> None:
         run(tmp_path, sha, save=True)
 
 
-def workbook(prefix: str = "") -> bytes:
+def workbook(prefix: str = "", price: str = "1.5") -> bytes:
     buf = BytesIO()
     ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
     with ZipFile(buf, "w") as book:
@@ -171,7 +171,7 @@ def workbook(prefix: str = "") -> bytes:
         <row>{columns}</row>
         <row><c r="A2"><v>100001</v></c><c r="B2" t="s"><v>0</v></c>
         <c r="C2"><v>2</v></c><c r="D2"><v>40544.375</v></c>
-        <c r="E2"><v>1.5</v></c></row></sheetData></worksheet>""",
+        <c r="E2"><v>{price}</v></c></row></sheetData></worksheet>""",
         )
     return buf.getvalue()
 
@@ -241,3 +241,57 @@ def test_future_sales_do_not_change_earlier_days(tmp_path: Path) -> None:
     assert (
         (output_dir(tmp_path, extended) / "sales.csv").read_bytes().startswith(earlier)
     )
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("2.5499999999999998", "2.55"),
+        ("0.55000000000000004", "0.55"),
+        ("7.0000000000000007E-2", "0.07"),
+        ("1.234567890123", "1.234567890123"),
+        ("0", "0"),
+    ],
+)
+def test_excel_numeric_price(tmp_path: Path, raw: str, expected: str) -> None:
+    xlsx = tmp_path / "sales.xlsx"
+    xlsx.write_bytes(workbook(price=raw))
+    sha = acquire(tmp_path, xlsx)
+    report = run(tmp_path, sha, save=True)
+    assert report["accepted_rows"] == 1
+    with (output_dir(tmp_path, sha) / "sales.csv").open() as stream:
+        assert next(csv.DictReader(stream))["price"] == expected
+
+
+@pytest.mark.parametrize("price", ["1e-999", "1e999", "-1", "NaN", "0.0000000000001"])
+def test_excel_price_outside_contract(tmp_path: Path, price: str) -> None:
+    path = tmp_path / "bad.xlsx"
+    path.write_bytes(workbook(price=price))
+    report = run(tmp_path, acquire(tmp_path, path), save=False)
+    assert report["rejection_reasons"] == {"invalid_price": 1}
+
+
+def test_trim_and_invoice_identity(tmp_path: Path) -> None:
+    path = tmp_path / "lines.csv"
+    header = HEADER.strip() + ",Description\n"
+    line = ROW.strip() + ",item  \n"
+    path.write_text(header + line + line + line.replace("100001", "100002"))
+    report = run(tmp_path, acquire(tmp_path, path), save=False)
+    assert report["trimmed_accepted_fields"] == {"description": 2}
+    assert report["duplicates"] == 1
+    assert report["units_sold"]["total"] == 4
+
+
+def test_cancellation_keeps_gross_units(tmp_path: Path) -> None:
+    path = tmp_path / "sale.csv"
+    path.write_text(HEADER + ROW + "C100002,00123A,-2,2011-01-01 09:12,1.50\n")
+    report = run(tmp_path, acquire(tmp_path, path), save=False)
+    assert report["units_sold"]["total"] == 2
+    assert report["rejection_reasons"] == {"cancellation_or_negative": 1}
+
+
+def test_workbook_rejects_oversized_record(tmp_path: Path) -> None:
+    path = tmp_path / "oversized.xlsx"
+    path.write_bytes(workbook(price="1" * 1_048_577))
+    with pytest.raises(ValueError, match="Oversized XML text"):
+        acquire(tmp_path, path)

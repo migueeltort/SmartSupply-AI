@@ -4,7 +4,7 @@ An end-to-end machine learning platform for demand forecasting and intelligent i
 
 **Status · Phase 2 — Data Acquisition and Data Engineering (in progress)**
 
-The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. Full-source validation and Phase 2 approval are pending. Forecasts, replenishment, the API, dashboard and deployment remain future work.
+The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phase 2 awaits approval. Forecasts, replenishment, the API, dashboard and deployment remain future work.
 
 [Dataset comparison](docs/datasets.md) · [Data contract](docs/data-contract.md) · [Pipeline guide](docs/data-pipeline.md)
 
@@ -67,7 +67,7 @@ On Windows use `py -3.12 -m venv .venv` and `.venv\Scripts\Activate.ps1` in Powe
 
 ## Prepare sales data
 
-From a connected terminal, request the public [UCI Online Retail](docs/datasets.md) archive. The network download and full archive still need verification. Local CSV ingestion and the remaining commands ran on a published seven-line excerpt.
+From a connected terminal, request the public [UCI Online Retail](docs/datasets.md) archive. The full archive was processed locally. The command below requires network access.
 
 ```sh
 snapshot=$(python -m smartsupply import --download)

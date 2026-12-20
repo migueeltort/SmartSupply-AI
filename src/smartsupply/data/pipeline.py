@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 from .readers import REQUIRED, Row, read_rows
 from .snapshots import digest, raw_path, write_json
 
-SCHEMA = "daily-v1"
+SCHEMA = "daily-v2"
 FIELDS = (
     "date",
     "product_id",
@@ -27,6 +27,7 @@ FIELDS = (
     "stock_available",
 )
 SKU = re.compile(r"[0-9]{5}[a-zA-Z]*")
+INPUT_FIELDS = REQUIRED | {"unitprice", "description", "country", "customerid"}
 ABSENT = ("store_id", "category", "promotion", "stock_available")
 
 
@@ -75,6 +76,7 @@ def stage_lines(
     """)
     missing: Counter[str] = Counter(dict.fromkeys((*sorted(REQUIRED), "unitprice"), 0))
     reasons: Counter[str] = Counter()
+    trimmed: Counter[str] = Counter()
     price_column = False
     accepted = corrected = total = skipped = 0
     with rejected.open("w", encoding="utf-8", newline="") as stream:
@@ -105,7 +107,11 @@ def stage_lines(
                 else:
                     db.execute("INSERT INTO sales VALUES (?,?,?,?)", line)
                     accepted += 1
-                    corrected += row != original
+                    if row != original:
+                        corrected += 1
+                        trimmed.update(
+                            k for k in INPUT_FIELDS if row.get(k) != original.get(k)
+                        )
                     continue
             reasons[reason] += 1
             writer.writerow([total, reason])
@@ -133,6 +139,7 @@ def stage_lines(
         "invalid_rows": selected - accepted - reasons["duplicate"] - excluded,
         "excluded_rows": excluded,
         "trimmed_accepted_rows": corrected,
+        "trimmed_accepted_fields": dict(trimmed),
         "rejection_reasons": dict(reasons),
         "missing_input": dict(missing),
         "unit_price_column_present": price_column,
