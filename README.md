@@ -2,9 +2,11 @@
 
 An end-to-end machine learning platform for demand forecasting and intelligent inventory optimization.
 
-**Status · Phase 1 — Project Foundation (complete)**
+**Status · Phase 2 — Data Acquisition and Data Engineering (in progress)**
 
-The installable Python package currently exposes help and version information. The repository includes smoke tests, a CI workflow definition and a development plan. Data ingestion, forecasting, replenishment, the API, the dashboard and deployment are all future work.
+The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. Full-source validation and Phase 2 approval are pending. Forecasts, replenishment, the API, dashboard and deployment remain future work.
+
+[Dataset comparison](docs/datasets.md) · [Data contract](docs/data-contract.md) · [Pipeline guide](docs/data-pipeline.md)
 
 [Architecture](docs/architecture.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -18,7 +20,7 @@ The goal is to make the reasoning behind an order traceable, from the sales reco
 
 | Question | Planned capability |
 | --- | --- |
-| What happened? | Import and validate sales histories. Explore trends, seasonality and gaps by product. |
+| What happened? | Explore trends, seasonality and gaps by product. |
 | What might sell next? | Generate product forecasts and compare simple baselines and learned models at the same historical cutoffs. |
 | What should we order? | Estimate stockout risk and propose order dates and quantities under explicit lead-time and stock assumptions. |
 | How well does it work? | Track forecast errors and inventory KPIs. Expose forecasts through a REST API and a browser dashboard. |
@@ -30,7 +32,8 @@ A modular monolith will keep business logic in one Python package. A future API 
 | Stage | Tools |
 | --- | --- |
 | Foundation | Python 3.12, venv, pip, setuptools, type annotations, Pytest, Ruff configuration and GitHub Actions workflow |
-| Data and modeling (planned) | Pandas, NumPy, scikit-learn and XGBoost. PyTorch requires evidence of added value. |
+| Data pipeline | Python CSV and XML readers, temporary SQLite storage, SHA-256 snapshots and JSON reports |
+| Analysis and modeling (planned) | Pandas, NumPy, scikit-learn and XGBoost. PyTorch requires evidence of added value. |
 | Product (planned) | PostgreSQL, SQLAlchemy, FastAPI, React and TypeScript |
 | Delivery (planned) | Docker, Compose, CI/CD and a cost-reviewed AWS deployment |
 
@@ -39,13 +42,13 @@ A modular monolith will keep business logic in one Python package. A future API 
 | Path | Purpose |
 | --- | --- |
 | `src/smartsupply/` | Installable Python package and command entry point |
-| `tests/` | Installed-package smoke tests |
+| `tests/` | Installed-package and data pipeline tests |
 | `.github/workflows/` | Python check workflow |
 | `docs/` | Architecture and technical decisions |
 | `data/`, `notebooks/`, `scripts/` | Local data policy, exploration rules and automation conventions |
 | `frontend/`, `infrastructure/` | Design notes for later phases |
 
-Domain modules will appear with their first tested behavior. The [roadmap](ROADMAP.md) lists their dependencies.
+The first domain module is `src/smartsupply/data/`. The [roadmap](ROADMAP.md) lists their dependencies.
 
 ## Getting started
 
@@ -62,6 +65,19 @@ python -m smartsupply --version
 
 On Windows use `py -3.12 -m venv .venv` and `.venv\Scripts\Activate.ps1` in PowerShell. The development requirements include the pinned build backend and test dependencies from `requirements-test.txt`. For a test-only environment substitute that file in the install command. Ruff requires the full development installation.
 
+## Prepare sales data
+
+From a connected terminal, request the public [UCI Online Retail](docs/datasets.md) archive. The network download and full archive still need verification. Local CSV ingestion and the remaining commands ran on a published seven-line excerpt.
+
+```sh
+snapshot=$(python -m smartsupply import --download)
+python -m smartsupply validate "$snapshot"
+python -m smartsupply process "$snapshot"
+python -m smartsupply report "$snapshot"
+```
+
+For a local file, follow the [download and reproduction guide](docs/data-pipeline.md) or test offline with Pytest. Raw records may contain customer identifiers. Never commit data files.
+
 ## Testing
 
 Run these checks at the repository root with the virtual environment active.
@@ -72,7 +88,7 @@ python -m ruff format --check .
 python -m pytest -q
 ```
 
-Tests launch the installed package in an isolated interpreter from a temporary directory. They check version metadata, default help and invalid arguments. The [CI definition](.github/workflows/ci.yml) runs the checks on pull requests targeting main and pushes to main. It has no deployment step.
+Tests launch the installed package in an isolated interpreter from a temporary directory. They cover the original CLI, ingestion, malformed sources, chronology, duplicate handling, zero sales, missing observations, checksums and repeat runs. CI uses synthetic fixtures and requires no dataset download. The [CI definition](.github/workflows/ci.yml) runs the checks on pull requests targeting main and pushes to main. It has no deployment step.
 
 ## Development roadmap
 
