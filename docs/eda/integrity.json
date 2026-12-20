@@ -1,0 +1,26 @@
+{
+  "boundary_audit": {
+    "earliest_last_minute": 944,
+    "last_time": "12:50",
+    "median_last_minute": 1045,
+    "pair": [
+      [
+        "09:15",
+        80995,
+        "2.08"
+      ],
+      [
+        "09:27",
+        -80995,
+        "2.08"
+      ]
+    ],
+    "train_fridays": 37
+  },
+  "full_gap_audit": {
+    "internal": 797582,
+    "no_catalog_records": 197198
+  },
+  "sales": "dc9eb327208cf5d2d7711c75361e6bd76b55478723053d6920ce4386d7965899",
+  "snapshot": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b"
+}

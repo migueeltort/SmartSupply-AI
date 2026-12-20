@@ -2,9 +2,9 @@
 
 An end-to-end machine learning platform for demand forecasting and intelligent inventory optimization.
 
-**Status · Phase 2 — Data Acquisition and Data Engineering (in progress)**
+**Status · Phase 3 — Exploratory Data Analysis (in progress)**
 
-The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phase 2 awaits approval. Forecasts, replenishment, the API, dashboard and deployment remain future work.
+The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phase 2 was approved and merged. [Explore the training data](docs/exploratory-data-analysis.md) or open the [notebook](notebooks/03_exploratory_data_analysis.ipynb). Forecasts, replenishment, the API, dashboard and deployment remain future work.
 
 [Dataset comparison](docs/datasets.md) · [Data contract](docs/data-contract.md) · [Pipeline guide](docs/data-pipeline.md)
 
@@ -20,7 +20,7 @@ The goal is to make the reasoning behind an order traceable, from the sales reco
 
 | Question | Planned capability |
 | --- | --- |
-| What happened? | Explore trends, seasonality and gaps by product. |
+| What happened? | Extend the offline analysis with interactive filtering. |
 | What might sell next? | Generate product forecasts and compare simple baselines and learned models at the same historical cutoffs. |
 | What should we order? | Estimate stockout risk and propose order dates and quantities under explicit lead-time and stock assumptions. |
 | How well does it work? | Track forecast errors and inventory KPIs. Expose forecasts through a REST API and a browser dashboard. |
@@ -48,7 +48,7 @@ A modular monolith will keep business logic in one Python package. A future API 
 | `data/`, `notebooks/`, `scripts/` | Local data policy, exploration rules and automation conventions |
 | `frontend/`, `infrastructure/` | Design notes for later phases |
 
-The first domain module is `src/smartsupply/data/`. The [roadmap](ROADMAP.md) lists their dependencies.
+Ingestion lives in `src/smartsupply/data/` and descriptive analysis in `src/smartsupply/eda/`. The [roadmap](ROADMAP.md) lists their dependencies.
 
 ## Getting started
 
@@ -77,6 +77,20 @@ python -m smartsupply report "$snapshot"
 ```
 
 For a local file, follow the [download and reproduction guide](docs/data-pipeline.md) or test offline with Pytest. Raw records may contain customer identifiers. Never commit data files.
+
+## Explore observed sales
+
+The [Phase 3 report](docs/exploratory-data-analysis.md) covers 3,620,617 gross units in the training window. The top 805 products account for 80.02% of volume. A 74,215-unit order with a matching cancellation illustrates why gross bookings and realized sales can diverge.
+
+![Concentration by unit volume](docs/eda/abc.svg)
+
+With the [audited ZIP and daily-v2 files](docs/phase-2-audit.md) present, regenerate the training aggregates, calendar tables and figures from the repository root.
+
+```sh
+python -m smartsupply.eda
+```
+
+The notebook can also run from the checked-in aggregates without the raw data. The [temporal protocol](docs/temporal-protocol.md) reserves the last four eligible weeks for final evaluation.
 
 ## Testing
 
