@@ -120,6 +120,10 @@ def weekly_labels(panel: Panel, origin: date) -> tuple[Counter[str], list[date]]
     end = origin + HORIZON * DAY
     if origin < START or end >= FINAL:
         raise ValueError("Target outside development history")
+    return _totals(panel, start, end)
+
+
+def _totals(panel: Panel, start: date, end: date) -> tuple[Counter[str], list[date]]:
     actual: Counter[str] = Counter()
     for i in range(HORIZON):
         actual.update(panel.get(start + i * DAY, {}))

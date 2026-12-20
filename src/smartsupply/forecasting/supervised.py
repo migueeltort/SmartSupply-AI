@@ -6,15 +6,16 @@ from datetime import date
 
 import pandas as pd
 
-from smartsupply.eda.protocol import START
+from smartsupply.eda.protocol import BOUNDARY, FINAL, START
 
-from .backtesting import weekly_labels
+from .backtesting import _totals, weekly_labels
 from .baselines import HORIZON
-from .features import features
-from .series import DAY, ORIGINS, Panel
+from .features import _from_history, features
+from .series import DAY, ORIGINS, Panel, _closed_history
 
 INNER = (date(2011, 8, 11), date(2011, 8, 18), date(2011, 9, 8))
 WEEK = HORIZON * DAY
+FINAL_ORIGINS = tuple(FINAL - DAY + i * WEEK for i in range(4))
 FIRST = START + ((ORIGINS[0] - START).days % HORIZON) * DAY
 
 
@@ -25,8 +26,14 @@ class Fold:
     current: pd.DataFrame
     excluded_weeks: tuple[str, ...]
 
+    final: bool = False
+
     def validate(self) -> None:
-        if self.origin not in INNER + ORIGINS or self.current.empty or self.train.empty:
+        if (
+            self.origin not in (FINAL_ORIGINS if self.final else INNER + ORIGINS)
+            or self.current.empty
+            or self.train.empty
+        ):
             raise ValueError("Missing or invalid forecast panel")
         for frame in (self.train, self.current):
             if frame.duplicated(["forecast_origin", "product_id"]).any() or any(
@@ -64,22 +71,42 @@ def scheduled_folds(panel: Panel, schedule: tuple[date, ...]) -> Iterator[Fold]:
         or any(t not in INNER + ORIGINS for t in schedule)
     ):
         raise ValueError("Invalid development schedule")
+    yield from _expand(panel, schedule)
+
+
+def _expand(
+    panel: Panel, schedule: tuple[date, ...], *, final: bool = False
+) -> Iterator[Fold]:
+    if final and (schedule != FINAL_ORIGINS or schedule[-1] + WEEK >= BOUNDARY):
+        raise ValueError("Invalid locked dates")
     until = schedule[-1]
     history: list[pd.DataFrame] = []
     excluded: list[str] = []
     origin = FIRST
     while origin <= until:
-        current = features(panel, origin)
+        current = (
+            _from_history(_closed_history(panel, origin), origin)
+            if final and origin in FINAL_ORIGINS
+            else features(panel, origin)
+        )
         if origin in schedule:
             if not history:
                 raise ValueError("No complete training weeks")
             yield Fold(
-                origin, pd.concat(history, ignore_index=True), current, tuple(excluded)
+                origin,
+                pd.concat(history, ignore_index=True),
+                current,
+                tuple(excluded),
+                final,
             )
         if origin == until:
             break
         # The next fit is at least one full week later.
-        actual, missing = weekly_labels(panel, origin)
+        actual, missing = (
+            _totals(panel, origin + DAY, origin + WEEK)
+            if final
+            else weekly_labels(panel, origin)
+        )
         if missing:
             excluded.append(origin.isoformat())
         elif not current.empty:

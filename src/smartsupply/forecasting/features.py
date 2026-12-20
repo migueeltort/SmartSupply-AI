@@ -56,6 +56,10 @@ def features(panel: Panel, origin: date) -> pd.DataFrame:
     if origin.weekday() != 3:
         raise ValueError("Expected a Thursday origin")
     history = history_through(panel, origin)
+    return _from_history(history, origin)
+
+
+def _from_history(history: dict[str, Series], origin: date) -> pd.DataFrame:
     volumes = {sku: sum(n for _, n in events) for sku, events in history.items()}
     tags = abc(volumes) if sum(volumes.values()) else {}
     first = origin + DAY
