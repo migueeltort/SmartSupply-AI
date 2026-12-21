@@ -47,6 +47,7 @@ jobs:
           npm run lint
           npm test
           npm run build
+          node quality.mjs
       - name: Check desktop and mobile against a fresh synthetic release
         working-directory: frontend
         run: |

@@ -31,14 +31,15 @@ a:hover { text-decoration: underline }
 svg { flex-shrink: 0 }
 :focus-visible { outline: 3px solid #91c6ff; outline-offset: 3px }
 main:focus { outline: none }
-button,input,select,.primary { border: 1px solid #34455d; padding: 9px 13px; border-radius: 8px; background: #101a28; font: inherit; color: var(--ink); min-width: 0; min-height: 40px }
+button,input,select,.primary { border: 1px solid #7088a5; padding: 9px 13px; border-radius: 8px; background: #101a28; font: inherit; color: var(--ink); min-width: 0; min-height: 40px }
 input,select { max-width: 100%; accent-color: var(--mint); font-weight: 450; font-size: 14px }
 input::placeholder { color: #97a7bc }
 button,select,summary { cursor: pointer }
 button, .primary, .more, .stamp, .trail, .connection, .brand, .rail-base a, .source, .badge, nav a { display: inline-flex; align-items: center; gap: 9px }
 button,.primary { justify-content:center; font-size:13px; font-weight:550; white-space:nowrap }
-button:hover:not(:disabled), select:hover { background:#23334a; border-color:#4b617d }
-button:disabled, input:read-only:not([type=date]) { opacity:.58; cursor:default }
+button:hover:not(:disabled), select:hover { background:#23334a; border-color:#91a9c5 }
+button:disabled { opacity:.58; cursor:default }
+input:read-only:not([type=date]) { background:var(--raised); cursor:default }
 button.primary,.primary { background:var(--mint); color:#06231e; border-color:transparent; min-height:43px; padding-inline:18px; font-weight:650 }
 button.primary:hover:not(:disabled),a.primary:hover { background:#75f3ce; text-decoration:none }
 .icon, .text-button { padding: 6px; border-color:transparent; background:transparent; min-height:34px; color:var(--muted) }
@@ -192,7 +193,7 @@ code { display:block; overflow-wrap:anywhere; margin-top:12px }
   .lookup,.lookup input,.controls label { width:100% }
   input,select { font-size:16px }
   .fields { gap:12px }
-  .fields input,.fields select { font-size:14px; padding:9px 7px; width:100% }
+  .fields input,.fields select { font-size:16px; padding:9px 7px; width:100% }
   .pager button { padding:6px }
   th,td { padding:11px }
 }

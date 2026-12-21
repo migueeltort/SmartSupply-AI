@@ -2,7 +2,7 @@
 
 SmartSupply AI uses UCI Online Retail transactions to investigate a planning question. How many gross units will customers order for each known product over the next seven days?
 
-**Phase 9 in progress · [Interactive dashboard](docs/dashboard.md)**
+**Phase 10 in progress · [Quality and performance](docs/quality.md) · [Interactive dashboard](docs/dashboard.md)**
 
 Trace gross bookings from a case-sensitive SKU lookup to a weekly forecast and a simulated replenishment recommendation. The React workspace also compares forecast studies and the cost and service trade-offs of five inventory policies.
 
@@ -211,7 +211,7 @@ Tests launch the installed package in an isolated interpreter from a temporary d
 3. **Phases 7–9** — Simulate inventory policies and expose results through the database, API and dashboard.
 4. **Phases 10–13** — Harden, package, deploy with approval and publish reproducible evidence.
 
-See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 8 closed with PR #7. Phase 9 awaits browser verification, CI and review. Further model selection needs a new evaluation period.
+See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 8 closed with PR #7. Phase 9 closed with PR #8. Phase 10 still requires PostgreSQL, browser and dependency verification. Further model selection needs a new evaluation period.
 
 ## Author
 

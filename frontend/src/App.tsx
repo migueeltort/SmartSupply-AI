@@ -1,14 +1,28 @@
-import { useEffect, useRef, useState } from 'react'
+import { Component, lazy, Suspense, type ReactNode, useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Boxes, ChartColumn, ChartSpline, ChevronRight, ClipboardList, Database, ExternalLink, LayoutDashboard, Menu, RefreshCw, Warehouse, X } from 'lucide-react'
 import { type Models, Release, request, url } from './api'
 import { Wait } from './ui'
-import Overview from './Overview'
-import { Catalog, ProductDetails } from './Products'
-import { Forecasting, Sales } from './Analytics'
-import Inventory from './Inventory'
-import Planner from './Planner'
+
+const Overview = lazy(() => import('./Overview'))
+const Inventory = lazy(() => import('./Inventory'))
+const Planner = lazy(() => import('./Planner'))
+const Catalog = lazy(async () => ({ default: (await import('./Products')).Catalog }))
+const ProductDetails = lazy(async () => ({ default: (await import('./Products')).ProductDetails }))
+const Sales = lazy(async () => ({ default: (await import('./Analytics')).Sales }))
+const Forecasting = lazy(async () => ({ default: (await import('./Analytics')).Forecasting }))
+
+class ViewBoundary extends Component<{ children: ReactNode }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() {
+    return this.state.failed ? <div role="alert" className="state">
+      Unable to display this view. Check the connection and reload.
+      <button onClick={() => window.location.reload()}>Reload workspace</button>
+    </div> : this.props.children
+  }
+}
 
 const nav = [
   ['/', 'Overview', LayoutDashboard],
@@ -61,7 +75,7 @@ export default function App() {
     window.location.reload()
   }
   return <div className="shell" onKeyDown={e => { if (e.key === 'Escape' && open) hide() }}>
-    <a className="skip" href="#main">Skip to content</a>
+    <a className="skip" hidden={open} href="#main">Skip to content</a>
     {open && <div className="scrim" onClick={hide} />}
     <aside id="rail" className={open ? 'open' : ''}>
       <div className="brand">
@@ -114,16 +128,20 @@ export default function App() {
         {info && isError && <div className="notice" role="alert">Connection lost. Previously loaded values may be stale.</div>}
         {!info ? <Wait queries={ready.isSuccess ? [models] : [ready]} /> :
           <Release.Provider value={info} key={info.snapshot}>
-            <Routes>
-              <Route path="/" element={<Overview />} />
-              <Route path="/products" element={<Catalog />} />
-              <Route path="/products/:sku" element={<ProductDetails />} />
-              <Route path="/sales" element={<Sales />} />
-              <Route path="/forecasting" element={<Forecasting />} />
-              <Route path="/inventory" element={<Inventory />} />
-              <Route path="/planner" element={<Planner />} />
-              <Route path="*" element={<Link to="/">Return to overview</Link>} />
-            </Routes>
+            <ViewBoundary key={location.pathname}>
+              <Suspense fallback={<div role="status" className="state">Loading view…</div>}>
+                <Routes>
+                  <Route path="/" element={<Overview />} />
+                  <Route path="/products" element={<Catalog />} />
+                  <Route path="/products/:sku" element={<ProductDetails />} />
+                  <Route path="/sales" element={<Sales />} />
+                  <Route path="/forecasting" element={<Forecasting />} />
+                  <Route path="/inventory" element={<Inventory />} />
+                  <Route path="/planner" element={<Planner key={location.search} />} />
+                  <Route path="*" element={<Link to="/">Return to overview</Link>} />
+                </Routes>
+              </Suspense>
+            </ViewBoundary>
           </Release.Provider>}
       </main>
     </div>

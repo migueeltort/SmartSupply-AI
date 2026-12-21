@@ -6,9 +6,13 @@ const real = process.env.SS_E2E === 'uci-v2'
 const sku = real ? '85123A' : '10001'
 const release = real ? 'uci-v2' : 'demo'
 test('inspect the stored release and compare advice with FastAPI', async ({ page, request }, info) => {
-  const dir = '../data/dashboard/' + release + '/' + info.project.name
+  const dir = '../data/quality/dashboard/' + release + '/' + info.project.name
   await mkdir(dir, { recursive: true })
   const capture = async (view: string) => {
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+    for (const control of await page.locator('input:visible,select:visible,button:visible,table:visible').all()) {
+      await expect(control).toHaveAccessibleName(/\S/)
+    }
     await expect(page.getByText(/Loading snapshot/)).toHaveCount(0)
     await expect(page.getByText('API connected')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)

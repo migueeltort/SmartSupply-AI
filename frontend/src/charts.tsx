@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import {
   Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Legend, Line,
   Pie, PieChart, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis
@@ -19,6 +19,7 @@ const tip = {
 }
 
 export function SalesChart({ points }: { points: Bucket[] }) {
+  const [expanded, setExpanded] = useState(false)
   const gradient = useId().replaceAll(':', '')
   if (!points.length) return <Empty>No recorded sales in this period.</Empty>
   return <>
@@ -54,16 +55,16 @@ export function SalesChart({ points }: { points: Bucket[] }) {
         </AreaChart>
       </ResponsiveContainer>
     </div>
-    <details className="values">
+    <details className="values" onToggle={e => setExpanded(e.currentTarget.open)}>
       <summary>View recorded values</summary>
-      <Table title="Gross bookings by interval" labels={['Period start', 'Period end', 'Days recorded', 'Units']}>
+      {expanded && <Table title="Gross bookings by interval" labels={['Period start', 'Period end', 'Days recorded', 'Units']}>
         {points.map(p => <tr key={p.start}>
           <td>{date(p.start)}</td>
           <td>{date(p.end)}</td>
           <td>{p.observed_days}</td>
           <td>{number(p.units)}</td>
         </tr>)}
-      </Table>
+      </Table>}
     </details>
   </>
 }

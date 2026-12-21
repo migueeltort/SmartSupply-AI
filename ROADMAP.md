@@ -1,6 +1,6 @@
 # SmartSupply AI development roadmap
 
-Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 closed with [PR #1](https://github.com/migueeltort/SmartSupply-AI/pull/1) at `bc803dd`. See the [full audit](docs/phase-2-audit.md). Phase 3 closed with [PR #2](https://github.com/migueeltort/SmartSupply-AI/pull/2) at `e71786b`. Phase 4 closed with [PR #3](https://github.com/migueeltort/SmartSupply-AI/pull/3) at `646545d`. Phase 5 closed with [PR #4](https://github.com/migueeltort/SmartSupply-AI/pull/4) at `5d7d3ba`. Phase 6 closed with [PR #5](https://github.com/migueeltort/SmartSupply-AI/pull/5) at `81f7b14`. The [evaluation plan](docs/model-evaluation-plan.md) and [final study](docs/model-evaluation.md) document the decision to retain MA28. Phase 7 closed with [PR #6](https://github.com/migueeltort/SmartSupply-AI/pull/6) at `7f0ed33`. Phase 8 closed with [PR #7](https://github.com/migueeltort/SmartSupply-AI/pull/7) at `91b84fd`. Phase 9 is in progress. Phases 10–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
+Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 closed with [PR #1](https://github.com/migueeltort/SmartSupply-AI/pull/1) at `bc803dd`. See the [full audit](docs/phase-2-audit.md). Phase 3 closed with [PR #2](https://github.com/migueeltort/SmartSupply-AI/pull/2) at `e71786b`. Phase 4 closed with [PR #3](https://github.com/migueeltort/SmartSupply-AI/pull/3) at `646545d`. Phase 5 closed with [PR #4](https://github.com/migueeltort/SmartSupply-AI/pull/4) at `5d7d3ba`. Phase 6 closed with [PR #5](https://github.com/migueeltort/SmartSupply-AI/pull/5) at `81f7b14`. The [evaluation plan](docs/model-evaluation-plan.md) and [final study](docs/model-evaluation.md) document the decision to retain MA28. Phase 7 closed with [PR #6](https://github.com/migueeltort/SmartSupply-AI/pull/6) at `7f0ed33`. Phase 8 closed with [PR #7](https://github.com/migueeltort/SmartSupply-AI/pull/7) at `91b84fd`. Phase 9 closed with [PR #8](https://github.com/migueeltort/SmartSupply-AI/pull/8) at `d6bca74`. Phase 10 is in progress. Phases 11–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
 
 ## Phase 1: Project Foundation
 
@@ -82,7 +82,7 @@ The [frozen policy](docs/evaluation/frozen.json) met three of six final conditio
 - **Dependencies** — Phase 8 API and example responses.
 - **Acceptance** — A browser test selects a product and verifies dates, units, values and alerts against the API. Keyboard navigation and error recovery work in the documented scenario.
 
-The [dashboard guide](docs/dashboard.md) describes the six views, API additions and checks. Keep this phase open pending locked installation, browser evidence, CI and review.
+The [dashboard guide](docs/dashboard.md) describes the six views, API additions and checks. PR #8 merged on Ubuntu 24.04.
 
 ## Phase 10: Testing, Security and Performance
 
@@ -91,6 +91,8 @@ The [dashboard guide](docs/dashboard.md) describes the six views, API additions 
 - **Deliverables** — Threat model, regression suite and benchmark report with reproduction commands.
 - **Dependencies** — Integrated system through Phase 9.
 - **Acceptance** — The documented workload meets the stated budgets. Unauthorized access tests pass. Resolve critical findings and record remaining risks with owners before release.
+
+See the [quality report](docs/quality.md). PostgreSQL, browser and advisory gates remain open.
 
 ## Phase 11: Docker and CI/CD
 

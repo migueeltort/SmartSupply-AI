@@ -87,6 +87,6 @@ npm run e2e
 SS_E2E=uci-v2 npm run e2e
 ```
 
-The browser checks use 1440 × 1000 and 390 × 844 viewports. They inspect product lookup via Enter, mobile menu focus, dates and quantities against HTTP, forecast outcomes, inventory scenarios, a stock warning and advice. They also check horizontal page overflow. Review the resulting PNGs under `data/dashboard/{demo,uci-v2}/{desktop,mobile}/`. These local files can contain product-level history and stay outside Git. Only publish reviewed, non-sensitive screenshots. CI uses the synthetic release and never downloads UCI data.
+The browser checks use 1440 × 1000 and 390 × 844 viewports. They inspect product lookup via Enter, mobile menu focus, dates and quantities against HTTP, forecast outcomes, inventory scenarios, a stock warning and advice. They also check horizontal page overflow. Review the resulting PNGs under `data/quality/dashboard/{demo,uci-v2}/{desktop,mobile}/`. These local files can contain product-level history and stay outside Git. Only publish reviewed, non-sensitive screenshots. CI uses the synthetic release and never downloads UCI data.
 
 Keyboard review should include the skip link, focus order, Escape in mobile navigation, chart data tables, form error recovery and tabbing inside scrollable tables. Browser checks do not replace a manual visual or accessibility review.

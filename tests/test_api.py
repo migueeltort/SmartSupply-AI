@@ -264,3 +264,41 @@ def test_historical_outcome_is_opt_in(app: FastAPI, store: Mock) -> None:
         request(app, url + "?include_actual=true").json()["items"][0]["actual_units"]
         == 0
     )
+
+
+@pytest.mark.parametrize("path", ["/api/v1/models", "/api/v1/products?limit=101"])
+def test_response_boundary(app: FastAPI, path: str) -> None:
+    response = request(app, path)
+    assert response.status_code == (422 if "?" in path else 200)
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["cache-control"] == "no-store"
+    assert response.headers["x-frame-options"] == "DENY"
+    assert "default-src 'none'" in response.headers["content-security-policy"]
+
+
+def test_rejects_ambiguous_origins_before_read(app: FastAPI, store: Mock) -> None:
+    for name in ("origin", "host"):
+        response = request(
+            app, "/api/v1/models", headers=[(name, "localhost"), (name, "localhost")]
+        )
+        assert response.status_code == 400
+    assert request(app, "/api/v1/models", headers={"origin": ""}).status_code == 403
+    store.models.assert_not_called()
+
+
+def test_concurrent_request_isolation(app: FastAPI) -> None:
+    async def batch() -> None:
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app), base_url="http://localhost"
+        ) as client:
+            results = await asyncio.gather(
+                *(
+                    client.get("/api/v1/products", params={"offset": i % 2, "limit": 1})
+                    for i in range(12)
+                )
+            )
+        assert len({r.headers["x-request-id"] for r in results}) == 12
+        for i, response in enumerate(results):
+            assert response.status_code == 200 and response.json()["offset"] == i % 2
+
+    asyncio.run(batch())

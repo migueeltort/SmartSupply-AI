@@ -6,8 +6,9 @@ mode=${1:-test}
 case "$mode" in
   test) export SS_DB_NAME=smartsupply_test SS_DISPOSABLE=phase8 SS_SNAPSHOT=demo ;;
   check) export SS_DB_NAME=smartsupply_check SS_DISPOSABLE=phase8 SS_SNAPSHOT=uci-v2 ;;
+  bench) export SS_DB_NAME=smartsupply_bench SS_SNAPSHOT=uci-v2 ;;
   demo|uci-v2) export SS_DB_NAME=smartsupply_dev SS_SNAPSHOT="$mode" ;;
-  *) echo 'Use test, check, demo or uci-v2.' >&2; exit 2 ;;
+  *) echo 'Use test, check, bench, demo or uci-v2.' >&2; exit 2 ;;
 esac
 endpoint=${DOCKER_HOST:-$(docker context inspect --format '{{.Endpoints.docker.Host}}')}
 if [[ "$endpoint" != unix://* || $(docker context inspect --format '{{.Endpoints.docker.Host}}') != unix://* ]]; then
@@ -44,8 +45,8 @@ if [[ "$mode" == check ]]; then
     python integration/verify_release.py
     exit 0
 fi
-python -m smartsupply.database import "$mode"
-python -m smartsupply.database import "$mode"
+python -m smartsupply.database import "$SS_SNAPSHOT"
+python -m smartsupply.database import "$SS_SNAPSHOT"
 # The web process gets SELECT only, separate from the migration owner.
 SS_DB_PASSWORD="$(python -c 'import secrets; print(secrets.token_hex(24))')"
 export SS_DB_USER=ss_reader
@@ -55,5 +56,22 @@ CREATE ROLE ss_reader LOGIN PASSWORD :'local_password';
 GRANT USAGE ON SCHEMA public TO ss_reader;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO ss_reader;
 SQL
+if [[ "$mode" == bench ]]; then
+    docker exec -i "$id" psql -v ON_ERROR_STOP=1 -U postgres -d "$SS_DB_NAME" <<'SQL'
+ANALYZE daily_sales;
+SET ROLE ss_reader;
+BEGIN READ ONLY;
+EXPLAIN (ANALYZE, BUFFERS) SELECT count(*), count(DISTINCT product_id), sum(units)
+FROM daily_sales WHERE snapshot='uci-v2' AND day BETWEEN '2010-12-01' AND '2011-12-08';
+EXPLAIN (ANALYZE, BUFFERS) SELECT coalesce(sum(n),0), count(*), sum(units)
+FROM (SELECT count(*) n, sum(units) units FROM daily_sales
+WHERE snapshot='uci-v2' AND day BETWEEN '2010-12-01' AND '2011-12-08' GROUP BY product_id) p;
+EXPLAIN (ANALYZE, BUFFERS) SELECT day, sum(units) FROM daily_sales
+WHERE snapshot='uci-v2' AND day BETWEEN '2010-12-01' AND '2011-12-08' GROUP BY day ORDER BY day;
+COMMIT;
+SQL
+    python scripts/benchmark.py --postgres
+    exit 0
+fi
 echo 'Local Swagger UI at http://127.0.0.1:8000/docs'
 python -m uvicorn smartsupply.api.app:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log

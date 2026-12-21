@@ -8,7 +8,7 @@ if (!/^http:\/\/(127\.0\.0\.1|localhost):[0-9]{1,5}$/.test(target)) {
 const proxy = Object.fromEntries(['/api/', '/ready', '/health', '/docs', '/openapi.json'].map(path => [path, { target, changeOrigin: false }]))
 export default defineConfig({
   plugins: [react()],
-  server: { host: '127.0.0.1', port: 5173, strictPort: true, proxy },
-  preview: { host: '127.0.0.1', proxy },
+  server: { cors: false, host: '127.0.0.1', port: 5173, strictPort: true, proxy },
+  preview: { cors: false, host: '127.0.0.1', proxy },
   test: { environment: 'jsdom', include: ['src/**/*.test.tsx'], setupFiles: ['./src/setup.ts'], maxWorkers: 2 }
 })
