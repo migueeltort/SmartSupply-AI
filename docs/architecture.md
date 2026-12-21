@@ -2,17 +2,19 @@
 
 ## One application, explicit boundaries
 
-The CLI now calls the [data pipeline](data-pipeline.md) directly. Snapshot storage, input readers and daily aggregation live under `src/smartsupply/data/`. SQLite is temporary local working storage. PostgreSQL application persistence remains planned. The diagram describes the target design. Arrows show calls or data flow. Each Python box belongs to the same application and release.
+The CLI now calls the [data pipeline](data-pipeline.md) directly. Snapshot storage, input readers and daily aggregation live under `src/smartsupply/data/`. SQLite is temporary local working storage. PostgreSQL holds application evidence. The browser client remains planned. Arrows show calls or data flow. Each Python box belongs to the same application and release.
 
 ```mermaid
 flowchart LR
-    Web[React dashboard] --> HTTP[FastAPI adapter]
-    HTTP --> Cases[Application use cases]
-    Batch[Batch commands] --> Cases
+    Web[Future React dashboard] -. JSON .-> HTTP[FastAPI v1]
+    HTTP --> Storage[SQLAlchemy repository]
+    HTTP --> Stock[Inventory policies]
+    Stock --> Forecast[Forecasting and MA28]
+    Batch[Batch commands] --> Cases[Offline studies and imports]
     Cases --> Data[Data validation and preparation]
-    Cases --> Forecast[Training, backtesting and prediction]
-    Cases --> Stock[Inventory policies]
-    Cases --> Storage[Persistence adapter]
+    Cases --> Forecast
+    Cases --> Stock
+    Cases --> Storage
     Storage --> DB[(PostgreSQL)]
 ```
 
@@ -25,8 +27,7 @@ Keep a single composition point for wiring dependencies. Batch jobs can run sepa
 | `data/` | Parse, validate and normalize inputs | Preserve source identity, event time and availability time. Never silently fill unknown sales with zero. |
 | `forecasting/` | Share feature logic between fitting and prediction. Own evaluation and temporal folds. | Accept explicit cutoffs, horizons and versioned inputs. Return forecasts independently of HTTP or SQL. |
 | `inventory/` | Translate dated demand forecasts and inventory position into decisions | Take forecasts as values. Know nothing about model classes. |
-| `application/` | Coordinate imports, experiments, predictions and replenishment | Pass typed inputs between modules and define storage needs as they emerge. |
-| `persistence/` | SQLAlchemy mappings, transactions and queries | Keep ORM objects inside the adapter. Enforce uniqueness and referential integrity in PostgreSQL. |
+| `database/` | SQLAlchemy mappings, transactions and queries | Keep ORM objects inside the adapter. Enforce uniqueness and referential integrity in PostgreSQL. |
 | `api/` | Validate requests and serialize results | Call application use cases. Keep HTTP errors out of the domain. |
 
 The Python package is the backend. A second top-level backend tree would duplicate ownership and complicate imports. Create a module when it has behavior to test. No empty packages, service broker, feature store or orchestration platform are needed today.
@@ -43,7 +44,7 @@ Inventory decisions also require stock on hand, pending deliveries, lead times a
 
 - **Python 3.12, pip and setuptools** give one installable package with pinned development dependencies. A single supported Python minor keeps local and CI checks comparable. Ruff enforces annotation presence. It does not prove type correctness.
 - **Pandas and NumPy** suit an initial in-memory dataset. Measure memory use before adopting distributed processing. Start with naive forecasts, then scikit-learn and XGBoost for tabular lag features. Consider PyTorch only if time-based validation shows a useful gain relative to compute, latency and maintenance.
-- **PostgreSQL and SQLAlchemy** will support consistent inventory records and analytical queries. Use FastAPI for typed HTTP contracts and OpenAPI. React with TypeScript will consume those contracts when stable.
+- **PostgreSQL and SQLAlchemy** support versioned study evidence and analytical queries. Use FastAPI for typed HTTP contracts and OpenAPI. React with TypeScript will consume those contracts when stable.
 - **GitHub Actions** starts with read-only checks. Defer Docker and Compose until there are multiple runtime dependencies. Choose AWS services only after specifying load, budget, identity boundaries and teardown. No resources are provisioned by this design.
 
 ## Inventory replay
@@ -51,3 +52,9 @@ Inventory decisions also require stock on hand, pending deliveries, lead times a
 The weekly simulator lives in `inventory/`. The signals adapter consumes a closed calendar prefix and a forecasting callable. A policy receives a dated signal's numeric values and the current position. It cannot query the source file. Each scenario, policy and product has a separate receipt queue. The coordinator attaches the weekly booking proxy and aggregates outcomes. The CLI exposes the same recommendation function independently of replay.
 
 Weekly transitions match the forecast granularity and avoid simulated intraday precision. The trade-off is that zero closing balances only approximate time out of stock. The lost-sales ledger keeps the historical booking signal exogenous so all policies face the same path. JSON aggregates and SVGs remain separate from local SKU-level traces. See the [contract and assumptions](inventory-optimization.md).
+
+## Storage and request boundaries
+
+The [importer](database.md) runs outside HTTP and loads a verified release in a single transaction. Products and forecasts use snapshot-scoped keys. Study metrics and scenario parameters are shared by all corresponding rows. The [local API](api.md) injects a query interface per request. A closed sales prefix feeds the existing MA28 signal and weekly policy functions. Pydantic maps request fields and filters response fields. The browser will only need the versioned JSON contracts.
+
+This separation keeps the expensive work out of interactive requests. A synchronous connection pool bounds database concurrency. The synthetic release supports walkthroughs without redistributing individual historical rows. The current API is local and anonymous. A public deployment requires separate security and operational work.

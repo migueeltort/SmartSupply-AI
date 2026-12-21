@@ -32,6 +32,8 @@ python -m pip check
 scripts/ml-python -c 'import numpy, pandas, sklearn, xgboost; print(numpy.__version__, pandas.__version__, sklearn.__version__, xgboost.__version__)'
 echo "Environment ready: $env"
 if [[ ${1:-} == --clean ]]; then
+    python -m pip install --only-binary=:all: --find-links .venv-wheels-api -r requirements-web.txt -r requirements-http.txt
+    python -m pip check
     python -m ruff check .
     python -m ruff format --check .
     scripts/ml-python -m pytest -q

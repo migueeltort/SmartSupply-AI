@@ -2,7 +2,11 @@
 
 SmartSupply AI uses UCI Online Retail transactions to investigate a planning question. How many gross units will customers order for each known product over the next seven days?
 
-**Phase 7 · [Inventory simulation and replenishment](docs/inventory-optimization.md) under review**
+**Phase 8 in progress · [Local REST API](docs/api.md) · [PostgreSQL design](docs/database.md)**
+
+The backend connects a versioned sales snapshot to stored forecast runs and simulated inventory decisions. A planner can inspect a weekly forecast and request a pack-rounded recommendation using an explicit stock position. The local demo uses synthetic products. No order is placed.
+
+**Phase 7 · [Inventory simulation and replenishment](docs/inventory-optimization.md)**
 
 How much stock should a planner hold when the next delivery is a week away? The CLI compares five weekly policies in ten simulated scenarios. Across 30,266 historical product-weeks, adding an empirical buffer to MA28 raised simulated unit fill from 66.62% to 85.13% in the base scenario. Mean closing stock rose from 34.74 to 100.06 units. Longer delivery times changed the cost ranking.
 
@@ -18,7 +22,7 @@ A hybrid of a 28-day moving average (MA28) and XGBoost reduced validation MAE by
 
 ![Weekly forecast errors across two periods](docs/evaluation/mae.svg)
 
-Only four late-year weeks informed the final comparison. Gross bookings can include later reversals. Stock availability and lost demand are unknown. This is an offline research project. A REST API and dashboard remain planned.
+Only four late-year weeks informed the final comparison. Gross bookings can include later reversals. Stock availability and lost demand are unknown. This local research project has an unauthenticated API. A browser dashboard remains planned.
 
 [Workbook audit](docs/phase-2-audit.md) · [Exploration](docs/exploratory-data-analysis.md) · [Notebook](notebooks/03_exploratory_data_analysis.ipynb) · [Baselines](docs/baseline-forecasting.md) · [Supervised models](docs/machine-learning-forecasting.md)
 
@@ -39,11 +43,11 @@ The goal is to make the reasoning behind an order traceable, from the sales reco
 | What happened? | Extend the offline analysis with interactive filtering. |
 | What might sell next? | Assess performance over more seasons with independent data. |
 | What should we order? | Extend the simulator to measured stock positions and supplier constraints. |
-| How well does it work? | Track forecast errors and inventory KPIs. Expose forecasts through a REST API and a browser dashboard. |
+| How well does it work? | Track forecast errors and inventory KPIs. Display results from the API in a browser dashboard. |
 
 ## Architecture and technology
 
-A modular monolith will keep business logic in one Python package. A future API and batch commands will call the same use cases. The frontend will consume the API. See the [design decisions](docs/architecture.md) for boundaries and trade-offs.
+A modular monolith keeps business logic in one Python package. The API and batch commands share forecasting and inventory functions. The frontend will consume the API. See the [design decisions](docs/architecture.md) for boundaries and trade-offs.
 
 | Stage | Tools |
 | --- | --- |
@@ -51,15 +55,17 @@ A modular monolith will keep business logic in one Python package. A future API 
 | Data pipeline | Python CSV and XML readers, temporary SQLite storage, SHA-256 snapshots and JSON reports |
 | Exploration and weekly baselines | Python standard library, deterministic CSV and JSON reports, SVG charts |
 | Machine learning | NumPy, pandas, scikit-learn, XGBoost on CPU and optional local Joblib exports |
-| Product (planned) | PostgreSQL, SQLAlchemy, FastAPI, React and TypeScript |
-| Delivery (planned) | Docker, Compose, CI/CD and a cost-reviewed AWS deployment |
+| Local backend | PostgreSQL 16, SQLAlchemy 2, Alembic, Psycopg 3, FastAPI, Pydantic, Uvicorn, HTTPX |
+| Client (planned) | React and TypeScript |
+| Delivery (planned) | Compose, CI/CD and a cost-reviewed AWS deployment |
 
 ## Project structure
 
 | Path | Purpose |
 | --- | --- |
 | `src/smartsupply/` | Installable Python package and command entry point |
-| `tests/` | Offline package, data, temporal isolation and model tests |
+| `tests/` | Offline package, data, temporal isolation, model and HTTP tests |
+| `migrations/`, `integration/` | PostgreSQL schema history and integration checks |
 | `.github/workflows/` | Python check workflow |
 | `docs/` | Architecture and technical decisions |
 | `data/`, `notebooks/`, `scripts/` | Local data policy, exploration rules and automation conventions |
@@ -69,12 +75,12 @@ Ingestion lives in `src/smartsupply/data/`, descriptive analysis in `src/smartsu
 
 ## Getting started
 
-Use Git and CPython 3.12 with pip. Open the repository root in a POSIX shell. The commands below assume access to PyPI or a populated package cache. No database, environment variables, credentials or cloud account are required.
+Use Git and CPython 3.12 with pip. Open the repository root in a POSIX shell. The commands below assume access to PyPI or a populated package cache. The default tests and offline CLI need no database or cloud account.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install --only-binary=:all: -r requirements-dev.txt -r requirements-ml.txt
+python -m pip install --only-binary=:all: -r requirements-dev.txt -r requirements-ml.txt -r requirements-api.txt -r requirements-http.txt
 python -m pip install --no-build-isolation -e .
 python -m pip check
 python -m smartsupply --version
@@ -166,6 +172,17 @@ python -m smartsupply.inventory charts
 
 [Policy assumptions](docs/inventory/protocol.json) · [Simulated results](docs/inventory/results.json) · [Methods and limitations](docs/inventory-optimization.md)
 
+## Try the local backend
+
+With the environment above and a local Docker Engine, run the following commands separately. The second keeps the demo database and HTTP process alive until Ctrl+C.
+
+```sh
+scripts/postgres-local test
+scripts/postgres-local demo
+```
+
+Open [Swagger UI](http://127.0.0.1:8000/docs) and follow the [curl walkthrough](docs/api.md#walkthrough). See [storage and import](docs/database.md) for private historical artifacts. No full dataset download is required for the synthetic demo.
+
 ## Testing
 
 Run these checks at the repository root with the virtual environment active.
@@ -185,7 +202,7 @@ Tests launch the installed package in an isolated interpreter from a temporary d
 3. **Phases 7–9** — Simulate inventory policies and expose results through the database, API and dashboard.
 4. **Phases 10–13** — Harden, package, deploy with approval and publish reproducible evidence.
 
-See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 6 closed with PR #5. Phase 7 awaits review. Further model selection needs a new evaluation period.
+See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 7 closed with PR #6. Phase 8 awaits integration evidence and review. Further model selection needs a new evaluation period.
 
 ## Author
 

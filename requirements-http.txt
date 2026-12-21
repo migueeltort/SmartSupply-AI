@@ -1,0 +1,4 @@
+# In-process API contract tests
+httpx==0.29.0
+httpcore==1.0.9
+certifi==2026.11.20
