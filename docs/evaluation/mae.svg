@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" font-family="Arial, Helvetica, sans-serif" width="960" height="508">
+<title>Mean absolute error</title><desc>Eight validation weeks and four final weeks • Different calendar periods</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect width="8" height="78" fill="#00796f"/>
+<text x="28" y="36" text-anchor="start" font-size="25" fill="#183349" font-weight="700">Mean absolute error</text>
+<text x="28" y="65" text-anchor="start" font-size="16" fill="#183349" font-weight="400">Eight validation weeks and four final weeks • Different calendar periods</text>
+<text x="28" y="104" text-anchor="start" font-size="15" fill="#183349" font-weight="600">Units per product-week</text>
+<text x="816" y="104" text-anchor="end" font-size="15" fill="#315889" font-weight="700">Validation</text>
+<text x="934" y="104" text-anchor="end" font-size="15" fill="#00796f" font-weight="700">Final</text>
+<path d="M25 114H935" stroke="#dce6ec"/>
+<text x="28" y="146" text-anchor="start" font-size="16" fill="#183349" font-weight="600">MA28</text>
+<rect x="195.000" y="125" width="460.805" height="13" rx="2" fill="#315889"/>
+<text x="816" y="146" text-anchor="end" font-size="16" fill="#315889" font-weight="600">27.97</text>
+<rect x="195.000" y="142" width="449.235" height="13" rx="2" fill="#00796f"/>
+<text x="934" y="146" text-anchor="end" font-size="16" fill="#00796f" font-weight="600">27.27</text>
+<path d="M25 176H935" stroke="#dce6ec"/>
+<text x="28" y="208" text-anchor="start" font-size="16" fill="#183349" font-weight="600">Seasonal</text>
+<rect x="195.000" y="187" width="525.000" height="13" rx="2" fill="#315889"/>
+<text x="816" y="208" text-anchor="end" font-size="16" fill="#315889" font-weight="600">31.87</text>
+<rect x="195.000" y="204" width="506.171" height="13" rx="2" fill="#00796f"/>
+<text x="934" y="208" text-anchor="end" font-size="16" fill="#00796f" font-weight="600">30.73</text>
+<path d="M25 238H935" stroke="#dce6ec"/>
+<text x="28" y="270" text-anchor="start" font-size="16" fill="#183349" font-weight="600">Ridge</text>
+<rect x="195.000" y="249" width="462.165" height="13" rx="2" fill="#315889"/>
+<text x="816" y="270" text-anchor="end" font-size="16" fill="#315889" font-weight="600">28.06</text>
+<rect x="195.000" y="266" width="473.295" height="13" rx="2" fill="#00796f"/>
+<text x="934" y="270" text-anchor="end" font-size="16" fill="#00796f" font-weight="600">28.73</text>
+<path d="M25 300H935" stroke="#dce6ec"/>
+<text x="28" y="332" text-anchor="start" font-size="16" fill="#183349" font-weight="600">XGBoost</text>
+<rect x="195.000" y="311" width="454.936" height="13" rx="2" fill="#315889"/>
+<text x="816" y="332" text-anchor="end" font-size="16" fill="#315889" font-weight="600">27.62</text>
+<rect x="195.000" y="328" width="464.378" height="13" rx="2" fill="#00796f"/>
+<text x="934" y="332" text-anchor="end" font-size="16" fill="#00796f" font-weight="600">28.19</text>
+<path d="M25 362H935" stroke="#dce6ec"/>
+<text x="28" y="394" text-anchor="start" font-size="16" fill="#183349" font-weight="600">Hybrid</text>
+<rect x="195.000" y="373" width="444.660" height="13" rx="2" fill="#315889"/>
+<text x="816" y="394" text-anchor="end" font-size="16" fill="#315889" font-weight="600">26.99</text>
+<rect x="195.000" y="390" width="457.439" height="13" rx="2" fill="#00796f"/>
+<text x="934" y="394" text-anchor="end" font-size="16" fill="#00796f" font-weight="600">27.77</text>
+<path d="M195 114 V418" stroke="#8ba1af"/>
+<text x="195" y="436" text-anchor="middle" font-size="13" fill="#183349" font-weight="400">0</text>
+<text x="28" y="479" text-anchor="start" font-size="13" fill="#315889" font-weight="400">UCI ONLINE RETAIL    /    VALIDATION   /   FINAL</text>
+<text x="930" y="479" text-anchor="end" font-size="13" fill="#00796f" font-weight="700">SMARTSUPPLY AI</text>
+</svg>

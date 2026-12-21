@@ -51,6 +51,10 @@ def history_through(panel: Panel, origin: date) -> dict[str, Series]:
     """Include only observations available by the specified close."""
     if not START <= origin <= ORIGINS[-1]:
         raise ValueError("Origin outside development history")
+    return _closed_history(panel, origin)
+
+
+def _closed_history(panel: Panel, origin: date) -> dict[str, Series]:
     series: dict[str, Series] = defaultdict(list)
     for i in range((origin - START).days + 1):
         day = START + i * DAY

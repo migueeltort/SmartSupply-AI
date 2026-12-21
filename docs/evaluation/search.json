@@ -1,0 +1,736 @@
+{
+  "locked": {
+    "Ridge": {
+      "family": "Ridge",
+      "features": [
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_28",
+        "mean_7",
+        "mean_14",
+        "mean_28",
+        "mean_56",
+        "std_28",
+        "max_28",
+        "active_28",
+        "since_sale",
+        "age",
+        "adi",
+        "cv2",
+        "cv2_missing",
+        "abc_a",
+        "abc_b",
+        "month_sin",
+        "month_cos"
+      ],
+      "parameters": {
+        "alpha": 100.0
+      }
+    },
+    "XGBoost": {
+      "family": "XGBoost",
+      "features": [
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_28",
+        "mean_7",
+        "mean_14",
+        "mean_28",
+        "mean_56",
+        "std_28",
+        "max_28",
+        "active_28",
+        "since_sale",
+        "age",
+        "adi",
+        "cv2",
+        "cv2_missing",
+        "abc_a",
+        "abc_b",
+        "month_sin",
+        "month_cos"
+      ],
+      "parameters": {
+        "device": "cpu",
+        "importance_type": "gain",
+        "learning_rate": 0.08,
+        "max_depth": 5,
+        "min_child_weight": 30,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "objective": "count:poisson",
+        "random_state": 42,
+        "reg_lambda": 2.0,
+        "tree_method": "hist"
+      }
+    }
+  },
+  "trials": [
+    {
+      "family": "Ridge",
+      "features": [
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_28",
+        "mean_7",
+        "mean_14",
+        "mean_28",
+        "mean_56",
+        "std_28",
+        "max_28",
+        "active_28",
+        "since_sale",
+        "age",
+        "adi",
+        "cv2",
+        "cv2_missing",
+        "abc_a",
+        "abc_b",
+        "month_sin",
+        "month_cos"
+      ],
+      "parameters": {
+        "alpha": 10.0
+      },
+      "pooled": {
+        "bias": -2.818350793003734,
+        "mae": 22.02405715641737,
+        "n": 10879,
+        "rmse": 70.07520489963942,
+        "volume": 323797,
+        "wape": 73.99689243713331
+      },
+      "weeks": {
+        "2011-08-11": {
+          "bias": 1.350861923133188,
+          "mae": 21.041347841914906,
+          "n": 3602,
+          "rmse": 61.384360831146346,
+          "volume": 96224,
+          "wape": 78.76510530281166
+        },
+        "2011-08-18": {
+          "bias": 1.6041884864460785,
+          "mae": 19.274614709750843,
+          "n": 3606,
+          "rmse": 64.90400729608403,
+          "volume": 92008,
+          "wape": 75.54154056534382
+        },
+        "2011-09-08": {
+          "bias": -11.253431382821553,
+          "mae": 25.689055362224334,
+          "n": 3671,
+          "rmse": 81.95852433431467,
+          "volume": 135565,
+          "wape": 69.56406316875709
+        }
+      }
+    },
+    {
+      "family": "Ridge",
+      "features": [
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_28",
+        "mean_7",
+        "mean_14",
+        "mean_28",
+        "mean_56",
+        "std_28",
+        "max_28",
+        "active_28",
+        "since_sale",
+        "age",
+        "adi",
+        "cv2",
+        "cv2_missing",
+        "abc_a",
+        "abc_b",
+        "month_sin",
+        "month_cos"
+      ],
+      "parameters": {
+        "alpha": 1.0
+      },
+      "pooled": {
+        "bias": -2.6822299843841213,
+        "mae": 22.090379844644566,
+        "n": 10879,
+        "rmse": 70.04758413283271,
+        "volume": 323797,
+        "wape": 74.21972480593959
+      },
+      "weeks": {
+        "2011-08-11": {
+          "bias": 1.5377778919106084,
+          "mae": 21.16141000675227,
+          "n": 3602,
+          "rmse": 61.4606863683073,
+          "volume": 96224,
+          "wape": 79.21453986980553
+        },
+        "2011-08-18": {
+          "bias": 1.7734088505268233,
+          "mae": 19.316048520191664,
+          "n": 3606,
+          "rmse": 64.82428700343591,
+          "volume": 92008,
+          "wape": 75.70392896684108
+        },
+        "2011-09-08": {
+          "bias": -11.199664473379622,
+          "mae": 25.727096846024367,
+          "n": 3671,
+          "rmse": 81.8943769073409,
+          "volume": 135565,
+          "wape": 69.66707669513183
+        }
+      }
+    },
+    {
+      "family": "Ridge",
+      "features": [
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_28",
+        "mean_7",
+        "mean_14",
+        "mean_28",
+        "mean_56",
+        "std_28",
+        "max_28",
+        "active_28",
+        "since_sale",
+        "age",
+        "adi",
+        "cv2",
+        "cv2_missing",
+        "abc_a",
+        "abc_b",
+        "month_sin",
+        "month_cos"
+      ],
+      "parameters": {
+        "alpha": 100.0
+      },
+      "pooled": {
+        "bias": -3.649250471697875,
+        "mae": 21.78628706857735,
+        "n": 10879,
+        "rmse": 70.63167558612379,
+        "volume": 323797,
+        "wape": 73.19802747371132
+      },
+      "weeks": {
+        "2011-08-11": {
+          "bias": 0.22812320499418676,
+          "mae": 20.50671359536345,
+          "n": 3602,
+          "rmse": 61.39742146373928,
+          "volume": 96224,
+          "wape": 76.7637828093814
+        },
+        "2011-08-18": {
+          "bias": 0.5636266920408372,
+          "mae": 19.202438842519342,
+          "n": 3606,
+          "rmse": 65.91207685591984,
+          "volume": 92008,
+          "wape": 75.25866714429696
+        },
+        "2011-09-08": {
+          "bias": -11.592027653906158,
+          "mae": 25.57990743187935,
+          "n": 3671,
+          "rmse": 82.57196350852946,
+          "volume": 135565,
+          "wape": 69.26849864082108
+        }
+      }
+    },
+    {
+      "family": "XGBoost",
+      "features": [
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_28",
+        "mean_7",
+        "mean_14",
+        "mean_28",
+        "mean_56",
+        "std_28",
+        "max_28",
+        "active_28",
+        "since_sale",
+        "age",
+        "adi",
+        "cv2",
+        "cv2_missing",
+        "abc_a",
+        "abc_b",
+        "month_sin",
+        "month_cos"
+      ],
+      "parameters": {
+        "device": "cpu",
+        "importance_type": "gain",
+        "learning_rate": 0.08,
+        "max_depth": 5,
+        "min_child_weight": 10,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "objective": "count:poisson",
+        "random_state": 42,
+        "reg_lambda": 2.0,
+        "tree_method": "hist"
+      },
+      "pooled": {
+        "bias": -1.565449749122382,
+        "mae": 22.079775676589737,
+        "n": 10879,
+        "rmse": 68.84492816430226,
+        "volume": 323797,
+        "wape": 74.18409669812252
+      },
+      "weeks": {
+        "2011-08-11": {
+          "bias": 1.9564448332237179,
+          "mae": 21.486188830040614,
+          "n": 3602,
+          "rmse": 62.07839803269839,
+          "volume": 96224,
+          "wape": 80.43030030533578
+        },
+        "2011-08-18": {
+          "bias": 2.3043605543247407,
+          "mae": 19.246576770024372,
+          "n": 3606,
+          "rmse": 64.07428481902612,
+          "volume": 92008,
+          "wape": 75.431653587414
+        },
+        "2011-09-08": {
+          "bias": -8.822437011405405,
+          "mae": 25.44523878700779,
+          "n": 3671,
+          "rmse": 78.94144579899492,
+          "volume": 135565,
+          "wape": 68.9038259042567
+        }
+      }
+    },
+    {
+      "family": "XGBoost",
+      "features": [
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_28",
+        "mean_7",
+        "mean_14",
+        "mean_28",
+        "mean_56",
+        "std_28",
+        "max_28",
+        "active_28",
+        "since_sale",
+        "age",
+        "adi",
+        "cv2",
+        "cv2_missing",
+        "abc_a",
+        "abc_b",
+        "month_sin",
+        "month_cos"
+      ],
+      "parameters": {
+        "device": "cpu",
+        "importance_type": "gain",
+        "learning_rate": 0.08,
+        "max_depth": 3,
+        "min_child_weight": 10,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "objective": "count:poisson",
+        "random_state": 42,
+        "reg_lambda": 2.0,
+        "tree_method": "hist"
+      },
+      "pooled": {
+        "bias": -1.6801110705978115,
+        "mae": 22.184668895760474,
+        "n": 10879,
+        "rmse": 69.05520574545204,
+        "volume": 323797,
+        "wape": 74.53651915149868
+      },
+      "weeks": {
+        "2011-08-11": {
+          "bias": 1.646235464924511,
+          "mae": 21.444541594460564,
+          "n": 3602,
+          "rmse": 61.993343761865106,
+          "volume": 96224,
+          "wape": 80.27440017381002
+        },
+        "2011-08-18": {
+          "bias": 2.3912701747910683,
+          "mae": 19.610146497761086,
+          "n": 3606,
+          "rmse": 64.8867169641889,
+          "volume": 92008,
+          "wape": 76.85656494101217
+        },
+        "2011-09-08": {
+          "bias": -8.943227657855697,
+          "mae": 25.439821798639272,
+          "n": 3671,
+          "rmse": 78.89944780436343,
+          "volume": 135565,
+          "wape": 68.88915710013998
+        }
+      }
+    },
+    {
+      "family": "XGBoost",
+      "features": [
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_28",
+        "mean_7",
+        "mean_14",
+        "mean_28",
+        "mean_56",
+        "std_28",
+        "max_28",
+        "active_28",
+        "since_sale",
+        "age",
+        "adi",
+        "cv2",
+        "cv2_missing",
+        "abc_a",
+        "abc_b",
+        "month_sin",
+        "month_cos"
+      ],
+      "parameters": {
+        "device": "cpu",
+        "importance_type": "gain",
+        "learning_rate": 0.08,
+        "max_depth": 5,
+        "min_child_weight": 30,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "objective": "count:poisson",
+        "random_state": 42,
+        "reg_lambda": 2.0,
+        "tree_method": "hist"
+      },
+      "pooled": {
+        "bias": -1.5918567507006278,
+        "mae": 22.07680195436271,
+        "n": 10879,
+        "rmse": 68.88141170455846,
+        "volume": 323797,
+        "wape": 74.17410552337172
+      },
+      "weeks": {
+        "2011-08-11": {
+          "bias": 1.956420590101779,
+          "mae": 21.486167486563847,
+          "n": 3602,
+          "rmse": 62.07839497029349,
+          "volume": 96224,
+          "wape": 80.4302204092565
+        },
+        "2011-08-18": {
+          "bias": 2.3046853730761865,
+          "mae": 19.24678440977981,
+          "n": 3606,
+          "rmse": 64.07423826978535,
+          "volume": 92008,
+          "wape": 75.4324673742131
+        },
+        "2011-09-08": {
+          "bias": -8.900989379387488,
+          "mae": 25.43624314716507,
+          "n": 3671,
+          "rmse": 79.03574454693936,
+          "volume": 135565,
+          "wape": 68.87946637645629
+        }
+      }
+    },
+    {
+      "family": "Ridge",
+      "features": [
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_28",
+        "mean_7",
+        "mean_14",
+        "mean_28",
+        "mean_56",
+        "std_28",
+        "active_28",
+        "since_sale",
+        "age",
+        "adi",
+        "cv2",
+        "cv2_missing",
+        "abc_a",
+        "abc_b",
+        "month_sin",
+        "month_cos"
+      ],
+      "parameters": {
+        "alpha": 100.0
+      },
+      "pooled": {
+        "bias": -4.0379643424759335,
+        "mae": 22.059127437590305,
+        "n": 10879,
+        "rmse": 71.6908265937188,
+        "volume": 323797,
+        "wape": 74.11472230858993
+      },
+      "weeks": {
+        "2011-08-11": {
+          "bias": -0.5168184784005864,
+          "mae": 20.563812167444596,
+          "n": 3602,
+          "rmse": 62.07056994388859,
+          "volume": 96224,
+          "wape": 76.97752268367086
+        },
+        "2011-08-18": {
+          "bias": -0.005835450020803049,
+          "mae": 19.61744991533339,
+          "n": 3606,
+          "rmse": 67.44358230717776,
+          "volume": 92008,
+          "wape": 76.88518867347643
+        },
+        "2011-09-08": {
+          "bias": -11.453661479112434,
+          "mae": 25.924781141846175,
+          "n": 3671,
+          "rmse": 83.56243801321396,
+          "volume": 135565,
+          "wape": 70.20239115680101
+        }
+      }
+    },
+    {
+      "family": "Ridge",
+      "features": [
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_28",
+        "mean_7",
+        "mean_14",
+        "mean_28",
+        "mean_56",
+        "std_28",
+        "max_28",
+        "active_28",
+        "since_sale",
+        "age",
+        "adi",
+        "cv2",
+        "cv2_missing",
+        "abc_a",
+        "abc_b"
+      ],
+      "parameters": {
+        "alpha": 100.0
+      },
+      "pooled": {
+        "bias": -1.142940962370505,
+        "mae": 23.12327831749566,
+        "n": 10879,
+        "rmse": 70.55128693987446,
+        "volume": 323797,
+        "wape": 77.6900789124159
+      },
+      "weeks": {
+        "2011-08-11": {
+          "bias": 2.98184140790246,
+          "mae": 22.231728611381318,
+          "n": 3602,
+          "rmse": 61.51805269440358,
+          "volume": 96224,
+          "wape": 83.22111579044261
+        },
+        "2011-08-18": {
+          "bias": 3.032034322292422,
+          "mae": 20.600878352507845,
+          "n": 3606,
+          "rmse": 65.99370119715002,
+          "volume": 92008,
+          "wape": 80.73946541511965
+        },
+        "2011-09-08": {
+          "bias": -9.29124577692178,
+          "mae": 26.475807959328932,
+          "n": 3671,
+          "rmse": 82.2153883868912,
+          "volume": 135565,
+          "wape": 71.69453105056357
+        }
+      }
+    },
+    {
+      "family": "XGBoost",
+      "features": [
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_28",
+        "mean_7",
+        "mean_14",
+        "mean_28",
+        "mean_56",
+        "std_28",
+        "active_28",
+        "since_sale",
+        "age",
+        "adi",
+        "cv2",
+        "cv2_missing",
+        "abc_a",
+        "abc_b",
+        "month_sin",
+        "month_cos"
+      ],
+      "parameters": {
+        "device": "cpu",
+        "importance_type": "gain",
+        "learning_rate": 0.08,
+        "max_depth": 5,
+        "min_child_weight": 30,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "objective": "count:poisson",
+        "random_state": 42,
+        "reg_lambda": 2.0,
+        "tree_method": "hist"
+      },
+      "pooled": {
+        "bias": -1.7681351767837095,
+        "mae": 22.018916171803596,
+        "n": 10879,
+        "rmse": 68.9994122868283,
+        "volume": 323797,
+        "wape": 73.97961964843755
+      },
+      "weeks": {
+        "2011-08-11": {
+          "bias": 1.5920171950937045,
+          "mae": 21.321645275299446,
+          "n": 3602,
+          "rmse": 62.11816676844247,
+          "volume": 96224,
+          "wape": 79.81435637848001
+        },
+        "2011-08-18": {
+          "bias": 2.2856376939559073,
+          "mae": 19.26417239538445,
+          "n": 3606,
+          "rmse": 64.3552932560355,
+          "volume": 92008,
+          "wape": 75.50061479192715
+        },
+        "2011-09-08": {
+          "bias": -9.047125592307953,
+          "mae": 25.409048513665596,
+          "n": 3671,
+          "rmse": 79.08578735557101,
+          "volume": 135565,
+          "wape": 68.80582531897348
+        }
+      }
+    },
+    {
+      "family": "XGBoost",
+      "features": [
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_28",
+        "mean_7",
+        "mean_14",
+        "mean_28",
+        "mean_56",
+        "std_28",
+        "max_28",
+        "active_28",
+        "since_sale",
+        "age",
+        "adi",
+        "cv2",
+        "cv2_missing",
+        "abc_a",
+        "abc_b"
+      ],
+      "parameters": {
+        "device": "cpu",
+        "importance_type": "gain",
+        "learning_rate": 0.08,
+        "max_depth": 5,
+        "min_child_weight": 30,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "objective": "count:poisson",
+        "random_state": 42,
+        "reg_lambda": 2.0,
+        "tree_method": "hist"
+      },
+      "pooled": {
+        "bias": -0.9573179734780675,
+        "mae": 22.263115712118655,
+        "n": 10879,
+        "rmse": 68.90940518115166,
+        "volume": 323797,
+        "wape": 74.80008642209127
+      },
+      "weeks": {
+        "2011-08-11": {
+          "bias": 2.4177811850182946,
+          "mae": 21.662067827570777,
+          "n": 3602,
+          "rmse": 62.67618998303128,
+          "volume": 96224,
+          "wape": 81.08867674895029
+        },
+        "2011-08-18": {
+          "bias": 2.995735055958636,
+          "mae": 19.592608898630157,
+          "n": 3606,
+          "rmse": 64.42731912045667,
+          "volume": 92008,
+          "wape": 76.78783115431305
+        },
+        "2011-09-08": {
+          "bias": -8.152037775453728,
+          "mae": 25.47608821268553,
+          "n": 3671,
+          "rmse": 78.36029519998453,
+          "volume": 135565,
+          "wape": 68.98736386882203
+        }
+      }
+    }
+  ]
+}

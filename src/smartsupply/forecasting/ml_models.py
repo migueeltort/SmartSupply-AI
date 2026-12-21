@@ -58,8 +58,8 @@ PARAMS = {
 }
 
 
-def estimator(name: str, mean: float) -> RegressorMixin:
-    params = PARAMS[name]
+def estimator(name: str, mean: float, overrides: dict | None = None) -> RegressorMixin:
+    params = {**PARAMS[name], **(overrides or {})}
     if name == "Ridge":
         return make_pipeline(StandardScaler(), Ridge(**params))
     if name == "Forest":
@@ -92,12 +92,16 @@ def fit_predict(
     names: tuple[str, ...] = NAMES,
     *,
     save_to: Path | None = None,
+    columns: tuple[str, ...] = FEATURES,
+    overrides: dict | None = None,
 ) -> dict[str, Output]:
     fold.validate()
-    x = fold.train.loc[:, FEATURES].to_numpy(dtype=float)
+    if not columns or not set(columns) <= set(FEATURES):
+        raise ValueError("Unexpected feature columns")
+    x = fold.train.loc[:, columns].to_numpy(dtype=float)
     y = fold.train.actual_units.to_numpy(dtype=float)
     mask = fold.current.age.to_numpy() < HORIZON
-    test = fold.current.loc[~mask, FEATURES].to_numpy(dtype=float)
+    test = fold.current.loc[~mask, columns].to_numpy(dtype=float)
     if (
         len(fallback) != len(mask)
         or not all(np.isfinite(a).all() for a in (x, y, test, fallback))
@@ -109,7 +113,7 @@ def fit_predict(
     outputs = {}
     with threadpool_limits(limits=1):
         for name in names:
-            model = estimator(name, float(y.mean()))
+            model = estimator(name, float(y.mean()), overrides)
             start = perf_counter()
             model.fit(x, y)
             trained = perf_counter()
@@ -122,11 +126,11 @@ def fit_predict(
             importance = {}
             if name == "Ridge":
                 importance = dict(
-                    zip(FEATURES, map(float, model[-1].coef_), strict=True)
+                    zip(columns, map(float, model[-1].coef_), strict=True)
                 )
             elif name != "HistGB":
                 importance = dict(
-                    zip(FEATURES, map(float, model.feature_importances_), strict=True)
+                    zip(columns, map(float, model.feature_importances_), strict=True)
                 )
             outputs[name] = Output(
                 values,
