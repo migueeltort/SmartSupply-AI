@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- Closed Phase 5 after PR #4 and documented the Phase 6A evaluation design. Optimization and final evaluation remain pending.
+- Closed Phase 5 after PR #4 and documented the Phase 6A evaluation design.
+- Recorded 46 development fits and froze the Hybrid procedure before the final four weeks. Added guarded evaluation, exact replay and integrity checks.
+- Added the final model card, aggregate scores and 13 reproducible charts. Retained MA28 after Hybrid increased final MAE by 1.83% despite a 3.50% validation reduction.
 
 - Added 20 origin-bounded features and CPU training for Ridge, Random Forest, histogram gradient boosting and XGBoost. Recorded validation errors, paired differences, fallback counts, feature diagnostics and ten SVG charts.
 - Added the forecasting ML subcommands, optional local model exports, the Intel Mac OpenMP launcher, pinned ML dependencies and Linux CPU workflow installation.

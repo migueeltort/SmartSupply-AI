@@ -1,10 +1,18 @@
 # SmartSupply AI
 
-An end-to-end machine learning platform for demand forecasting and intelligent inventory optimization.
+SmartSupply AI uses UCI Online Retail transactions to investigate a planning question. How many gross units will customers order for each known product over the next seven days?
 
-**Status · Phase 6A — [Model evaluation plan](docs/model-evaluation-plan.md)**
+**Phase 6D · [Final evaluation available for review](docs/model-evaluation.md)**
 
-The Python CLI imports retail invoice lines, checks their integrity, quarantines unsuitable records and produces daily product sales with a quality report. The [full workbook audit](docs/phase-2-audit.md) is available. Phases 1–5 have been approved. [Explore the training data](docs/exploratory-data-analysis.md) or open the [notebook](notebooks/03_exploratory_data_analysis.ipynb). [Phase 4](https://github.com/migueeltort/SmartSupply-AI/pull/3) established the [weekly baselines](docs/baseline-forecasting.md). [Phase 5](docs/machine-learning-forecasting.md) compares four supervised models on the same 30,266 product-weeks.
+The Python CLI checks and aggregates invoice lines, builds product histories at each Thursday close and compares weekly forecasts. Each expanding fit sees only labels that have closed by that date. The [frozen protocol](docs/evaluation/frozen.json) fixed the model, routing rules and acceptance criteria before the four final weeks.
+
+A hybrid of a 28-day moving average (MA28) and XGBoost reduced validation MAE by **3.50%** across 30,266 product-weeks. On 15,590 subsequent cases it increased error by **1.83%**. MA28 remains the reference at **27.27 units MAE**. Ridge had the lowest final RMSE. The comparison also includes Seasonal Naive and standalone XGBoost.
+
+![Weekly forecast errors across two periods](docs/evaluation/mae.svg)
+
+Only four late-year weeks informed the final comparison. Gross bookings can include later reversals. Stock availability and lost demand are unknown. This is an offline research project. Inventory simulation, a REST API and a dashboard are planned.
+
+[Workbook audit](docs/phase-2-audit.md) · [Exploration](docs/exploratory-data-analysis.md) · [Notebook](notebooks/03_exploratory_data_analysis.ipynb) · [Baselines](docs/baseline-forecasting.md) · [Supervised models](docs/machine-learning-forecasting.md)
 
 [Dataset comparison](docs/datasets.md) · [Data contract](docs/data-contract.md) · [Pipeline guide](docs/data-pipeline.md)
 
@@ -21,7 +29,7 @@ The goal is to make the reasoning behind an order traceable, from the sales reco
 | Question | Planned capability |
 | --- | --- |
 | What happened? | Extend the offline analysis with interactive filtering. |
-| What might sell next? | Compare learned forecasts with the existing baselines at the same historical cutoffs. |
+| What might sell next? | Assess performance over more seasons with independent data. |
 | What should we order? | Estimate stockout risk and propose order dates and quantities under explicit lead-time and stock assumptions. |
 | How well does it work? | Track forecast errors and inventory KPIs. Expose forecasts through a REST API and a browser dashboard. |
 
@@ -91,7 +99,7 @@ With the [audited ZIP and daily-v2 files](docs/phase-2-audit.md) present, regene
 python -m smartsupply.eda
 ```
 
-The notebook can also run from the checked-in aggregates without the raw data. The [temporal protocol](docs/temporal-protocol.md) reserves the last four eligible weeks for final evaluation.
+The notebook can also run from the checked-in aggregates without the raw data. The [temporal protocol](docs/temporal-protocol.md) reserved the last four eligible weeks for final evaluation.
 
 ## Validate weekly forecasts
 
@@ -103,13 +111,13 @@ python -m smartsupply.forecasting scores
 python -m smartsupply.forecasting report
 ```
 
-The [validation report](docs/baseline-forecasting.md) recommends a 28-day moving average as a reference. It scored 27.97 units MAE and 71.23% WAPE across 30,266 product-weeks. The target is gross recorded orders. Final evaluation remains locked.
+The [validation report](docs/baseline-forecasting.md) recommends a 28-day moving average as a reference. It scored 27.97 units MAE and 71.23% WAPE across 30,266 product-weeks. The target is gross recorded orders.
 
 ![Weekly baseline errors](docs/baselines/errors.svg)
 
 ## Compare supervised forecasts
 
-[Read the validation study](docs/machine-learning-forecasting.md) or inspect the [paired metrics](docs/ml/metrics.json). XGBoost reduced MAE by 1.23% versus MA28. MA28 was closer in 21,383 cases, and Ridge had the lowest RMSE. The four reserved weeks remain untouched.
+[Read the validation study](docs/machine-learning-forecasting.md) or inspect the [paired metrics](docs/ml/metrics.json). XGBoost reduced MAE by 1.23% versus MA28. MA28 was closer in 21,383 cases, and Ridge had the lowest RMSE. Phase 5 used validation dates only.
 
 ![Weekly errors on identical product panels](docs/ml/errors.svg)
 
@@ -121,6 +129,17 @@ scripts/ml-python -m smartsupply.forecasting ml scores
 scripts/ml-python -m smartsupply.forecasting ml inspect --product 23166
 scripts/ml-python -m smartsupply.forecasting ml report --output data/ml/reproduced
 ```
+
+## Inspect the frozen evaluation
+
+Rebuild all 13 charts from public aggregate evidence and inspect the protocol without accessing transaction data or training any models.
+
+```sh
+python -m smartsupply.forecasting.final_charts
+scripts/ml-python -m smartsupply.forecasting.final protocol
+```
+
+See the [final model card and reproduction guide](docs/model-evaluation.md) for the comparison, coverage, error analysis, safeguards and replay requirements.
 
 ## Testing
 
@@ -141,7 +160,7 @@ Tests launch the installed package in an isolated interpreter from a temporary d
 3. **Phases 7–9** — Simulate inventory policies and expose results through the database, API and dashboard.
 4. **Phases 10–13** — Harden, package, deploy with approval and publish reproducible evidence.
 
-See [all 13 phases and acceptance criteria](ROADMAP.md). The final four weeks remain reserved for Phase 6.
+See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 6 awaits review. Further model selection needs a new evaluation period.
 
 ## Author
 

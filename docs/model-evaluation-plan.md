@@ -1,6 +1,6 @@
 # Phase 6A · Model evaluation plan
 
-**Infrastructure implemented.** A real development run requires separate approval. The [temporal protocol](temporal-protocol.md) remains in force. No final outcomes informed this plan.
+**Historical plan.** The authorized development run and [final comparison](model-evaluation.md) are recorded separately. The [temporal protocol](temporal-protocol.md) remains in force. No final outcomes informed this plan.
 
 ## Decision and evidence
 
@@ -58,7 +58,7 @@ Proposed engineering thresholds, fixed before running these experiments, reflect
 
 If none qualify, retain MA28. Among qualifiers within 0.1% of the lowest qualifying MAE, prefer lower RMSE, then smaller absolute bias, then Ridge, XGBoost, routing in that order. Report paired wins, losses and ties, leave-one-week-out MAE differences, segment errors, quiet weeks, large totals, clipping, fallbacks and CPU timings. Treat overlapping histories and eight weeks as limited evidence. Do not claim significance from independent SKU-week assumptions.
 
-## Final evaluation, still sealed
+## Final evaluation as planned before access
 
 Before opening the holdout, commit the chosen policy, comparator, hashes, versions, seed, features, parameters, training schedule, eligibility, metrics and failure rules. Verify temporal mutation tests and repeatability. Keep final access separate from development commands.
 
@@ -72,7 +72,7 @@ Defer PyTorch and LSTMs. The first fit has only 34 usable weekly origins despite
 
 ## Development CLI
 
-From the repository root with the Phase 5 environment active, preview the fixed schedule without opening any data. Only the second command performs fits. Use it once after authorization. The third command verifies saved artifact hashes and prints the selection without refitting.
+From the repository root with the Phase 5 environment active, preview the fixed schedule without opening any data. Only the second command performs fits. The original run has already taken place. Use the results command for inspection. The third command verifies saved artifact hashes and prints the selection without refitting.
 
 ```sh
 scripts/ml-python -m smartsupply.forecasting.experiment plan

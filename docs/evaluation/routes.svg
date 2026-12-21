@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" font-family="Arial, Helvetica, sans-serif">
+<title>Hybrid forecast sources</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="40" text-anchor="start" font-size="26" fill="#183349" font-weight="700">Which forecasts did Hybrid use?</text>
+<text x="30" y="71" text-anchor="start" font-size="16" fill="#183349" font-weight="400">Each strip represents the full eligible panel. Fallback uses MA28.</text>
+<text x="30" y="120" text-anchor="start" font-size="16" fill="#183349" font-weight="600">Product-weeks</text>
+<text x="210" y="120" text-anchor="start" font-size="15" fill="#315889" font-weight="600">MA28  11,908  (76.38%)</text>
+<rect x="30.000" y="132" width="687.441" height="25" fill="#315889"/>
+<text x="457" y="120" text-anchor="start" font-size="15" fill="#00796f" font-weight="600">XGBoost  3,647  (23.39%)</text>
+<rect x="717.441" y="132" width="210.539" height="25" fill="#00796f"/>
+<text x="704" y="120" text-anchor="start" font-size="15" fill="#b74721" font-weight="600">Fallback  35  (0.22%)</text>
+<rect x="927.979" y="132" width="2.021" height="25" fill="#b74721"/>
+<text x="30" y="207" text-anchor="start" font-size="16" fill="#183349" font-weight="600">Recorded units</text>
+<text x="210" y="207" text-anchor="start" font-size="15" fill="#315889" font-weight="600">MA28  174,961  (24.62%)</text>
+<rect x="30.000" y="219" width="221.597" height="25" fill="#315889"/>
+<text x="457" y="207" text-anchor="start" font-size="15" fill="#00796f" font-weight="600">XGBoost  534,028  (75.15%)</text>
+<rect x="251.597" y="219" width="676.373" height="25" fill="#00796f"/>
+<text x="704" y="207" text-anchor="start" font-size="15" fill="#b74721" font-weight="600">Fallback  1,603  (0.23%)</text>
+<rect x="927.970" y="219" width="2.030" height="25" fill="#b74721"/>
+<text x="30" y="302" text-anchor="start" font-size="13" fill="#315889" font-weight="400">UCI ONLINE RETAIL   /   FINAL   /   11 NOV – 08 DEC 2011</text>
+</svg>
