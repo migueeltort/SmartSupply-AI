@@ -1,0 +1,38 @@
+#!/bin/bash
+# Keep the relocatable Intel Mac runtime and virtual environments inside this checkout.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+unset PYTHONHOME PYTHONPATH
+home="$PWD/.venv-python/cpython-3.12.16-macos-x86_64-none"
+env="$PWD/.venv-inventory"
+if [[ ${1:-} == --clean ]]; then
+    env=$(mktemp -d "$PWD/.venv-verify.XXXXXXXX")
+fi
+if [[ ! -d "$home" ]]; then
+    mkdir -p "$PWD/.venv-python"
+    if [[ -n ${STANDALONE_ROOT:-} ]]; then
+        # Supply only a trusted, relocatable python-build-standalone distribution.
+        [[ -x "$STANDALONE_ROOT/bin/python3.12" ]] || exit 1
+        cp -R "$STANDALONE_ROOT" "$home"
+    else
+        UV_PYTHON_INSTALL_DIR="$PWD/.venv-python" UV_CACHE_DIR="$PWD/.venv-python/cache" \
+            "${UV_BIN:-uv}" python install 3.12.16 --no-bin
+    fi
+fi
+"$home/bin/python3.12" -I -c 'import sys, ssl, venv, sqlite3, ensurepip; assert sys.version_info[:3] == (3,12,16)'
+if [[ ! -e "$env/pyvenv.cfg" ]]; then
+    "$home/bin/python3.12" -I -m venv "$env"
+fi
+source "$env/bin/activate"
+python -I -c 'import sys; assert sys.version_info[:3] == (3,12,16)'
+export PIP_NO_CACHE_DIR=1 PIP_NO_INDEX=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+python -m pip install --only-binary=:all: --find-links .venv-wheels-ml -r requirements-dev.txt -r requirements-ml.txt
+python -m pip install --no-build-isolation -e .
+python -m pip check
+scripts/ml-python -c 'import numpy, pandas, sklearn, xgboost; print(numpy.__version__, pandas.__version__, sklearn.__version__, xgboost.__version__)'
+echo "Environment ready: $env"
+if [[ ${1:-} == --clean ]]; then
+    python -m ruff check .
+    python -m ruff format --check .
+    scripts/ml-python -m pytest -q
+fi

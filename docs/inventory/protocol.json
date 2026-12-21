@@ -1,0 +1,136 @@
+{
+  "cohorts": "15 Sep ABC, frequency, variability, history and later entrants",
+  "comparison": "Cost vs pooled fill Pareto frontier by scenario. No tuning.",
+  "controls": "Fixed opening 56-day rate, previous week, MA28, MA28 with service or shortage/(shortage+holding) quantile. Round lots up.",
+  "dataset": "UCI Online Retail daily-v2",
+  "errors": "Closed overlapping k-week actual minus k times contemporaneous forecast. Rank ceil((n+1)q), min 12. Otherwise max of zero, worst error and peak weekly sales.",
+  "events": "Receive due lots, review, order for t+L, consume next week's bookings, charge lost sales, closing stock and order fees. No salvage.",
+  "example": "85123A",
+  "forecast": "MA28 repeated flat over lead and protection",
+  "forecast_horizon": 7,
+  "initial": "First eligible close, opening weeks times trailing 56-day weekly rate, rounded up. Empty pipeline. No warm-up.",
+  "metrics": "Pooled fill, complete receipt cycles, lost units, shortage weeks, closing zeros, stock, orders, costs, terminal stock and pipeline.",
+  "origins": [
+    "2011-09-15",
+    "2011-09-22",
+    "2011-09-29",
+    "2011-10-06",
+    "2011-10-13",
+    "2011-10-20",
+    "2011-10-27",
+    "2011-11-03"
+  ],
+  "policies": [
+    "Fixed",
+    "LastWeek",
+    "MA28",
+    "Buffered",
+    "CostRatio"
+  ],
+  "review_period": 1,
+  "scenarios": {
+    "base": {
+      "holding_cost": 0.2,
+      "initial_weeks": 2,
+      "lead_time": 1,
+      "ordering_cost": 5.0,
+      "pack": 1,
+      "service_level": 0.9,
+      "shortage_cost": 2.0,
+      "unit_purchase_cost": 0.0
+    },
+    "deep": {
+      "holding_cost": 0.2,
+      "initial_weeks": 4,
+      "lead_time": 1,
+      "ordering_cost": 5.0,
+      "pack": 1,
+      "service_level": 0.9,
+      "shortage_cost": 2.0,
+      "unit_purchase_cost": 0.0
+    },
+    "empty": {
+      "holding_cost": 0.2,
+      "initial_weeks": 0,
+      "lead_time": 1,
+      "ordering_cost": 5.0,
+      "pack": 1,
+      "service_level": 0.9,
+      "shortage_cost": 2.0,
+      "unit_purchase_cost": 0.0
+    },
+    "lead2": {
+      "holding_cost": 0.2,
+      "initial_weeks": 2,
+      "lead_time": 2,
+      "ordering_cost": 5.0,
+      "pack": 1,
+      "service_level": 0.9,
+      "shortage_cost": 2.0,
+      "unit_purchase_cost": 0.0
+    },
+    "lead3": {
+      "holding_cost": 0.2,
+      "initial_weeks": 2,
+      "lead_time": 3,
+      "ordering_cost": 5.0,
+      "pack": 1,
+      "service_level": 0.9,
+      "shortage_cost": 2.0,
+      "unit_purchase_cost": 0.0
+    },
+    "low_penalty": {
+      "holding_cost": 0.2,
+      "initial_weeks": 2,
+      "lead_time": 1,
+      "ordering_cost": 5.0,
+      "pack": 1,
+      "service_level": 0.9,
+      "shortage_cost": 0.5,
+      "unit_purchase_cost": 0.0
+    },
+    "pack6": {
+      "holding_cost": 0.2,
+      "initial_weeks": 2,
+      "lead_time": 1,
+      "ordering_cost": 5.0,
+      "pack": 6,
+      "service_level": 0.9,
+      "shortage_cost": 2.0,
+      "unit_purchase_cost": 0.0
+    },
+    "service95": {
+      "holding_cost": 0.2,
+      "initial_weeks": 2,
+      "lead_time": 1,
+      "ordering_cost": 5.0,
+      "pack": 1,
+      "service_level": 0.95,
+      "shortage_cost": 2.0,
+      "unit_purchase_cost": 0.0
+    },
+    "setup": {
+      "holding_cost": 0.2,
+      "initial_weeks": 2,
+      "lead_time": 1,
+      "ordering_cost": 25.0,
+      "pack": 1,
+      "service_level": 0.9,
+      "shortage_cost": 2.0,
+      "unit_purchase_cost": 0.0
+    },
+    "storage": {
+      "holding_cost": 0.5,
+      "initial_weeks": 2,
+      "lead_time": 1,
+      "ordering_cost": 5.0,
+      "pack": 1,
+      "service_level": 0.9,
+      "shortage_cost": 2.0,
+      "unit_purchase_cost": 0.0
+    }
+  },
+  "sha256": "dc9eb327208cf5d2d7711c75361e6bd76b55478723053d6920ce4386d7965899",
+  "study": "Retrospective weekly lost sales, simulated currency (SCU)",
+  "version": 1
+}

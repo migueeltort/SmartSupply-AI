@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="428" viewBox="0 0 920 428" font-family="Arial, Helvetica, sans-serif">
+<title>Average closing inventory</title>
+<desc>Simulated base scenario • Same weekly bookings and eligibility</desc>
+<rect width="100%" height="100%" fill="white"/>
+<rect width="8" height="83" fill="#00796f"/>
+<text x="32.0" y="38.0" text-anchor="start" fill="#183349" font-size="26" font-weight="700">Average closing inventory</text>
+<text x="32.0" y="68.0" text-anchor="start" fill="#4d657b" font-size="16" font-weight="400">Simulated base scenario • Same weekly bookings and eligibility</text>
+<text x="170.0" y="111.0" text-anchor="start" fill="#315889" font-size="16" font-weight="600">Units per SKU-week</text>
+<text x="137.0" y="154.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Fixed</text>
+<rect x="157.00" y="137" width="311.02" height="23" fill="#315889"/>
+<text x="881.0" y="154.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">63.76</text>
+<text x="137.0" y="200.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">LastWeek</text>
+<rect x="157.00" y="183" width="344.11" height="23" fill="#315889"/>
+<text x="881.0" y="200.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">70.55</text>
+<text x="137.0" y="246.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">MA28</text>
+<rect x="157.00" y="229" width="169.44" height="23" fill="#315889"/>
+<text x="881.0" y="246.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">34.74</text>
+<text x="137.0" y="292.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">Buffered</text>
+<rect x="157.00" y="275" width="488.08" height="23" fill="#315889"/>
+<text x="881.0" y="292.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">100.06</text>
+<text x="137.0" y="338.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">CostRatio</text>
+<rect x="157.00" y="321" width="565.00" height="23" fill="#315889"/>
+<text x="881.0" y="338.0" text-anchor="end" fill="#183349" font-size="16" font-weight="600">115.83</text>
+<text x="460.0" y="389.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="600">Units per SKU-week</text>
+<text x="32.0" y="416.0" text-anchor="start" fill="#4d657b" font-size="12" font-weight="400">UCI ONLINE RETAIL    /    SIMULATION   /   16 SEP – 10 NOV 2011</text>
+<text x="890.0" y="416.0" text-anchor="end" fill="#00796f" font-size="12" font-weight="700">SMARTSUPPLY AI</text>
+</svg>

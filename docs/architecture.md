@@ -45,3 +45,9 @@ Inventory decisions also require stock on hand, pending deliveries, lead times a
 - **Pandas and NumPy** suit an initial in-memory dataset. Measure memory use before adopting distributed processing. Start with naive forecasts, then scikit-learn and XGBoost for tabular lag features. Consider PyTorch only if time-based validation shows a useful gain relative to compute, latency and maintenance.
 - **PostgreSQL and SQLAlchemy** will support consistent inventory records and analytical queries. Use FastAPI for typed HTTP contracts and OpenAPI. React with TypeScript will consume those contracts when stable.
 - **GitHub Actions** starts with read-only checks. Defer Docker and Compose until there are multiple runtime dependencies. Choose AWS services only after specifying load, budget, identity boundaries and teardown. No resources are provisioned by this design.
+
+## Inventory replay
+
+The weekly simulator lives in `inventory/`. The signals adapter consumes a closed calendar prefix and a forecasting callable. A policy receives a dated signal's numeric values and the current position. It cannot query the source file. Each scenario, policy and product has a separate receipt queue. The coordinator attaches the weekly booking proxy and aggregates outcomes. The CLI exposes the same recommendation function independently of replay.
+
+Weekly transitions match the forecast granularity and avoid simulated intraday precision. The trade-off is that zero closing balances only approximate time out of stock. The lost-sales ledger keeps the historical booking signal exogenous so all policies face the same path. JSON aggregates and SVGs remain separate from local SKU-level traces. See the [contract and assumptions](inventory-optimization.md).

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Recorded Phase 6 approval and the merge of PR #5. MA28 remains the seven-day reference.
+- Added retrospective weekly lost-sales simulation, dated replenishment advice, empirical protection buffers, pack rounding and cost versus service comparisons.
+- Added ten simulated inventory scenarios, aggregate evidence, twelve SVGs, offline tests and a project-local Python 3.12.16 setup for Intel Macs.
+
 - Closed Phase 5 after PR #4 and documented the Phase 6A evaluation design.
 - Recorded 46 development fits and froze the Hybrid procedure before the final four weeks. Added guarded evaluation, exact replay and integrity checks.
 - Added the final model card, aggregate scores and 13 reproducible charts. Retained MA28 after Hybrid increased final MAE by 1.83% despite a 3.50% validation reduction.

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="465" viewBox="0 0 920 465" font-family="Arial, Helvetica, sans-serif">
+<title>Two separate stock calculations</title>
+<desc>Simulated base scenario • Catalog totals in units</desc>
+<rect width="100%" height="100%" fill="white"/>
+<rect width="8" height="83" fill="#00796f"/>
+<text x="32.0" y="38.0" text-anchor="start" fill="#183349" font-size="26" font-weight="700">Two separate stock calculations</text>
+<text x="32.0" y="68.0" text-anchor="start" fill="#4d657b" font-size="16" font-weight="400">Simulated base scenario • Catalog totals in units</text>
+<text x="107.0" y="365.0" text-anchor="end" fill="#4d657b" font-size="14" font-weight="400">0</text>
+<path d="M119 360H884" stroke="#dce6ec"/>
+<text x="107.0" y="310.0" text-anchor="end" fill="#4d657b" font-size="14" font-weight="400">99,000</text>
+<path d="M119 305H884" stroke="#dce6ec"/>
+<text x="107.0" y="255.0" text-anchor="end" fill="#4d657b" font-size="14" font-weight="400">198,000</text>
+<path d="M119 250H884" stroke="#dce6ec"/>
+<text x="107.0" y="200.0" text-anchor="end" fill="#4d657b" font-size="14" font-weight="400">297,000</text>
+<path d="M119 195H884" stroke="#dce6ec"/>
+<text x="107.0" y="145.0" text-anchor="end" fill="#4d657b" font-size="14" font-weight="400">396,000</text>
+<path d="M119 140H884" stroke="#dce6ec"/>
+<text x="132.0" y="390.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">09-15</text>
+<text x="236.0" y="390.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">09-22</text>
+<text x="340.0" y="390.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">09-29</text>
+<text x="444.0" y="390.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">10-06</text>
+<text x="548.0" y="390.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">10-13</text>
+<text x="652.0" y="390.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">10-20</text>
+<text x="756.0" y="390.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">10-27</text>
+<text x="860.0" y="390.0" text-anchor="middle" fill="#183349" font-size="15" font-weight="400">11-03</text>
+<text x="130.0" y="110.0" text-anchor="start" fill="#315889" font-size="16" font-weight="600">Protection buffer (2 weeks)</text>
+<polyline points="132,190.79 236,185.55 340,179.89 444,168.89 548,162.57 652,158.68 756,154.55 860,151.29" stroke="#315889" fill="none" stroke-width="3"/>
+<circle cx="132" cy="190.79" r="4" fill="#315889"/>
+<circle cx="236" cy="185.55" r="4" fill="#315889"/>
+<circle cx="340" cy="179.89" r="4" fill="#315889"/>
+<circle cx="444" cy="168.89" r="4" fill="#315889"/>
+<circle cx="548" cy="162.57" r="4" fill="#315889"/>
+<circle cx="652" cy="158.68" r="4" fill="#315889"/>
+<circle cx="756" cy="154.55" r="4" fill="#315889"/>
+<circle cx="860" cy="151.29" r="4" fill="#315889"/>
+<text x="465.0" y="110.0" text-anchor="start" fill="#00796f" font-size="16" font-weight="600">Diagnostic reorder point (1 week)</text>
+<polyline points="132,186.90 236,167.91 340,160.41 444,140.86 548,161.65 652,161.93 756,158.42 860,164.98" stroke="#00796f" fill="none" stroke-width="3"/>
+<circle cx="132" cy="186.90" r="4" fill="#00796f"/>
+<circle cx="236" cy="167.91" r="4" fill="#00796f"/>
+<circle cx="340" cy="160.41" r="4" fill="#00796f"/>
+<circle cx="444" cy="140.86" r="4" fill="#00796f"/>
+<circle cx="548" cy="161.65" r="4" fill="#00796f"/>
+<circle cx="652" cy="161.93" r="4" fill="#00796f"/>
+<circle cx="756" cy="158.42" r="4" fill="#00796f"/>
+<circle cx="860" cy="164.98" r="4" fill="#00796f"/>
+<text x="460.0" y="426.0" text-anchor="middle" fill="#183349" font-size="16" font-weight="600">Review origin (month-day) • Following week&#x27;s activity</text>
+<text x="32.0" y="453.0" text-anchor="start" fill="#4d657b" font-size="12" font-weight="400">UCI ONLINE RETAIL    /    SIMULATION   /   16 SEP – 10 NOV 2011</text>
+<text x="890.0" y="453.0" text-anchor="end" fill="#00796f" font-size="12" font-weight="700">SMARTSUPPLY AI</text>
+</svg>
