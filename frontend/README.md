@@ -1,3 +1,3 @@
-# Dashboard boundary
+# SmartSupply AI web client
 
-Phase 9 will consume the REST contract from Phase 8. Display forecast origins, horizons, units and data freshness. Keep calculations in the Python package so API and dashboard results agree. No frontend runtime is required today.
+React, TypeScript and Vite consume the local FastAPI application over HTTP. Read the [dashboard guide](../docs/dashboard.md) for the development setup, release selection, reproducible checks and browser walkthrough. API contracts are centralized in `src/api.ts`. All forecasting and stock calculations remain in Python.

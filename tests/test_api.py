@@ -232,3 +232,35 @@ def test_policy_with_pipeline_stock(app: FastAPI, store: Mock, policy: str) -> N
         "fallback",
     ):
         assert r.json()[k] == expected[k]
+
+
+def test_dashboard_series(app: FastAPI, store: Mock) -> None:
+    store.daily.return_value = {
+        date(2011, 9, 23): 4,
+        date(2011, 9, 16): 2,
+        date(2011, 9, 22): 9,
+    }
+    url = V1 + "/analytics/sales?start=2011-09-16&end=2011-09-24&product_id=10001"
+    assert "series" not in request(app, url).json()
+    assert request(app, url + "&bucket=weekly").json()["series"] == [
+        dict(start="2011-09-16", end="2011-09-22", units=11, observed_days=2),
+        dict(start="2011-09-23", end="2011-09-24", units=4, observed_days=1),
+    ]
+    store.daily.assert_called_once_with(date(2011, 9, 16), date(2011, 9, 24), "10001")
+    assert len(request(app, url + "&bucket=daily").json()["series"]) == 3
+    assert request(app, url + "&bucket=bad").status_code == 422
+
+
+def test_historical_outcome_is_opt_in(app: FastAPI, store: Mock) -> None:
+    url = V1 + "/products/10001/forecasts"
+    assert "actual_units" not in request(app, url).json()["items"][0]
+    store.daily.assert_not_called()
+    store.daily.return_value = {date(2011, 9, 16): 2, date(2011, 9, 22): 9}
+    row = request(app, url + "?include_actual=true").json()["items"][0]
+    assert row["actual_units"] == 11 and row["predicted"] == 7
+    store.daily.assert_called_once_with(date(2011, 9, 16), date(2011, 9, 22), "10001")
+    store.daily.return_value = {}
+    assert (
+        request(app, url + "?include_actual=true").json()["items"][0]["actual_units"]
+        == 0
+    )

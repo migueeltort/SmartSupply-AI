@@ -75,6 +75,21 @@ async def verify_api() -> None:
         sales = (await client.get(api + "/analytics/sales?end=2011-12-09")).json()
         assert sales["units"] == 5629298 and sales["observations"] == 275982
         assert sales["products"] == 3919 and sales["includes_partial_day"]
+        weekly = (await client.get(api + "/analytics/sales?bucket=weekly")).json()
+        assert len(weekly["series"]) == 54
+        assert sum(b["units"] for b in weekly["series"]) == weekly["units"] == 5535360
+        all_scores = (await client.get(api + "/models/evaluations?limit=100")).json()
+        assert not all_scores["has_more"]
+        assert sum(r["n"] for r in all_scores["items"]) == EXPECTED["forecasts"]
+        points = (
+            await client.get(
+                api + "/products/85123A/forecasts?study=final&include_actual=true"
+            )
+        ).json()["items"]
+        assert len(points) == 20
+        for model in ("MA28", "Seasonal", "Ridge", "XGBoost", "Hybrid"):
+            actuals = [r["actual_units"] for r in points if r["model"] == model]
+            assert actuals == [1295, 893, 830, 770]
         scores = await client.get(api + "/models/evaluations?study=final&model=MA28")
         assert scores.json()["items"][0]["mae"] == 27.27118314628105
         sim = await client.get(api + "/inventory/simulations/base-Buffered")

@@ -56,9 +56,9 @@ Stop the demo with Ctrl+C. To use the historical evidence instead, run `scripts/
 python -m smartsupply.inventory recommend --product 85123A --origin 2011-09-15 --on-hand 1090
 ```
 
-## Resource contracts and future client
+## Resource contracts and dashboard
 
-The table maps future views to existing reads under `/api/v1`. The client can generate types from OpenAPI. Keep dates as calendar strings, preserve identifier case and show the snapshot, study, units and simulated status. A future React client should invalidate cached results on snapshot changes. No browser application is included.
+The table maps dashboard views to existing reads under `/api/v1`. The client can generate types from OpenAPI. Keep dates as calendar strings, preserve identifier case and show the snapshot, study, units and simulated status. The [React client](dashboard.md) scopes cached reads to the active snapshot.
 
 | View | GET resource | Inputs and interpretation |
 | --- | --- | --- |
@@ -72,6 +72,12 @@ The table maps future views to existing reads under `/api/v1`. The client can ge
 Health checks live outside the versioned prefix. `GET /health` tests process liveness. `GET /ready` also requires a database connection, revision 0001 and the configured snapshot. The application factory reads settings once. Restart to switch snapshots.
 
 Lists return `snapshot`, `items`, `offset`, `limit` and `has_more`. The bounded model vocabulary is a single object. Pages default to 50 rows (10 for runs), maximum 100. Advance offset by limit up to 1,000,000. Ordering follows the primary key within a release, with dates first for histories. Known resources with no matches return empty pages. The calendar spans 2010-12-01 through 2011-12-09. Date filters default to the last complete day, 2011-12-08. Explicit inclusion of the last partial date is flagged. UCI studies are baselines, ml, evaluation and final. No results are refit or reselected.
+
+### Optional dashboard fields
+
+- `GET /api/v1/analytics/sales?bucket=weekly` includes a series of start, end, recorded units and observed_days. Use `daily` for one-day buckets. Weeks start on the requested start date. Empty intervals are omitted. Date bounds apply before grouping. Omit bucket to retain the original total-only response.
+- `GET /api/v1/products/85123A/forecasts?study=final&include_actual=true` adds actual_units over each stored seven-day target period. A week with no bookings for an eligible SKU contributes zero recorded units, consistent with the historical evaluation convention. This retrospective label is excluded by default. It is never passed to the planner.
+- Simulation metrics include order count, received units and shortage product-weeks where available. Receipt timestamps are outside this aggregate contract.
 
 ## Stateless replenishment
 

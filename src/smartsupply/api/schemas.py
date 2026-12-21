@@ -49,7 +49,15 @@ class Sale(BaseModel):
     partial_day: bool
 
 
+class SalesBucket(BaseModel):
+    start: date
+    end: date
+    units: int = Field(ge=0, description="Recorded gross units")
+    observed_days: int = Field(ge=1, le=7)
+
+
 class Analytics(BaseModel):
+    series: list[SalesBucket] | None = None
     snapshot: str
     start: date
     end: date
@@ -60,6 +68,11 @@ class Analytics(BaseModel):
 
 
 class Forecast(BaseModel):
+    actual_units: int | None = Field(
+        default=None,
+        ge=0,
+        description="Recorded target-week total for retrospective display",
+    )
     study: str
     origin: date
     model: str
@@ -103,6 +116,9 @@ class Scenario(BaseModel):
 
 class Metrics(BaseModel):
     model_config = ConfigDict(extra="allow")
+    orders: int | None = None
+    received: int | None = None
+    shortage_weeks: int | None = None
     cases: int
     requested: int
     served: int

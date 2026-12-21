@@ -2,7 +2,11 @@
 
 SmartSupply AI uses UCI Online Retail transactions to investigate a planning question. How many gross units will customers order for each known product over the next seven days?
 
-**Phase 8 in progress · [Local REST API](docs/api.md) · [PostgreSQL design](docs/database.md)**
+**Phase 9 in progress · [Interactive dashboard](docs/dashboard.md)**
+
+Trace gross bookings from a case-sensitive SKU lookup to a weekly forecast and a simulated replenishment recommendation. The React workspace also compares forecast studies and the cost and service trade-offs of five inventory policies.
+
+**Phase 8 · [Local REST API](docs/api.md) · [PostgreSQL design](docs/database.md)**
 
 The backend connects a versioned sales snapshot to stored forecast runs and simulated inventory decisions. A planner can inspect a weekly forecast and request a pack-rounded recommendation using an explicit stock position. The local demo uses synthetic products. No order is placed.
 
@@ -22,7 +26,7 @@ A hybrid of a 28-day moving average (MA28) and XGBoost reduced validation MAE by
 
 ![Weekly forecast errors across two periods](docs/evaluation/mae.svg)
 
-Only four late-year weeks informed the final comparison. Gross bookings can include later reversals. Stock availability and lost demand are unknown. This local research project has an unauthenticated API. A browser dashboard remains planned.
+Only four late-year weeks informed the final comparison. Gross bookings can include later reversals. Stock availability and lost demand are unknown. This local research project has an unauthenticated API. A local dashboard is under verification.
 
 [Workbook audit](docs/phase-2-audit.md) · [Exploration](docs/exploratory-data-analysis.md) · [Notebook](notebooks/03_exploratory_data_analysis.ipynb) · [Baselines](docs/baseline-forecasting.md) · [Supervised models](docs/machine-learning-forecasting.md)
 
@@ -43,11 +47,11 @@ The goal is to make the reasoning behind an order traceable, from the sales reco
 | What happened? | Extend the offline analysis with interactive filtering. |
 | What might sell next? | Assess performance over more seasons with independent data. |
 | What should we order? | Extend the simulator to measured stock positions and supplier constraints. |
-| How well does it work? | Track forecast errors and inventory KPIs. Display results from the API in a browser dashboard. |
+| How well does it work? | Track forecast errors and inventory KPIs. Validate the dashboard with a broader set of independent data. |
 
 ## Architecture and technology
 
-A modular monolith keeps business logic in one Python package. The API and batch commands share forecasting and inventory functions. The frontend will consume the API. See the [design decisions](docs/architecture.md) for boundaries and trade-offs.
+A modular monolith keeps business logic in one Python package. The API and batch commands share forecasting and inventory functions. The frontend consumes the API over HTTP. See the [design decisions](docs/architecture.md) for boundaries and trade-offs.
 
 | Stage | Tools |
 | --- | --- |
@@ -56,7 +60,7 @@ A modular monolith keeps business logic in one Python package. The API and batch
 | Exploration and weekly baselines | Python standard library, deterministic CSV and JSON reports, SVG charts |
 | Machine learning | NumPy, pandas, scikit-learn, XGBoost on CPU and optional local Joblib exports |
 | Local backend | PostgreSQL 16, SQLAlchemy 2, Alembic, Psycopg 3, FastAPI, Pydantic, Uvicorn, HTTPX |
-| Client (planned) | React and TypeScript |
+| Local client | React, TypeScript, Vite, React Router, TanStack Query and Recharts |
 | Delivery (planned) | Compose, CI/CD and a cost-reviewed AWS deployment |
 
 ## Project structure
@@ -69,7 +73,8 @@ A modular monolith keeps business logic in one Python package. The API and batch
 | `.github/workflows/` | Python check workflow |
 | `docs/` | Architecture and technical decisions |
 | `data/`, `notebooks/`, `scripts/` | Local data policy, exploration rules and automation conventions |
-| `frontend/`, `infrastructure/` | Design notes for later phases |
+| `frontend/` | Local analytical client, component tests and browser checks |
+| `infrastructure/` | Design notes for later phases |
 
 Ingestion lives in `src/smartsupply/data/`, descriptive analysis in `src/smartsupply/eda/` and weekly backtesting in `src/smartsupply/forecasting/`. The [roadmap](ROADMAP.md) lists their dependencies.
 
@@ -183,6 +188,10 @@ scripts/postgres-local demo
 
 Open [Swagger UI](http://127.0.0.1:8000/docs) and follow the [curl walkthrough](docs/api.md#walkthrough). See [storage and import](docs/database.md) for private historical artifacts. No full dataset download is required for the synthetic demo.
 
+## Explore the dashboard
+
+With the backend running, use [the dashboard setup](docs/dashboard.md#run-locally) to install frontend dependencies and start Vite on loopback. Select a product, explore daily and weekly bookings, review the final MA28 comparison and inspect simulated ordering policies. The planner uses the same server-side calculation as the CLI. The synthetic and historical releases are explicitly labeled.
+
 ## Testing
 
 Run these checks at the repository root with the virtual environment active.
@@ -202,7 +211,7 @@ Tests launch the installed package in an isolated interpreter from a temporary d
 3. **Phases 7–9** — Simulate inventory policies and expose results through the database, API and dashboard.
 4. **Phases 10–13** — Harden, package, deploy with approval and publish reproducible evidence.
 
-See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 7 closed with PR #6. Phase 8 awaits integration evidence and review. Further model selection needs a new evaluation period.
+See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 8 closed with PR #7. Phase 9 awaits browser verification, CI and review. Further model selection needs a new evaluation period.
 
 ## Author
 
