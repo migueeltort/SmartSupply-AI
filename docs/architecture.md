@@ -2,11 +2,11 @@
 
 ## One application, explicit boundaries
 
-The CLI now calls the [data pipeline](data-pipeline.md) directly. Snapshot storage, input readers and daily aggregation live under `src/smartsupply/data/`. SQLite is temporary local working storage. PostgreSQL holds application evidence. The browser client remains planned. Arrows show calls or data flow. Each Python box belongs to the same application and release.
+The CLI now calls the [data pipeline](data-pipeline.md) directly. Snapshot storage, input readers and daily aggregation live under `src/smartsupply/data/`. SQLite is temporary local working storage. PostgreSQL holds application evidence. The local browser client consumes the same release through HTTP. Arrows show calls or data flow. Each Python box belongs to the same application and release.
 
 ```mermaid
 flowchart LR
-    Web[Future React dashboard] -. JSON .-> HTTP[FastAPI v1]
+    Web[React dashboard] -. JSON .-> HTTP[FastAPI v1]
     HTTP --> Storage[SQLAlchemy repository]
     HTTP --> Stock[Inventory policies]
     Stock --> Forecast[Forecasting and MA28]
@@ -44,7 +44,7 @@ Inventory decisions also require stock on hand, pending deliveries, lead times a
 
 - **Python 3.12, pip and setuptools** give one installable package with pinned development dependencies. A single supported Python minor keeps local and CI checks comparable. Ruff enforces annotation presence. It does not prove type correctness.
 - **Pandas and NumPy** suit an initial in-memory dataset. Measure memory use before adopting distributed processing. Start with naive forecasts, then scikit-learn and XGBoost for tabular lag features. Consider PyTorch only if time-based validation shows a useful gain relative to compute, latency and maintenance.
-- **PostgreSQL and SQLAlchemy** support versioned study evidence and analytical queries. Use FastAPI for typed HTTP contracts and OpenAPI. React with TypeScript will consume those contracts when stable.
+- **PostgreSQL and SQLAlchemy** support versioned study evidence and analytical queries. Use FastAPI for typed HTTP contracts and OpenAPI. React with TypeScript consumes those contracts through a loopback proxy.
 - **GitHub Actions** starts with read-only checks. Defer Docker and Compose until there are multiple runtime dependencies. Choose AWS services only after specifying load, budget, identity boundaries and teardown. No resources are provisioned by this design.
 
 ## Inventory replay
@@ -55,6 +55,12 @@ Weekly transitions match the forecast granularity and avoid simulated intraday p
 
 ## Storage and request boundaries
 
-The [importer](database.md) runs outside HTTP and loads a verified release in a single transaction. Products and forecasts use snapshot-scoped keys. Study metrics and scenario parameters are shared by all corresponding rows. The [local API](api.md) injects a query interface per request. A closed sales prefix feeds the existing MA28 signal and weekly policy functions. Pydantic maps request fields and filters response fields. The browser will only need the versioned JSON contracts.
+The [importer](database.md) runs outside HTTP and loads a verified release in a single transaction. Products and forecasts use snapshot-scoped keys. Study metrics and scenario parameters are shared by all corresponding rows. The [local API](api.md) injects a query interface per request. A closed sales prefix feeds the existing MA28 signal and weekly policy functions. Pydantic maps request fields and filters response fields. The browser uses versioned JSON contracts.
 
 This separation keeps the expensive work out of interactive requests. A synchronous connection pool bounds database concurrency. The synthetic release supports walkthroughs without redistributing individual historical rows. The current API is local and anonymous. A public deployment requires separate security and operational work.
+
+## Dashboard boundary
+
+Six client routes share one typed HTTP module. React Router keeps the selected SKU in the URL. TanStack Query separates server data by snapshot, resource, filters and page. Local component state holds unsaved inputs. The client avoids downloading entire catalogs or individual forecast panels. It fetches aggregate study collections in bounded pages and fails visibly if the safety limit is exceeded.
+
+The database groups recorded units by day in a single query. FastAPI optionally groups them into seven-day display intervals and attaches realized units to a page of stored forecasts using one additional bounded read. The advice endpoint never receives those outcomes. Existing model selection, simulation and recommendation code stays independent of the view layer. See [the client guide](dashboard.md).

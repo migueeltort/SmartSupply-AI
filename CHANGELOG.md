@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Recorded Phase 8 approval and merge in PR #7.
+- Added a local React dashboard for catalog, sales, forecast studies, inventory scenarios and weekly recommendations.
+- Extended two existing GET resources with optional sales buckets and retrospective weekly outcomes. Added component and browser test definitions.
+
 - Recorded Phase 7 approval and merge in PR #6. Preserved the frozen MA28 decision and simulation evidence.
 - Added a PostgreSQL schema, Alembic migration, audited release importer, disposable Docker runner and isolated integration checks.
 - Added local FastAPI v1 queries, stateless weekly advice, OpenAPI documentation and synthetic HTTP tests.

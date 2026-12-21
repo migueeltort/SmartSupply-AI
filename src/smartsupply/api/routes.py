@@ -2,7 +2,7 @@
 
 from collections.abc import Iterator
 from datetime import date
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
@@ -105,28 +105,54 @@ def sales(
     return result
 
 
-@api.get("/analytics/sales", response_model=s.Analytics, tags=["Sales"])
+@api.get(
+    "/analytics/sales",
+    response_model=s.Analytics,
+    response_model_exclude_unset=True,
+    tags=["Sales"],
+)
 def analytics(
     db: DB,
     start: date = START,
     end: date = BOUNDARY - DAY,
     product_id: s.Sku | None = None,
+    bucket: Literal["daily", "weekly"] | None = None,
 ) -> dict:
+    """Optional calendar buckets start on the requested date. Omit empty buckets."""
     interval(start, end)
     if product_id is not None:
         product(product_id, db)
+    result = db.analytics(start, end, product_id)
+    if bucket:
+        width = 7 if bucket == "weekly" else 1
+        buckets: dict[date, dict] = {}
+        for day, units in db.daily(start, end, product_id).items():
+            first = day - ((day - start).days % width) * DAY
+            point = buckets.setdefault(
+                first,
+                dict(
+                    start=first,
+                    end=min(end, first + (width - 1) * DAY),
+                    units=0,
+                    observed_days=0,
+                ),
+            )
+            point["units"] += units
+            point["observed_days"] += 1
+        result = {**result, "series": [buckets[k] for k in sorted(buckets)]}
     return dict(
         snapshot=db.snapshot,
         start=start,
         end=end,
         includes_partial_day=end == BOUNDARY,
-        **db.analytics(start, end, product_id),
+        **result,
     )
 
 
 @api.get(
     "/products/{product_id}/forecasts",
     response_model=s.Page[s.Forecast],
+    response_model_exclude_unset=True,
     tags=["Forecasts"],
 )
 def forecasts(
@@ -134,6 +160,7 @@ def forecasts(
     db: DB,
     model: Name | None = None,
     study: Name | None = None,
+    include_actual: bool = False,
     start: date = START,
     end: date = BOUNDARY - DAY,
     limit: Limit = 50,
@@ -153,8 +180,25 @@ def forecasts(
         study=study,
         model=model,
     )
-    for row in result["items"]:
-        row.update(target_start=row["origin"] + DAY, target_end=row["origin"] + WEEK)
+    items = result["items"]
+    for row in items:
+        row.update(
+            target_start=row["origin"] + DAY,
+            target_end=row["origin"] + WEEK,
+            horizon_days=7,
+        )
+    if include_actual and items:
+        # Attach outcomes only to stored historical forecasts. Never feed advice.
+        days = db.daily(
+            min(r["target_start"] for r in items),
+            max(r["target_end"] for r in items),
+            product_id,
+        )
+        for row in items:
+            row["actual_units"] = sum(
+                days.get(row["target_start"] + i * DAY, 0)
+                for i in range(row["horizon_days"])
+            )
     return result
 
 

@@ -95,6 +95,16 @@ class Repository:
             stmt = stmt.where(Sale.product_id == sku)
         return dict(self.db.execute(stmt).mappings().one())
 
+    def daily(self, start: date, end: date, sku: str | None) -> dict[date, int]:
+        """One bounded read of observed dates for a series or a forecast page."""
+        stmt = select(Sale.day, func.sum(Sale.units)).where(
+            Sale.snapshot == self.snapshot, Sale.day.between(start, end)
+        )
+        if sku is not None:
+            stmt = stmt.where(Sale.product_id == sku)
+        rows = self.db.execute(stmt.group_by(Sale.day).order_by(Sale.day))
+        return {day: int(units) for day, units in rows}
+
     def signal(self, sku: str, origin: date) -> Signal | None:
         # Never pass another SKU's quantities or dates beyond the review.
         bounded = (Sale.snapshot == self.snapshot, Sale.day.between(START, origin))

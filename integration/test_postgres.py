@@ -188,3 +188,12 @@ def test_downgrade_refuses_nonempty_database(server: Engine) -> None:
         with pytest.raises(RuntimeError, match="populated"):
             command.downgrade(config, "base")
         assert conn.scalar(text("SELECT count(*) FROM products")) == 2
+
+
+def test_observed_series_by_product_and_catalog(server: Engine) -> None:
+    start, end = date(2011, 9, 16), date(2011, 9, 22)
+    with reader(server, "demo") as repo:
+        catalog = repo.daily(start, end, None)
+        assert len(catalog) == 7 and sum(catalog.values()) == 21
+        assert sum(repo.daily(start, end, "10001").values()) == 7
+        assert repo.daily(start, end, "absent") == {}

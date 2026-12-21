@@ -1,4 +1,4 @@
-name: Python checks
+name: Python and dashboard checks
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
@@ -34,3 +34,21 @@ jobs:
         run: python -m pytest -q
       - name: PostgreSQL integration in a disposable local container
         run: bash scripts/postgres-local test
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Install locked dashboard dependencies
+        working-directory: frontend
+        run: npm ci --no-fund --no-audit
+      - name: Check dashboard contracts, components and bundle
+        working-directory: frontend
+        run: |
+          npm run lint
+          npm test
+          npm run build
+      - name: Check desktop and mobile against a fresh synthetic release
+        working-directory: frontend
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          npm run e2e
