@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Recorded Phase 7 approval and merge in PR #6. Preserved the frozen MA28 decision and simulation evidence.
+- Added a PostgreSQL schema, Alembic migration, audited release importer, disposable Docker runner and isolated integration checks.
+- Added local FastAPI v1 queries, stateless weekly advice, OpenAPI documentation and synthetic HTTP tests.
+
 - Recorded Phase 6 approval and the merge of PR #5. MA28 remains the seven-day reference.
 - Added retrospective weekly lost-sales simulation, dated replenishment advice, empirical protection buffers, pack rounding and cost versus service comparisons.
 - Added ten simulated inventory scenarios, aggregate evidence, twelve SVGs, offline tests and a project-local Python 3.12.16 setup for Intel Macs.

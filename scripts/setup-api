@@ -1,0 +1,29 @@
+#!/bin/bash
+# Keep downloads and packages inside the project. Use after setup-inventory.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source .venv-inventory/bin/activate
+export PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
+requirements=(-r requirements-api.txt -r requirements-http.txt)
+case "${1:-install}" in
+  download)
+    mkdir -p .venv-wheels-api
+    python -m pip download --only-binary=:all: -d .venv-wheels-api "${requirements[@]}"
+    exit 0 ;;
+  clean)
+    temp=$(mktemp -d "$PWD/.venv-api-verify.XXXXXXXX")
+    python -m venv "$temp"
+    source "$temp/bin/activate"
+    requirements+=(-r requirements-dev.txt -r requirements-ml.txt)
+    ;;
+  install) ;;
+  *) echo 'Use download, install or clean.' >&2; exit 2 ;;
+esac
+export PIP_NO_INDEX=1
+python -m pip install --only-binary=:all: --find-links .venv-wheels-api --find-links .venv-wheels-ml "${requirements[@]}"
+python -m pip install --no-build-isolation -e .
+python -m pip check
+python -c 'import alembic, fastapi, httpx, psycopg, pydantic_settings, sqlalchemy, uvicorn; print("API dependencies imported")'
+if [[ ${1:-install} == clean ]]; then
+    scripts/ml-python -m pytest -q
+fi

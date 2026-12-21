@@ -1,0 +1,59 @@
+#!/bin/bash
+# New, private, ephemeral database. Stop only the container started here.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mode=${1:-test}
+case "$mode" in
+  test) export SS_DB_NAME=smartsupply_test SS_DISPOSABLE=phase8 SS_SNAPSHOT=demo ;;
+  check) export SS_DB_NAME=smartsupply_check SS_DISPOSABLE=phase8 SS_SNAPSHOT=uci-v2 ;;
+  demo|uci-v2) export SS_DB_NAME=smartsupply_dev SS_SNAPSHOT="$mode" ;;
+  *) echo 'Use test, check, demo or uci-v2.' >&2; exit 2 ;;
+esac
+endpoint=${DOCKER_HOST:-$(docker context inspect --format '{{.Endpoints.docker.Host}}')}
+if [[ "$endpoint" != unix://* || $(docker context inspect --format '{{.Endpoints.docker.Host}}') != unix://* ]]; then
+    echo 'Only a local Docker socket is supported.' >&2
+    exit 1
+fi
+export SS_DB_HOST=127.0.0.1 SS_DB_USER=smartsupply SS_DB_TIMEOUT=5 SS_STATEMENT_MS=30000
+POSTGRES_PASSWORD="$(python -c 'import secrets; print(secrets.token_hex(24))')"
+SS_DB_PASSWORD="$(python -c 'import secrets; print(secrets.token_hex(24))')"
+export POSTGRES_PASSWORD SS_DB_PASSWORD
+id=$(docker run --rm -d -e POSTGRES_PASSWORD -e POSTGRES_DB="$SS_DB_NAME" \
+    -p 127.0.0.1::5432 postgres:16-bookworm)
+trap 'docker stop "$id" >/dev/null' EXIT
+port=$(docker port "$id" 5432/tcp)
+export SS_DB_PORT="${port##*:}"
+for ((i=0;i<60;i++)); do
+    if docker exec "$id" pg_isready -h 127.0.0.1 -U postgres -d "$SS_DB_NAME" >/dev/null; then break; fi
+    sleep 1
+done
+docker exec "$id" pg_isready -h 127.0.0.1 -U postgres -d "$SS_DB_NAME" >/dev/null
+# Create a non-superuser for this isolated experiment.
+docker exec -i -e SS_DB_PASSWORD "$id" psql -v ON_ERROR_STOP=1 -U postgres -d "$SS_DB_NAME" <<'SQL'
+\getenv local_password SS_DB_PASSWORD
+CREATE ROLE smartsupply LOGIN PASSWORD :'local_password';
+GRANT USAGE, CREATE ON SCHEMA public TO smartsupply;
+SQL
+unset POSTGRES_PASSWORD
+if [[ "$mode" == test ]]; then
+    python -m pytest -q -s integration
+    exit 0
+fi
+python -m alembic upgrade head
+if [[ "$mode" == check ]]; then
+    python integration/verify_release.py
+    exit 0
+fi
+python -m smartsupply.database import "$mode"
+python -m smartsupply.database import "$mode"
+# The web process gets SELECT only, separate from the migration owner.
+SS_DB_PASSWORD="$(python -c 'import secrets; print(secrets.token_hex(24))')"
+export SS_DB_USER=ss_reader
+docker exec -i -e SS_DB_PASSWORD "$id" psql -v ON_ERROR_STOP=1 -U postgres -d "$SS_DB_NAME" <<'SQL'
+\getenv local_password SS_DB_PASSWORD
+CREATE ROLE ss_reader LOGIN PASSWORD :'local_password';
+GRANT USAGE ON SCHEMA public TO ss_reader;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO ss_reader;
+SQL
+echo 'Local Swagger UI at http://127.0.0.1:8000/docs'
+python -m uvicorn smartsupply.api.app:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
