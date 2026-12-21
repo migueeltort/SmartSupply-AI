@@ -1,6 +1,6 @@
 # SmartSupply AI development roadmap
 
-Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 closed with [PR #1](https://github.com/migueeltort/SmartSupply-AI/pull/1) at `bc803dd`. See the [full audit](docs/phase-2-audit.md). Phase 3 closed with [PR #2](https://github.com/migueeltort/SmartSupply-AI/pull/2) at `e71786b`. Phase 4 closed with [PR #3](https://github.com/migueeltort/SmartSupply-AI/pull/3) at `646545d`. Phase 5 closed with [PR #4](https://github.com/migueeltort/SmartSupply-AI/pull/4) at `5d7d3ba`. Phase 6D awaits checks and review. The [evaluation plan](docs/model-evaluation-plan.md) and [final study](docs/model-evaluation.md) document the decision to retain MA28. Phases 7–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
+Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 closed with [PR #1](https://github.com/migueeltort/SmartSupply-AI/pull/1) at `bc803dd`. See the [full audit](docs/phase-2-audit.md). Phase 3 closed with [PR #2](https://github.com/migueeltort/SmartSupply-AI/pull/2) at `e71786b`. Phase 4 closed with [PR #3](https://github.com/migueeltort/SmartSupply-AI/pull/3) at `646545d`. Phase 5 closed with [PR #4](https://github.com/migueeltort/SmartSupply-AI/pull/4) at `5d7d3ba`. Phase 6 closed with [PR #5](https://github.com/migueeltort/SmartSupply-AI/pull/5) at `81f7b14`. The [evaluation plan](docs/model-evaluation-plan.md) and [final study](docs/model-evaluation.md) document the decision to retain MA28. Phase 7 is under review. Phases 8–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
 
 ## Phase 1: Project Foundation
 
@@ -52,7 +52,7 @@ Phase 1 is complete. [Verified foundation workflow](https://github.com/migueelto
 - **Dependencies** — Phase 5 candidates and Phase 4 reference results.
 - **Acceptance** — Recompute metrics from saved predictions. Document every exclusion and one final chronological evaluation. Keep the baseline if added complexity fails the stated decision rule. Retain PyTorch only with measured benefit.
 
-The [frozen policy](docs/evaluation/frozen.json) met three of six final conditions across four weeks. The study retains the baseline. Publication, CI and owner review remain required for closure.
+The [frozen policy](docs/evaluation/frozen.json) met three of six final conditions across four weeks. The study retains the baseline. The owner approved the decision after PR #5 passed CI.
 
 ## Phase 7: Inventory Optimization
 
@@ -61,6 +61,8 @@ The [frozen policy](docs/evaluation/frozen.json) met three of six final conditio
 - **Deliverables** — Policy module, scenario assumptions, dated recommendations and simulator report.
 - **Dependencies** — Phase 6 forecasts and documented observed or simulated inventory inputs.
 - **Acceptance** — Hand-worked cases cover delayed receipts, zero demand and low stock. Orders are nonnegative and respect pack sizes. Inventory balances reconcile. Compare fill rate, stockouts and average stock on identical scenarios.
+
+[Phase 7 evidence](docs/inventory-optimization.md) covers five weekly policies and ten retrospective scenarios. Publication, CI and owner approval remain pending. The simulated costs and service levels depend on assumed inventory inputs.
 
 ## Phase 8: Database and REST API
 

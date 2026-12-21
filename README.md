@@ -2,7 +2,15 @@
 
 SmartSupply AI uses UCI Online Retail transactions to investigate a planning question. How many gross units will customers order for each known product over the next seven days?
 
-**Phase 6D · [Final evaluation available for review](docs/model-evaluation.md)**
+**Phase 7 · [Inventory simulation and replenishment](docs/inventory-optimization.md) under review**
+
+How much stock should a planner hold when the next delivery is a week away? The CLI compares five weekly policies in ten simulated scenarios. Across 30,266 historical product-weeks, adding an empirical buffer to MA28 raised simulated unit fill from 66.62% to 85.13% in the base scenario. Mean closing stock rose from 34.74 to 100.06 units. Longer delivery times changed the cost ranking.
+
+![Cost versus service in the simulated base scenario](docs/inventory/tradeoff.svg)
+
+The inventory study replays previously observed validation dates. Actual stock, lead times and costs are unavailable. These are scenario results without evidence of realized business savings.
+
+**Forecast reference · [Phase 6 final evaluation](docs/model-evaluation.md)**
 
 The Python CLI checks and aggregates invoice lines, builds product histories at each Thursday close and compares weekly forecasts. Each expanding fit sees only labels that have closed by that date. The [frozen protocol](docs/evaluation/frozen.json) fixed the model, routing rules and acceptance criteria before the four final weeks.
 
@@ -10,7 +18,7 @@ A hybrid of a 28-day moving average (MA28) and XGBoost reduced validation MAE by
 
 ![Weekly forecast errors across two periods](docs/evaluation/mae.svg)
 
-Only four late-year weeks informed the final comparison. Gross bookings can include later reversals. Stock availability and lost demand are unknown. This is an offline research project. Inventory simulation, a REST API and a dashboard are planned.
+Only four late-year weeks informed the final comparison. Gross bookings can include later reversals. Stock availability and lost demand are unknown. This is an offline research project. A REST API and dashboard remain planned.
 
 [Workbook audit](docs/phase-2-audit.md) · [Exploration](docs/exploratory-data-analysis.md) · [Notebook](notebooks/03_exploratory_data_analysis.ipynb) · [Baselines](docs/baseline-forecasting.md) · [Supervised models](docs/machine-learning-forecasting.md)
 
@@ -30,7 +38,7 @@ The goal is to make the reasoning behind an order traceable, from the sales reco
 | --- | --- |
 | What happened? | Extend the offline analysis with interactive filtering. |
 | What might sell next? | Assess performance over more seasons with independent data. |
-| What should we order? | Estimate stockout risk and propose order dates and quantities under explicit lead-time and stock assumptions. |
+| What should we order? | Extend the simulator to measured stock positions and supplier constraints. |
 | How well does it work? | Track forecast errors and inventory KPIs. Expose forecasts through a REST API and a browser dashboard. |
 
 ## Architecture and technology
@@ -141,6 +149,23 @@ scripts/ml-python -m smartsupply.forecasting.final protocol
 
 See the [final model card and reproduction guide](docs/model-evaluation.md) for the comparison, coverage, error analysis, safeguards and replay requirements.
 
+## Simulate weekly replenishment
+
+Use the repository root and an installed package. The protocol and charts work from checked-in aggregates. Simulation and recommendations require the audited daily-v2 file. On an Intel Mac with the local wheels, see the [durable Python setup](docs/inventory-optimization.md#local-reproduction).
+
+```sh
+python -m smartsupply.inventory protocol
+python -m smartsupply.inventory scenarios
+python -m smartsupply.inventory simulate
+python -m smartsupply.inventory compare
+python -m smartsupply.inventory results --scenario lead2
+python -m smartsupply.inventory recommend --product 85123A --origin 2011-09-15 --on-hand 1090
+python -m smartsupply.inventory report
+python -m smartsupply.inventory charts
+```
+
+[Policy assumptions](docs/inventory/protocol.json) · [Simulated results](docs/inventory/results.json) · [Methods and limitations](docs/inventory-optimization.md)
+
 ## Testing
 
 Run these checks at the repository root with the virtual environment active.
@@ -160,7 +185,7 @@ Tests launch the installed package in an isolated interpreter from a temporary d
 3. **Phases 7–9** — Simulate inventory policies and expose results through the database, API and dashboard.
 4. **Phases 10–13** — Harden, package, deploy with approval and publish reproducible evidence.
 
-See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 6 awaits review. Further model selection needs a new evaluation period.
+See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 6 closed with PR #5. Phase 7 awaits review. Further model selection needs a new evaluation period.
 
 ## Author
 
