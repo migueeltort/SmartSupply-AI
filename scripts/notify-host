@@ -1,0 +1,11 @@
+#!/bin/bash
+# Notify on state transitions only. Retry failed deliveries at the next tick.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+file=/var/lib/smartsupply/status
+state=healthy
+scripts/host-watch || state=degraded
+if [[ ! -s "$file" || $(cat "$file") != "$state" ]]; then
+  aws sns publish --topic-arn "${SS_TOPIC:?}" --message "SmartSupply demo $state" >/dev/null
+  echo "$state" > "$file"
+fi

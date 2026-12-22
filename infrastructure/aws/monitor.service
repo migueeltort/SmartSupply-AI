@@ -1,0 +1,12 @@
+[Unit]
+Description=SmartSupply synthetic stack probe
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/smartsupply
+EnvironmentFile=/etc/smartsupply-release
+Environment=AWS_REGION=eu-west-1
+StateDirectory=smartsupply
+ExecStart=/opt/smartsupply/scripts/notify-host
+TimeoutStartSec=90

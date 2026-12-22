@@ -1,0 +1,76 @@
+#!/bin/bash
+# New, isolated synthetic project. Keep its volumes and restrict TLS to loopback.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[[ $(docker context inspect --format '{{.Endpoints.docker.Host}}') == unix://* ]]
+[[ ${DOCKER_HOST:-unix://} == unix://* ]]
+docker info >/dev/null
+scripts/stack-init
+export COMPOSE_PROJECT_NAME="ssedge$(openssl rand -hex 6)"
+export SS_IMAGE_TAG=test SS_WEB_PORT=18081 SS_TLS_BIND=127.0.0.1:18443
+private="$PWD/.local-stack/$COMPOSE_PROJECT_NAME"
+mkdir -m 700 "$private"
+export SS_TLS_DIR="$private/tls"
+mkdir "$SS_TLS_DIR"
+python infrastructure/aws/render.py demo.test:18443 > "$SS_TLS_DIR/nginx.conf"
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=demo.test \
+  -addext 'subjectAltName=DNS:demo.test' -keyout "$SS_TLS_DIR/key.pem" -out "$SS_TLS_DIR/fullchain.pem"
+chmod 755 "$SS_TLS_DIR"
+chmod 444 "$SS_TLS_DIR"/*
+dc() { docker compose -p "$COMPOSE_PROJECT_NAME" -f compose.yaml -f compose.edge.yaml "$@"; }
+dc config -q
+[[ -z $(dc ps -aq) ]]
+[[ -z $(docker volume ls -q --filter "name=^${COMPOSE_PROJECT_NAME}_pg16_alpine$") ]]
+trap 'dc down --timeout 25' EXIT
+dc build db migrate web
+dc up --no-build --pull never --wait --wait-timeout 240
+# Check effective host rules in the fresh cluster, including loopback TCP.
+dc exec -T db psql -X -v ON_ERROR_STOP=1 -U postgres -d smartsupply_dev <<'SQL'
+DO $$
+BEGIN
+ IF EXISTS (SELECT 1 FROM pg_hba_file_rules WHERE error IS NOT NULL)
+ OR NOT EXISTS (SELECT 1 FROM pg_hba_file_rules WHERE type LIKE 'host%')
+ OR EXISTS (SELECT 1 FROM pg_hba_file_rules
+            WHERE type LIKE 'host%' AND auth_method IS DISTINCT FROM 'scram-sha-256')
+ OR has_table_privilege('ss_reader', 'products', 'INSERT,UPDATE,DELETE')
+ OR has_schema_privilege('ss_reader', 'public', 'CREATE')
+ THEN RAISE EXCEPTION 'Unexpected PostgreSQL authentication or grants'; END IF;
+END $$;
+SQL
+echo "PostgreSQL host SCRAM rules and reader restrictions verified"
+url=https://demo.test:18443
+request() {
+  local expected=$1 path=$2 result
+  shift 2
+  result=$(curl --noproxy '*' --cacert "$SS_TLS_DIR/fullchain.pem" --resolve demo.test:18443:127.0.0.1 \
+    --max-time 15 -sS -o "$private/body" -D "$private/headers" -w '%{http_code}' "$@" "$url$path")
+  [[ "$result" == "$expected" ]] || { echo "$path expected $expected got $result" >&2; exit 1; }
+}
+for path in / /products /sales /inventory /planner /forecasting /ready /api/v1/models; do
+  request 200 "$path"
+  grep -qi '^Strict-Transport-Security:' "$private/headers"
+done
+python -c 'import json,sys; assert json.load(open(sys.argv[1]))["snapshot"]=="demo"' "$private/body"
+request 404 /openapi.json
+request 404 /api/v1/admin
+request 405 /api/v1/products -X DELETE
+request 302 /docs
+plan=/api/v1/inventory/recommendations
+request 403 "$plan" -X POST
+request 403 "$plan" -X POST -H 'Origin: https://untrusted.invalid'
+request 415 "$plan" -X POST -H "Origin: $url"
+args=(-H "Origin: $url" -H 'Content-Type: application/json')
+request 200 "$plan" "${args[@]}" -d '{"product_id":"10001","observation_date":"2011-09-15","inventory_on_hand":0}'
+python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["model"]=="MA28" and r["simulated"] and r["purchase_order"] is False' "$private/body"
+request 413 "$plan" "${args[@]}" -d "$(printf '%09000d' 1)"
+
+# Exhaust the small planner burst using harmless invalid input.
+limited=0
+for ((i=0;i<8;i++)); do
+  code=$(curl --noproxy '*' --cacert "$SS_TLS_DIR/fullchain.pem" --resolve demo.test:18443:127.0.0.1 \
+    --max-time 10 -sS -o /dev/null -w '%{http_code}' "${args[@]}" -d '{}' "$url$plan")
+  if [[ $code == 429 ]]; then limited=1; break; fi
+  [[ $code == 422 ]]
+done
+[[ $limited == 1 ]]
+echo "TLS, route restrictions, advice and planner HTTP 429 verified"

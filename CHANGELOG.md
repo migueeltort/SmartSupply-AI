@@ -2,7 +2,16 @@
 
 ## Unreleased
 
-- Recorded the blocked Debian demo scan and prepared isolated Alpine candidates for PostgreSQL 16 and Python 3.12. Updated Mako, Nginx package floors and image reporting. Repeat scans are required.
+- Recorded the local Phase 12A rehearsal and pinned the Terraform provider lock for read-only initialization. The release gate also checks PostgreSQL host authentication.
+
+- Prepared an Ireland EC2 design, Terraform mock checks, a synthetic-only TLS overlay and a recovery plan. No AWS resources provisioned.
+- Updated setup-node independently to v6.4.0 for the action runtime. Dashboard Node stays at 22.
+
+## Phase 11 · PR #10
+
+- Completed Alpine verification, including both datasets and recovery. See [scan coverage](docs/image-review.md).
+
+- Recorded the blocked Debian demo scan and prepared isolated Alpine candidates for PostgreSQL 16 and Python 3.12. Updated Mako, Nginx package floors and image reporting. Refresh scans at each release.
 
 - Recorded Phase 10 approval at PR #9.
 - Added local Compose services, role separation, synthetic and historical import modes, SPA proxy and recovery instructions.
