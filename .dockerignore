@@ -1,0 +1,16 @@
+**
+!requirements-web.txt
+!requirements-api.txt
+!alembic.ini
+!migrations/env.py
+!migrations/versions/*.py
+!src/smartsupply/**/*.py
+!infrastructure/backend/*.py
+!infrastructure/backend/*.sh
+!docs/baselines/metrics.json
+!docs/ml/metrics.json
+!docs/evaluation/validation.json
+!docs/evaluation/frozen.json
+!docs/evaluation/results.json
+!docs/inventory/protocol.json
+!docs/inventory/results.json

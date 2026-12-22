@@ -67,3 +67,6 @@ processed/
 samples/
 quality.json
 manifest.json
+
+# Local container credentials and verification reports
+/.local-stack/

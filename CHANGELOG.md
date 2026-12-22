@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Recorded the blocked Debian demo scan and prepared isolated Alpine candidates for PostgreSQL 16 and Python 3.12. Updated Mako, Nginx package floors and image reporting. Repeat scans are required.
+
+- Recorded Phase 10 approval at PR #9.
+- Added local Compose services, role separation, synthetic and historical import modes, SPA proxy and recovery instructions.
+- Added container browser, availability, SBOM, scan and image restoration gates.
+
 - Recorded Phase 9 approval and merge in PR #8.
 - Split dashboard routes, deferred hidden sales rows and added bundle and contrast gates.
 - Added advice cancellation, response checks, API headers, grouped sales totals and local benchmark tooling.

@@ -2,9 +2,19 @@
 
 SmartSupply AI uses UCI Online Retail transactions to investigate a planning question. How many gross units will customers order for each known product over the next seven days?
 
-**Phase 10 in progress · [Quality and performance](docs/quality.md) · [Interactive dashboard](docs/dashboard.md)**
+**Phase 11 in progress · [Container runbook](docs/containers.md) · [Quality and performance](docs/quality.md) · [Interactive dashboard](docs/dashboard.md)**
 
 Trace gross bookings from a case-sensitive SKU lookup to a weekly forecast and a simulated replenishment recommendation. The React workspace also compares forecast studies and the cost and service trade-offs of five inventory policies.
+
+## Local container demo
+
+With a local Docker engine, Compose and OpenSSL, run the following from the repository root.
+
+```sh
+scripts/stack-init && docker compose up --build -d
+```
+
+Open [the dashboard](http://127.0.0.1:8080) once /ready returns 200. This demo uses synthetic products. Stop it with `docker compose stop`. Review the [runbook](docs/containers.md) for private historical inputs and recovery. The stack is local and unauthenticated.
 
 **Phase 8 · [Local REST API](docs/api.md) · [PostgreSQL design](docs/database.md)**
 
@@ -211,7 +221,7 @@ Tests launch the installed package in an isolated interpreter from a temporary d
 3. **Phases 7–9** — Simulate inventory policies and expose results through the database, API and dashboard.
 4. **Phases 10–13** — Harden, package, deploy with approval and publish reproducible evidence.
 
-See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 8 closed with PR #7. Phase 9 closed with PR #8. Phase 10 still requires PostgreSQL, browser and dependency verification. Further model selection needs a new evaluation period.
+See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 8 closed with PR #7. Phase 9 closed with PR #8. Phase 10 closed with PR #9. Phase 11 awaits container verification and review. Further model selection needs a new evaluation period.
 
 ## Author
 

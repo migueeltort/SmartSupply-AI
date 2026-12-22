@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix="SS_", env_file=".env", extra="ignore", hide_input_in_errors=True
     )
-    db_host: Literal["127.0.0.1", "localhost", "::1"] = "127.0.0.1"
+    db_host: Literal["127.0.0.1", "localhost", "::1", "db"] = "127.0.0.1"
     db_port: int = Field(default=55432, ge=1, le=65535)
     db_name: str = Field(default="smartsupply_dev", pattern=r"^smartsupply_[a-z0-9_]+$")
     db_user: str = "smartsupply"

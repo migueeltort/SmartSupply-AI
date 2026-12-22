@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!src/**/*.tsx
+!src/**/*.ts
+!src/**/*.css
+!index.html
+!quality.mjs
+!tsconfig.json
+!vite.config.ts
+!playwright.config.ts
+!e2e/**/*.ts
+!nginx.conf

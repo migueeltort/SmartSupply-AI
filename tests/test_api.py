@@ -302,3 +302,14 @@ def test_concurrent_request_isolation(app: FastAPI) -> None:
             assert response.status_code == 200 and response.json()["offset"] == i % 2
 
     asyncio.run(batch())
+
+
+def test_reverse_proxy_preserves_same_origin(app: FastAPI) -> None:
+    headers = {"host": "127.0.0.1:18080", "origin": "http://127.0.0.1:18080"}
+    response = request(app, REC, method="POST", headers=headers, json=EXAMPLE)
+    assert response.status_code == 200 and not response.json()["purchase_order"]
+    headers["origin"] = "http://localhost:5173"
+    assert (
+        request(app, REC, method="POST", headers=headers, json=EXAMPLE).status_code
+        == 403
+    )

@@ -1,3 +1,6 @@
-# Deployment boundary
+# Local infrastructure
 
-Phase 11 will define local containers and delivery checks. Phase 12 requires an approved cost estimate, least-privilege access, a rollback plan and a teardown procedure before provisioning. Keep credentials and state outside Git.
+See the [container runbook](../docs/containers.md) for the demo, historical
+overlay, role bootstrap, backup, rollback and release gates. The database
+bootstrap runs only on a fresh PostgreSQL volume. Alembic owns the schema.
+No cloud resources or deployment credentials are required.
