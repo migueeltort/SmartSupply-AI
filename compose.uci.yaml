@@ -1,0 +1,37 @@
+services:
+  api:
+    environment: {SS_SNAPSHOT: uci-v2}
+  seed:
+    environment: {SS_SNAPSHOT: uci-v2}
+    command: ["python", "-m", "smartsupply.database", "import", "uci-v2"]
+    volumes:
+      - type: bind
+        source: ./data/processed/daily-v2/f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b/sales.csv
+        target: /app/data/processed/daily-v2/f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b/sales.csv
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./data/baselines/predictions.csv
+        target: /app/data/baselines/predictions.csv
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./data/ml/predictions.csv
+        target: /app/data/ml/predictions.csv
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./data/evaluation/predictions.csv
+        target: /app/data/evaluation/predictions.csv
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./data/final/predictions.csv
+        target: /app/data/final/predictions.csv
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./data/inventory/ledger.csv
+        target: /app/data/inventory/ledger.csv
+        read_only: true
+        bind: {create_host_path: false}

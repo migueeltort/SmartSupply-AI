@@ -1,0 +1,106 @@
+name: smartsupply-alpine
+x-restricted: &restricted
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777"]
+  pids_limit: 128
+  stop_grace_period: 25s
+
+x-python: &python
+  <<: *restricted
+  image: ${COMPOSE_PROJECT_NAME}-api:${SS_IMAGE_TAG:-local}
+  pull_policy: never
+  networks: [storage]
+  mem_limit: 512m
+
+x-db: &db
+  SS_DB_HOST: db
+  SS_DB_PORT: "5432"
+  SS_DB_NAME: smartsupply_dev
+  SS_STATEMENT_MS: "30000"
+  SS_SNAPSHOT: demo
+
+services:
+  db:
+    <<: *restricted
+    build: ./infrastructure/postgres
+    image: ${COMPOSE_PROJECT_NAME}-db:pg16-alpine
+    pull_policy: never
+    user: "70:70"
+    mem_limit: 768m
+    networks: [storage]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+      - /var/run/postgresql:rw,nosuid,nodev,uid=70,gid=70,mode=3775
+    environment:
+      POSTGRES_DB: smartsupply_dev
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres
+      PGDATA: /var/lib/postgresql/data/pgdata
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --locale=C --encoding=UTF8
+    secrets: [postgres, ss_owner, ss_import, ss_reader]
+    volumes:
+      - pg16_alpine:/var/lib/postgresql/data
+      - ./infrastructure/init.sql:/docker-entrypoint-initdb.d/10-roles.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "smartsupply_dev"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *python
+    build:
+      context: .
+      dockerfile: infrastructure/backend/Dockerfile
+    environment:
+      <<: *db
+      SS_DB_USER: ss_owner
+    secrets:
+      - {source: ss_owner, target: db_password}
+    command: ["python", "migrate.py"]
+    healthcheck: {disable: true}
+    depends_on:
+      db: {condition: service_healthy}
+  seed:
+    <<: *python
+    environment:
+      <<: *db
+      SS_DB_USER: ss_import
+    secrets:
+      - {source: ss_import, target: db_password}
+    command: ["python", "-m", "smartsupply.database", "import", "demo"]
+    healthcheck: {disable: true}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+  api:
+    <<: *python
+    networks: [storage, http]
+    environment:
+      <<: *db
+      SS_DB_USER: ss_reader
+    secrets:
+      - {source: ss_reader, target: db_password}
+    depends_on:
+      db: {condition: service_healthy}
+      seed: {condition: service_completed_successfully}
+  web:
+    <<: *restricted
+    image: ${COMPOSE_PROJECT_NAME}-web:${SS_IMAGE_TAG:-local}
+    build: ./frontend
+    mem_limit: 128m
+    networks: [http, entry]
+    ports: ["127.0.0.1:${SS_WEB_PORT:-8080}:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+
+networks:
+  storage: {internal: true}
+  http: {internal: true}
+  entry: {}
+volumes:
+  pg16_alpine: {}
+secrets:
+  postgres: {file: .local-stack/secrets/postgres}
+  ss_owner: {file: .local-stack/secrets/ss_owner}
+  ss_import: {file: .local-stack/secrets/ss_import}
+  ss_reader: {file: .local-stack/secrets/ss_reader}

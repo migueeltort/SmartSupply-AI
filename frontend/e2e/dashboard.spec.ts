@@ -6,7 +6,8 @@ const real = process.env.SS_E2E === 'uci-v2'
 const sku = real ? '85123A' : '10001'
 const release = real ? 'uci-v2' : 'demo'
 test('inspect the stored release and compare advice with FastAPI', async ({ page, request }, info) => {
-  const dir = '../data/quality/dashboard/' + release + '/' + info.project.name
+  const root = process.env.SS_CONTAINER === '1' ? '../data/container/dashboard/' : '../data/quality/dashboard/'
+  const dir = root + release + '/' + info.project.name
   await mkdir(dir, { recursive: true })
   const capture = async (view: string) => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
@@ -122,3 +123,16 @@ test('inspect the stored release and compare advice with FastAPI', async ({ page
   expect(result.purchase_order).toBe(false)
   await capture('planner')
 })
+
+if (process.env.SS_CONTAINER === '1') {
+  test('direct SPA entry and reload through the local proxy', async ({ page }) => {
+    for (const path of ['/', '/products', '/sales', '/forecasting', '/inventory', '/planner']) {
+      await page.goto(path)
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      await page.reload()
+      await expect(page.getByText('API connected')).toBeVisible()
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      await expect(page.getByRole('alert')).toHaveCount(0)
+    }
+  })
+}

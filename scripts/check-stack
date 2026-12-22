@@ -1,0 +1,142 @@
+#!/bin/bash
+# Exercise only a fresh local project. No volume pruning, external loads or pushes.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+release=${1:-demo}
+case "$release" in
+  demo|uci-v2) ;;
+  *) echo 'Use demo or uci-v2' >&2; exit 2 ;;
+esac
+endpoint=$(docker context inspect --format '{{.Endpoints.docker.Host}}')
+[[ $endpoint == unix://* && ${DOCKER_HOST:-$endpoint} == unix://* ]] || exit 2
+docker info >/dev/null
+scripts/stack-init
+export SS_WEB_PORT=18080 SS_IMAGE_TAG=check
+export COMPOSE_PROJECT_NAME="sscheck-$(openssl rand -hex 6)"
+project=$COMPOSE_PROJECT_NAME
+out="$PWD/.local-stack/$project"
+mkdir "$out"
+echo "Local evidence: $out"
+exec > >(tee "$out/check.log") 2>&1
+files=(-p "$project" -f compose.yaml)
+dc() { docker compose "${files[@]}" "$@"; }
+dc config --format json | python scripts/stack-check.py config demo
+docker compose -p "$project" -f compose.yaml -f compose.uci.yaml config --format json |
+  python scripts/stack-check.py config uci-v2
+if [[ $release == uci-v2 ]]; then files+=(-f compose.uci.yaml); fi
+[[ -z $(dc ps -aq) ]]
+[[ -z $(docker volume ls -q --filter "name=^${project}_pg16_alpine$") ]]
+trap 'dc down --timeout 25' EXIT
+start=$SECONDS
+dc build --pull --no-cache db migrate web
+echo "Build without layer reuse (seconds): $((SECONDS-start))"
+start=$SECONDS
+dc build db migrate web
+echo "Cached build (seconds): $((SECONDS-start))"
+url=http://127.0.0.1:18080
+ready() {
+  for ((i=0;i<300;i++)); do
+    if curl --noproxy '*' -fs --max-time 3 "$url/ready" >/dev/null; then return; fi
+    sleep 1
+  done
+  dc ps -a
+  dc logs --tail 30 api seed migrate web
+  return 1
+}
+start=$SECONDS
+dc up -d --no-build --pull never
+ready
+echo "Fresh volume to readiness (seconds): $((SECONDS-start))"
+python scripts/stack-check.py smoke "$release"
+(cd frontend && SS_E2E="$release" SS_CONTAINER=1 npm run e2e)
+docker stats --no-stream --format '{{json .}}' $(dc ps -q) > "$out/stats.jsonl"
+cat "$out/stats.jsonl"
+dc exec -T db sh -ec 'test "$(id -u):$(id -g)" = 70:70 && ! command -v gosu && ! command -v su-exec'
+dc exec -T db psql -X -v ON_ERROR_STOP=1 -U postgres -d smartsupply_dev <<'SQL'
+DO $$
+BEGIN
+ IF current_setting('server_version_num')::integer / 10000 <> 16
+ OR current_setting('server_encoding') <> 'UTF8'
+ OR (SELECT datcollate FROM pg_database WHERE datname=current_database()) <> 'C'
+ OR (SELECT version_num FROM alembic_version) IS DISTINCT FROM '0001'
+ THEN RAISE EXCEPTION 'Unexpected database compatibility settings'; END IF;
+ IF has_table_privilege('ss_reader','products','INSERT')
+ OR has_table_privilege('ss_import','products','UPDATE')
+ OR has_table_privilege('ss_import','alembic_version','INSERT')
+ OR has_schema_privilege('ss_reader','public','CREATE')
+ OR has_schema_privilege('ss_import','public','CREATE')
+ OR EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ('ss_reader','ss_owner','ss_import')
+           AND (rolsuper OR rolcreatedb OR rolcreaterole))
+ THEN RAISE EXCEPTION 'Unexpected grants'; END IF;
+END $$;
+SQL
+snapshot() {
+  dc exec -T db psql -XAt -U postgres -d smartsupply_dev -v ON_ERROR_STOP=1 \
+    -c 'SELECT snapshot, fingerprint, imported_at FROM snapshots ORDER BY snapshot'
+}
+before=$(snapshot)
+[[ -n "$before" ]]
+dc stop db
+[[ $(curl --noproxy '*' -s --max-time 12 -o /dev/null -w '%{http_code}' "$url/ready") == 503 ]]
+curl --noproxy '*' -fsS "$url/health" >/dev/null
+dc start db
+ready
+dc stop api
+code=$(curl --noproxy '*' --max-time 8 -s -o /dev/null -w '%{http_code}' "$url/ready")
+[[ $code == 502 || $code == 504 ]]
+curl --noproxy '*' -fsS "$url/products" >/dev/null
+start=$SECONDS
+dc restart db
+dc start api
+ready
+echo "DB restart and API recovery (seconds): $((SECONDS-start))"
+dc run --rm --no-deps -T seed > "$out/reimport.json"
+python - "$release" "$out/reimport.json" <<'PY'
+import json,sys
+report=json.load(open(sys.argv[2]))
+total=305 if sys.argv[1]=='demo' else 1054057
+if report["inserted"] or report["updated"] or report["rejected"] or sum(report["unchanged"].values()) != total:
+    raise SystemExit("Reimport mismatch")
+PY
+[[ $(snapshot) == "$before" ]]
+python scripts/stack-check.py smoke "$release"
+for ((i=0;i<30;i++)); do
+  [[ $(dc ps --status running -q | wc -l) -eq 3 ]] &&
+    [[ $(docker inspect --format '{{.State.Health.Status}}' $(dc ps -q) | grep -c '^healthy$') -eq 3 ]] && break
+  sleep 1
+done
+docker inspect $(dc ps -aq) | python scripts/stack-check.py inspect
+# Record exact IDs and scan the running images via tar, never a Docker socket.
+mkdir -p .local-stack/trivy
+scanner=aquasec/trivy:0.76.0
+docker pull "$scanner"
+docker image inspect "$scanner" --format '{{.Id}}' > "$out/scanner.id"
+for s in api web db; do
+  id=$(docker inspect "$(dc ps -q "$s")" --format '{{.Image}}')
+  echo "$id" > "$out/$s.id"
+  docker image inspect "$id" --format '{{.Id}} {{.Size}} bytes'
+  docker image save -o "$out/$s.tar" "$id"
+  scan() {
+    docker run --rm --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
+      -v "$out/$s.tar:/input.tar:ro" -v "$PWD/.local-stack/trivy:/cache" \
+      "$scanner" image --cache-dir /cache --input /input.tar --scanners vuln "$@"
+  }
+  scan --format cyclonedx > "$out/$s.cdx.json"
+  scan --format json > "$out/$s.scan.json"
+  python -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("components") else 1)' "$out/$s.cdx.json"
+done
+python scripts/image-findings.py "$out" > "$out/findings.md"
+# Restore both application images by identity under a separate local tag.
+for s in api web; do
+  docker image load -i "$out/$s.tar"
+  docker image tag "$(cat "$out/$s.id")" "$project-$s:rehearsal"
+done
+export SS_IMAGE_TAG=rehearsal
+dc up --no-build --pull never -d --no-deps --force-recreate api web
+ready
+for s in api web; do
+  [[ $(docker inspect "$(dc ps -q "$s")" --format '{{.Image}}') == "$(cat "$out/$s.id")" ]]
+done
+[[ $(snapshot) == "$before" ]]
+python scripts/stack-check.py smoke "$release"
+python scripts/stack-check.py scan "$out/api.scan.json" "$out/web.scan.json" "$out/db.scan.json"

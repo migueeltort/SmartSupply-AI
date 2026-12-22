@@ -45,7 +45,7 @@ Inventory decisions also require stock on hand, pending deliveries, lead times a
 - **Python 3.12, pip and setuptools** give one installable package with pinned development dependencies. A single supported Python minor keeps local and CI checks comparable. Ruff enforces annotation presence. It does not prove type correctness.
 - **Pandas and NumPy** suit an initial in-memory dataset. Measure memory use before adopting distributed processing. Start with naive forecasts, then scikit-learn and XGBoost for tabular lag features. Consider PyTorch only if time-based validation shows a useful gain relative to compute, latency and maintenance.
 - **PostgreSQL and SQLAlchemy** support versioned study evidence and analytical queries. Use FastAPI for typed HTTP contracts and OpenAPI. React with TypeScript consumes those contracts through a loopback proxy.
-- **GitHub Actions** starts with read-only checks. Defer Docker and Compose until there are multiple runtime dependencies. Choose AWS services only after specifying load, budget, identity boundaries and teardown. No resources are provisioned by this design.
+- **GitHub Actions** starts with read-only checks. Compose coordinates the API, web server, storage and two one-shot jobs. Choose AWS services only after specifying load, budget, identity boundaries and teardown. No resources are provisioned by this design.
 
 ## Inventory replay
 
@@ -75,3 +75,24 @@ The planner owns its mutation controller and validates echoed inputs before
 displaying advice. Static headers protect JSON separately from Swagger UI.
 Sales summaries aggregate per SKU before computing catalog counts.
 See the [quality report](quality.md) for budgets and pending database checks.
+
+## Local container topology
+
+```mermaid
+flowchart LR
+    Browser -->|loopback 8080| Web[Nginx and React]
+    Web -->|internal HTTP| API[FastAPI as ss_reader]
+    API -->|SELECT| DB[(PostgreSQL 16)]
+    Volume[(Persistent volume)] --- DB
+    DB -->|healthy| M[Alembic as ss_owner]
+    M -->|completed| I[Importer as ss_import]
+    I -->|append only| DB
+    I -->|completed| API
+    API -->|ready| Web
+```
+
+The API and both jobs share one image and the existing Python modules.
+The proxy preserves the external host for same-origin checks. Only the
+database network resolves db. The settings allow this exact service name
+alongside loopback. Startup waits for database availability, migration,
+validated import and readiness in order. See the [runbook](containers.md).

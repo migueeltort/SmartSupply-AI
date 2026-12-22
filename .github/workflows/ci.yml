@@ -1,4 +1,4 @@
-name: Python and dashboard checks
+name: Python, dashboard and container checks
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
@@ -53,3 +53,38 @@ jobs:
         run: |
           npx --no-install playwright install --with-deps chromium
           npm run e2e
+
+      - name: Check both npm dependency scopes
+        working-directory: frontend
+        run: |
+          npm audit --omit=dev
+          npm audit
+      - name: Audit pinned Python dependencies in a separate environment
+        run: |
+          python -m venv "$RUNNER_TEMP/auditor"
+          "$RUNNER_TEMP/auditor/bin/python" -m pip install pip-audit==2.10.1
+          "$RUNNER_TEMP/auditor/bin/pip-audit" --strict --no-deps --disable-pip -r requirements-dev.txt -r requirements-ml.txt -r requirements-api.txt -r requirements-http.txt
+      - name: Check local ASGI latency and memory budgets
+        run: python scripts/benchmark.py
+
+  containers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Prepare local probes
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-http.txt -r requirements-web.txt
+          cd frontend
+          npm ci --no-fund --no-audit
+          npx --no-install playwright install --with-deps chromium
+      - name: Build, probe, restart, restore and scan the synthetic stack
+        run: scripts/check-stack demo

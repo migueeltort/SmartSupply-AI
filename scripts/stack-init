@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+umask 077
+dir=.local-stack/secrets
+mkdir -p "$dir"
+chmod 700 "$dir"
+for name in postgres ss_owner ss_import ss_reader; do
+  file="$dir/$name"
+  if [ ! -e "$file" ]; then
+    (set -C; openssl rand -hex 32 | tr -d '\n' > "$file")
+  fi
+  [ ! -L "$file" ] && [ "$(wc -c < "$file")" -eq 64 ] && grep -Eq '^[0-9a-f]{64}$' "$file" || exit 1
+  # The private parent protects host access. Non-root containers bind only their file.
+  chmod 444 "$file"
+done
