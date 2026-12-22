@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router-dom'
 import { ArrowRight, ClipboardList, ShieldCheck } from 'lucide-react'
@@ -38,8 +38,13 @@ export default function Planner() {
   const demo = snapshot === 'demo'
   const [lead, setLead] = useState(1)
   const [problem, setProblem] = useState('')
-  const calculate = useMutation({ mutationFn: (body: Inputs) => request<Advice>(url('/inventory/recommendations'), undefined, body, snapshot) })
-  const invalidate = () => { setProblem(''); calculate.reset() }
+  const pending = useRef<AbortController | null>(null)
+  useEffect(() => () => pending.current?.abort(), [])
+  const calculate = useMutation({
+    mutationFn: ({ body, signal }: { body: Inputs; signal: AbortSignal }) =>
+      request<Advice>(url('/inventory/recommendations'), signal, body, snapshot)
+  })
+  const invalidate = () => { pending.current?.abort(); setProblem(''); calculate.reset() }
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
@@ -52,7 +57,9 @@ export default function Planner() {
     const service = num('service_level')
     if (service <= 0 || service >= 1) return setProblem('Enter a service level strictly between 0 and 1.')
     setProblem('')
-    calculate.mutate({
+    pending.current?.abort()
+    pending.current = new AbortController()
+    const body: Inputs = {
       product_id: sku,
       observation_date,
       policy,
@@ -67,7 +74,8 @@ export default function Planner() {
       shortage_cost: num('shortage_cost'),
       ordering_cost: num('ordering_cost'),
       unit_purchase_cost: num('unit_purchase_cost')
-    })
+    }
+    calculate.mutate({ body, signal: pending.current.signal })
   }
   return <>
     <Heading
@@ -120,10 +128,12 @@ export default function Planner() {
         </form>
       </Panel>
       <Panel title="Order guidance" action={<ShieldCheck size={20} color="#39d9ad" />}>
-        {calculate.data ? <Result advice={calculate.data} /> : <div className="state">
-          <ClipboardList size={34} />
-          {calculate.isPending ? 'Calculating…' : 'Enter your stock position to review the suggested quantity.'}
-        </div>}
+        <div aria-live="polite" aria-atomic="true">
+          {calculate.data ? <Result advice={calculate.data} /> : <div className="state">
+            <ClipboardList size={34} />
+            {calculate.isPending ? 'Calculating…' : 'Enter your stock position to review the suggested quantity.'}
+          </div>}
+        </div>
       </Panel>
     </div>
   </>

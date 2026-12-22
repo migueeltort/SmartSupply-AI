@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Recorded Phase 9 approval and merge in PR #8.
+- Split dashboard routes, deferred hidden sales rows and added bundle and contrast gates.
+- Added advice cancellation, response checks, API headers, grouped sales totals and local benchmark tooling.
+
 - Recorded Phase 8 approval and merge in PR #7.
 - Added a local React dashboard for catalog, sales, forecast studies, inventory scenarios and weekly recommendations.
 - Extended two existing GET resources with optional sales buckets and retrospective weekly outcomes. Added component and browser test definitions.

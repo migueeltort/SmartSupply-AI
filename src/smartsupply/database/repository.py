@@ -86,14 +86,26 @@ class Repository:
         )
 
     def analytics(self, start: date, end: date, sku: str | None) -> dict:
-        stmt = select(
-            func.count().label("observations"),
-            func.count(func.distinct(Sale.product_id)).label("products"),
-            func.sum(Sale.units).label("units"),
+        # Collapse repeated product keys before counting the catalog. Keep
+        # empty-set SUM null and COUNT zero, including absent SKU periods.
+        per_product = select(
+            func.count().label("n"), func.sum(Sale.units).label("units")
         ).where(Sale.snapshot == self.snapshot, Sale.day.between(start, end))
         if sku is not None:
-            stmt = stmt.where(Sale.product_id == sku)
-        return dict(self.db.execute(stmt).mappings().one())
+            per_product = per_product.where(Sale.product_id == sku)
+        groups = per_product.group_by(Sale.product_id).subquery()
+        observations, products, units = self.db.execute(
+            select(
+                func.coalesce(func.sum(groups.c.n), 0),
+                func.count(),
+                func.sum(groups.c.units),
+            )
+        ).one()
+        return dict(
+            observations=int(observations),
+            products=products,
+            units=int(units) if units is not None else None,
+        )
 
     def daily(self, start: date, end: date, sku: str | None) -> dict[date, int]:
         """One bounded read of observed dates for a series or a forecast page."""

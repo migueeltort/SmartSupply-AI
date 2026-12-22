@@ -64,3 +64,14 @@ This separation keeps the expensive work out of interactive requests. A synchron
 Six client routes share one typed HTTP module. React Router keeps the selected SKU in the URL. TanStack Query separates server data by snapshot, resource, filters and page. Local component state holds unsaved inputs. The client avoids downloading entire catalogs or individual forecast panels. It fetches aggregate study collections in bounded pages and fails visibly if the safety limit is exceeded.
 
 The database groups recorded units by day in a single query. FastAPI optionally groups them into seven-day display intervals and attaches realized units to a page of stored forecasts using one additional bounded read. The advice endpoint never receives those outcomes. Existing model selection, simulation and recommendation code stays independent of the view layer. See [the client guide](dashboard.md).
+
+## Quality boundaries
+
+React lazy routes share one chart chunk. An error boundary isolates rendering
+and import failures from navigation. TanStack Query keeps the one-minute
+snapshot cache, propagates abort signals and avoids automatic retries.
+Readiness and release metadata refresh every 30 seconds to detect a switch.
+The planner owns its mutation controller and validates echoed inputs before
+displaying advice. Static headers protect JSON separately from Swagger UI.
+Sales summaries aggregate per SKU before computing catalog counts.
+See the [quality report](quality.md) for budgets and pending database checks.

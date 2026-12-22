@@ -48,8 +48,26 @@ export async function request<T>(path: string, signal?: AbortSignal, body?: Inpu
   const data = await response.json().catch(() => null)
   if (!response.ok || !data) {
     const message = data?.code && typeof data.message === 'string' ? data.message : 'Check the local API and database connection.'
-    throw new Error(message + (data?.request_id ? ' · Request ' + data.request_id.slice(0, 8) : ''))
+    throw new Error(message + (typeof data?.request_id === 'string' ? ' · Request ' + data.request_id.slice(0, 8) : ''))
   }
-  if (snapshot && data.snapshot && data.snapshot !== snapshot) throw new Error('Snapshot changed. Refresh the workspace.')
+  if (snapshot && data.snapshot !== snapshot) throw new Error('Snapshot changed. Refresh the workspace.')
+  const endpoint = path.split('?')[0]
+  const invalid = () => { throw new Error('Unexpected API response. Check the release and retry.') }
+  if (typeof data !== 'object' || Array.isArray(data)) invalid()
+  if (endpoint === '/ready' && data.status !== 'ready') invalid()
+  if (endpoint === '/api/v1/models' &&
+    (!['demo', 'uci-v2'].includes(data.snapshot) || typeof data.reference !== 'string' ||
+      !Array.isArray(data.models) || !data.models.every((m: unknown) => typeof m === 'string'))) invalid()
+  if (/^\/api\/v1\/(products|products\/[^/]+\/(sales|forecasts)|models\/evaluations|inventory\/(scenarios|simulations))$/.test(endpoint) &&
+    (!Array.isArray(data.items) || typeof data.has_more !== 'boolean' || (snapshot && !data.snapshot))) invalid()
+  if (endpoint.endsWith('/analytics/sales') &&
+    (!Number.isInteger(data.observations) || !Number.isInteger(data.products) ||
+      (path.includes('bucket=') && !Array.isArray(data.series)))) invalid()
+  if (body && (data.snapshot !== snapshot || data.product_id !== body.product_id ||
+    data.observation_date !== body.observation_date || data.policy !== body.policy ||
+    data.purchase_order !== false || data.simulated !== true || data.model !== 'MA28' ||
+    Object.entries(body).some(([field, value]) => data[field] !== value) ||
+    !Number.isSafeInteger(data.recommended_order_quantity) || data.recommended_order_quantity < 0 ||
+    !Array.isArray(data.assumptions))) invalid()
   return data as T
 }

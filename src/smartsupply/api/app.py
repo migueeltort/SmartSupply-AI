@@ -51,6 +51,21 @@ class Boundary:
                 message["headers"].append(
                     (b"x-request-id", scope["request_id"].encode())
                 )
+                message["headers"].extend(
+                    [
+                        (b"x-content-type-options", b"nosniff"),
+                        (b"x-frame-options", b"DENY"),
+                        (b"referrer-policy", b"no-referrer"),
+                        (b"cache-control", b"no-store"),
+                    ]
+                )
+                if scope["path"].startswith("/api/"):
+                    message["headers"].append(
+                        (
+                            b"content-security-policy",
+                            b"default-src 'none'; frame-ancestors 'none'",
+                        )
+                    )
             await send(message)
 
         try:
@@ -79,10 +94,21 @@ class Boundary:
         request = Request(scope, receive)
         host = request.headers.get("host", "")
         origin = request.headers.get("origin")
+        if (
+            len(request.headers.getlist("host")) != 1
+            or len(request.headers.getlist("origin")) > 1
+        ):
+            await error(scope, 400, "headers", "Ambiguous request headers")(
+                scope, receive, send
+            )
+            return
         if not re.fullmatch(r"(127\.0\.0\.1|localhost)(:[0-9]{1,5})?", host):
             await error(scope, 400, "host", "Local host required")(scope, receive, send)
             return
-        if origin and origin not in (self.origin, "http://" + host):
+        if "origin" in request.headers and origin not in (
+            self.origin,
+            "http://" + host,
+        ):
             await error(scope, 403, "origin", "Origin denied")(scope, receive, send)
             return
         if len(scope["query_string"]) > 2048 or len(scope["path"]) > 256:

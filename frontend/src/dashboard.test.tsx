@@ -88,7 +88,7 @@ describe('dashboard contracts', () => {
   })
   it('retains a case-sensitive product search', async () => {
     const fetcher = open('/products', u => u.pathname.endsWith('15056bl') ?
-      { product_id: '15056bl', first_seen: '2011-01-01', abc: 'C' } : noRows)
+      { snapshot: 'demo', product_id: '15056bl', first_seen: '2011-01-01', abc: 'C' } : noRows)
     await userEvent.type(await screen.findByLabelText('Product ID'), '15056bl{Enter}')
     expect(await screen.findByRole('heading', { name: 'Product 15056bl' })).toBeVisible()
     expect(fetcher.mock.calls.some(([p]) => p === '/api/v1/products/15056bl')).toBe(true)
@@ -129,6 +129,7 @@ describe('dashboard contracts', () => {
       ...JSON.parse(String(init?.body)),
       snapshot: 'demo',
       model: 'MA28',
+      simulated: true, purchase_order: false,
       fallback: true,
       assumptions: ['Illustrative stock'],
       forecast_units: 7,
@@ -163,7 +164,7 @@ describe('dashboard contracts', () => {
     expect(screen.getByLabelText('Stock on order')).not.toHaveAttribute('readonly')
   })
   it('does not request backwards ranges', async () => {
-    const fetcher = open('/sales', () => ({ series: [], products: 0, observations: 0, units: null }))
+    const fetcher = open('/sales', () => ({ snapshot: 'demo', series: [], products: 0, observations: 0, units: null }))
     await screen.findByText(/No recorded sales/)
     const before = fetcher.mock.calls.length
     fireEvent.change(screen.getByLabelText('From'), { target: { value: '2011-12-09' } })
@@ -176,4 +177,76 @@ describe('dashboard contracts', () => {
     expect(await screen.findByText(/No stored predictions/)).toBeVisible()
     expect(fetcher.mock.calls.some(([p]) => p.includes('study=example&model=MA28&include_actual=true'))).toBe(true)
   })
+})
+
+describe('quality gates', () => {
+  it.each(['/', '/products', '/sales', '/forecasting', '/inventory', '/planner'])(
+    'provides a main heading and named controls on %s', async path => {
+      open(path, u => u.pathname.endsWith('/analytics/sales') ?
+        { snapshot: 'demo', series: [], products: 0, observations: 0, units: null } : noRows)
+      await screen.findByRole('heading', { level: 1 })
+      await waitFor(() => expect(screen.queryByText(/Loading snapshot/)).toBeNull())
+      expect(screen.getByRole('main')).toHaveFocus()
+      expect(screen.queryByRole('alert')).toBeNull()
+      for (const control of document.querySelectorAll('button, input, select, a, table')) {
+        expect(control).toHaveAccessibleName()
+      }
+    })
+  it('rejects malformed catalog pages and recovers', async () => {
+    let bad = true
+    open('/products', () => bad ? { ...noRows, items: null } : noRows)
+    expect(await screen.findByRole('alert')).toHaveTextContent('Unexpected API response')
+    bad = false
+    await userEvent.click(screen.getByText('Try again'))
+    expect(await screen.findByText(/No products/)).toBeVisible()
+  })
+  it('renders an API error as text', async () => {
+    open('/products', () => Response.json({ code: 'error', message: '<b>offline</b>' }, { status: 503 }))
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('<b>offline</b>')
+    expect(alert.querySelector('b')).toBeNull()
+  })
+  it('aborts in-flight guidance when stock changes', async () => {
+    let pending: AbortSignal | undefined
+    open('/planner', (_, init) => new Promise(resolve => {
+      pending = init?.signal ?? undefined
+      pending?.addEventListener('abort', () => resolve({ snapshot: 'demo' }))
+    }))
+    const input = await screen.findByLabelText('Stock on hand')
+    await userEvent.type(input, '3')
+    await userEvent.click(screen.getByRole('button', { name: /Calculate/ }))
+    await waitFor(() => expect(pending?.aborted).toBe(false))
+    await userEvent.type(input, '0')
+    await waitFor(() => expect(pending?.aborted).toBe(true))
+    expect(screen.queryByText('Replenishment suggested')).toBeNull()
+    expect(screen.getByRole('button', { name: /Calculate/ })).toBeEnabled()
+  })
+  it('rejects guidance that echoes a different inventory position input', async () => {
+    open('/planner', (_, init) => ({
+      ...JSON.parse(String(init?.body)), snapshot: 'demo', simulated: true, model: 'MA28',
+      purchase_order: false, assumptions: [], recommended_order_quantity: 1, inventory_on_hand: 8
+    }))
+    await userEvent.type(await screen.findByLabelText('Stock on hand'), '4')
+    await userEvent.click(screen.getByRole('button', { name: /Calculate/ }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Unexpected API response')
+  })
+})
+
+it('mounts the accessible sales table only while expanded', async ({ onTestFinished }) => {
+  const bounds = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+    .mockReturnValue(new DOMRect(0, 0, 500, 250))
+  onTestFinished(() => { bounds.mockRestore() })
+  const fetcher = open('/sales', () => ({
+    snapshot: 'demo', products: 1, observations: 1, units: 12,
+    series: [{ start: '2011-09-15', end: '2011-09-15', units: 12, observed_days: 1 }]
+  }))
+  const toggle = await screen.findByText('View recorded values')
+  const count = fetcher.mock.calls.length
+  expect(document.querySelector('table')).toBeNull()
+  await userEvent.click(toggle)
+  const table = await screen.findByRole('table', { name: 'Gross bookings by interval' })
+  expect(within(table).getByRole('cell', { name: '12' })).toBeVisible()
+  await userEvent.click(toggle)
+  await waitFor(() => expect(document.querySelector('table')).toBeNull())
+  expect(fetcher.mock.calls.length).toBe(count)
 })

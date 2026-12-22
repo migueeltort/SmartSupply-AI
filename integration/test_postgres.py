@@ -197,3 +197,24 @@ def test_observed_series_by_product_and_catalog(server: Engine) -> None:
         assert len(catalog) == 7 and sum(catalog.values()) == 21
         assert sum(repo.daily(start, end, "10001").values()) == 7
         assert repo.daily(start, end, "absent") == {}
+
+
+@pytest.mark.parametrize("sku", [None, "10001", "absent"])
+def test_period_aggregation_matches_distinct(server: Engine, sku: str | None) -> None:
+    start, end = date(2011, 9, 16), date(2011, 9, 22)
+    with reader(server, "demo") as repo:
+        reference = (
+            repo.db.execute(
+                text(
+                    "SELECT count(*) observations, "
+                    "count(DISTINCT product_id) products, "
+                    "sum(units) units FROM daily_sales WHERE snapshot='demo' "
+                    "AND day BETWEEN :start AND :end "
+                    "AND (CAST(:sku AS text) IS NULL OR product_id=:sku)"
+                ),
+                dict(start=start, end=end, sku=sku),
+            )
+            .mappings()
+            .one()
+        )
+        assert repo.analytics(start, end, sku) == dict(reference)
