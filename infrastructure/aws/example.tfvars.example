@@ -1,0 +1,7 @@
+# Deliberately invalid until reviewed. Never put credentials here.
+account_id   = "REPLACE_WITH_APPROVED_ACCOUNT"
+ami          = "REPLACE_WITH_VERIFIED_AMI"
+review_by    = "YYYY-MM-DD"
+email        = "REPLACE_LOCALLY"
+budget_usd   = 15
+enable_https = false

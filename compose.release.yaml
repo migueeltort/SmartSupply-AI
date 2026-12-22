@@ -1,0 +1,23 @@
+# Use only after approval with compose.yaml and compose.edge.yaml.
+x-logs: &logs
+  driver: local
+  options: {max-size: "5m", max-file: "3"}
+x-api: &api
+  image: ${SS_API_IMAGE:?Required API digest}
+  logging: *logs
+x-web: &web
+  image: ${SS_WEB_IMAGE:?Required web digest}
+  logging: *logs
+  restart: unless-stopped
+services:
+  db:
+    image: ${SS_DB_IMAGE:?Required database digest}
+    logging: *logs
+    restart: unless-stopped
+  migrate: *api
+  seed: *api
+  api:
+    <<: *api
+    restart: unless-stopped
+  web: *web
+  edge: *web

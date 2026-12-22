@@ -1,0 +1,30 @@
+#!/bin/bash
+# Isolate state, provider configuration, credentials and Terraform input files.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+case "$(uname -s)-$(uname -m)" in
+  Darwin-x86_64) platform=darwin_amd64; sha=367dfc3fd689db10817f96cede1f737c88300f34e5a783c90cb9874973031832 ;;
+  Linux-x86_64) platform=linux_amd64; sha=4a24b18865d9419ba7882567cb7429dd1525b3e2029a9e38f612d476ba8c3dea ;;
+  *) echo "Unsupported platform for the pinned Terraform CLI" >&2; exit 1 ;;
+esac
+umask 077
+mkdir -p .local-stack
+dir=$(mktemp -d "$PWD/.local-stack/validate.XXXXXXXX")
+zip="$PWD/.local-stack/terraform_1.14.4_$platform.zip"
+if [[ ! -f "$zip" ]]; then
+  curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 "https://releases.hashicorp.com/terraform/1.14.4/${zip##*/}" -o "$dir/download"
+  printf '%s  %s\n' "$sha" "$dir/download" | shasum -a 256 -c -
+  mv "$dir/download" "$zip"
+fi
+printf '%s  %s\n' "$sha" "$zip" | shasum -a 256 -c -
+unzip -q "$zip" terraform -d "$dir"
+mkdir "$dir/tests"
+cp infrastructure/aws/*.tf infrastructure/aws/.terraform.lock.hcl "$dir/"
+cp infrastructure/aws/tests/*.tftest.hcl "$dir/tests/"
+cd "$dir"
+tf() { env -i HOME="$dir" PATH="/usr/bin:/bin" CHECKPOINT_DISABLE=1 AWS_EC2_METADATA_DISABLED=true TF_IN_AUTOMATION=1 "$dir/terraform" "$@"; }
+tf fmt -recursive -check -diff
+tf init -input=false -backend=false -lockfile=readonly
+tf validate
+tf test
+echo "Validated with the versioned provider lock in: $dir"

@@ -70,3 +70,12 @@ manifest.json
 
 # Local container credentials and verification reports
 /.local-stack/
+
+# Private cloud inputs, saved plans and local tools
+*.tfvars.json
+*.tfplan
+*.tfplan.*
+.terraformrc
+terraform.rc
+crash*.log
+/infrastructure/aws/private/

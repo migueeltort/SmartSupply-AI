@@ -1,6 +1,6 @@
 # SmartSupply AI development roadmap
 
-Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 closed with [PR #1](https://github.com/migueeltort/SmartSupply-AI/pull/1) at `bc803dd`. See the [full audit](docs/phase-2-audit.md). Phase 3 closed with [PR #2](https://github.com/migueeltort/SmartSupply-AI/pull/2) at `e71786b`. Phase 4 closed with [PR #3](https://github.com/migueeltort/SmartSupply-AI/pull/3) at `646545d`. Phase 5 closed with [PR #4](https://github.com/migueeltort/SmartSupply-AI/pull/4) at `5d7d3ba`. Phase 6 closed with [PR #5](https://github.com/migueeltort/SmartSupply-AI/pull/5) at `81f7b14`. The [evaluation plan](docs/model-evaluation-plan.md) and [final study](docs/model-evaluation.md) document the decision to retain MA28. Phase 7 closed with [PR #6](https://github.com/migueeltort/SmartSupply-AI/pull/6) at `7f0ed33`. Phase 8 closed with [PR #7](https://github.com/migueeltort/SmartSupply-AI/pull/7) at `91b84fd`. Phase 9 closed with [PR #8](https://github.com/migueeltort/SmartSupply-AI/pull/8) at `d6bca74`. Phase 10 closed with [PR #9](https://github.com/migueeltort/SmartSupply-AI/pull/9) at `5dd4173`. Phase 11 is in progress. Phases 12–13 are planned. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
+Phase 1 is complete. [Verified foundation workflow](https://github.com/migueeltort/SmartSupply-AI/actions/runs/50641343315). Phase 2 closed with [PR #1](https://github.com/migueeltort/SmartSupply-AI/pull/1) at `bc803dd`. See the [full audit](docs/phase-2-audit.md). Phase 3 closed with [PR #2](https://github.com/migueeltort/SmartSupply-AI/pull/2) at `e71786b`. Phase 4 closed with [PR #3](https://github.com/migueeltort/SmartSupply-AI/pull/3) at `646545d`. Phase 5 closed with [PR #4](https://github.com/migueeltort/SmartSupply-AI/pull/4) at `5d7d3ba`. Phase 6 closed with [PR #5](https://github.com/migueeltort/SmartSupply-AI/pull/5) at `81f7b14`. The [evaluation plan](docs/model-evaluation-plan.md) and [final study](docs/model-evaluation.md) document the decision to retain MA28. Phase 7 closed with [PR #6](https://github.com/migueeltort/SmartSupply-AI/pull/6) at `7f0ed33`. Phase 8 closed with [PR #7](https://github.com/migueeltort/SmartSupply-AI/pull/7) at `91b84fd`. Phase 9 closed with [PR #8](https://github.com/migueeltort/SmartSupply-AI/pull/8) at `d6bca74`. Phase 10 closed with [PR #9](https://github.com/migueeltort/SmartSupply-AI/pull/9) at `5dd4173`. Phase 11 closed with [PR #10](https://github.com/migueeltort/SmartSupply-AI/pull/10) at `237d06a`. Phase 12A passed the local rehearsal and awaits release checks and PR review. Phase 12B requires separate authorization. Record evidence for every acceptance criterion before closing a phase. Obtain the author's approval before advancing.
 
 ## Phase 1: Project Foundation
 
@@ -102,9 +102,11 @@ See the [quality report](docs/quality.md). The owner confirmed 191 checks and cl
 - **Dependencies** — Phase 10 quality gates and a working Docker engine.
 - **Acceptance** — A fresh checkout starts the stack with documented commands. Smoke tests reach UI and API. Failed checks block releases. An identified image can be restored in a rehearsal.
 
-See the [local container runbook](docs/containers.md). Image builds, runtime checks, scans and recovery evidence remain required.
+See the [local container runbook](docs/containers.md). The owner confirmed both CI jobs. See the [206 local test executions and scan limits](docs/image-review.md).
 
 ## Phase 12: AWS Deployment
+
+[Phase 12A](docs/aws.md) covers local design, guardrails and rehearsal only. Phase 12B is pending budget and deployment approval.
 
 - **Objective** — Demonstrate a controlled cloud deployment.
 - **Tasks** — Estimate costs, obtain explicit approval before resource creation, define least-privilege roles, configure secrets, alerts, logs and rollback. Deploy and tear down an approved environment.

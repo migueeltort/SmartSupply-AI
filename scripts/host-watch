@@ -1,0 +1,15 @@
+#!/bin/bash
+# Linux operator probe. Run locally on the intended demo host, never from HTTP.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+state=healthy
+dc() { docker compose -p ssportfolio -f compose.yaml -f compose.edge.yaml -f compose.release.yaml "$@"; }
+curl --noproxy '*' -fsS --max-time 10 http://127.0.0.1:8080/ready >/dev/null || state=unready
+dc exec -T db pg_isready -q -h 127.0.0.1 -U postgres -d smartsupply_dev || state=database
+dc exec -T edge wget -q -T 3 -O /dev/null http://127.0.0.1:8181/check || state=gateway
+disk=$(df -P /var/lib/docker | awk 'NR==2 {gsub(/%/,"",$5); print $5}')
+memory=$(awk '/^MemTotal:/ {total=$2} /^MemAvailable:/ {available=$2} END {print int(100-100*available/total)}' /proc/meminfo)
+(( disk < 80 )) || state=disk
+(( memory < 85 )) || state=memory
+printf '{"state":"%s","disk_pct":%d,"memory_pct":%d}\n' "$state" "$disk" "$memory"
+[[ "$state" == healthy ]]

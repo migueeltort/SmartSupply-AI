@@ -96,3 +96,11 @@ The proxy preserves the external host for same-origin checks. Only the
 database network resolves db. The settings allow this exact service name
 alongside loopback. Startup waits for database availability, migration,
 validated import and readiness in order. See the [runbook](containers.md).
+
+## Proposed cloud boundary
+
+[Phase 12A](aws.md) retains the modular monolith and local-only defaults.
+An optional TLS proxy admits synthetic data requests to the existing web
+gateway. PostgreSQL and FastAPI stay off public ports. The [operator
+runbook](aws-operations.md) separates image publication, host provisioning
+and public access. None has been executed in AWS.

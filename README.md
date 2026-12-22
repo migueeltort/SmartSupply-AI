@@ -2,7 +2,7 @@
 
 SmartSupply AI uses UCI Online Retail transactions to investigate a planning question. How many gross units will customers order for each known product over the next seven days?
 
-**Phase 11 in progress · [Container runbook](docs/containers.md) · [Quality and performance](docs/quality.md) · [Interactive dashboard](docs/dashboard.md)**
+**[Phase 12A · AWS design, not deployed](docs/aws.md) · [Container runbook](docs/containers.md) · [Quality and performance](docs/quality.md) · [Interactive dashboard](docs/dashboard.md)**
 
 Trace gross bookings from a case-sensitive SKU lookup to a weekly forecast and a simulated replenishment recommendation. The React workspace also compares forecast studies and the cost and service trade-offs of five inventory policies.
 
@@ -71,7 +71,7 @@ A modular monolith keeps business logic in one Python package. The API and batch
 | Machine learning | NumPy, pandas, scikit-learn, XGBoost on CPU and optional local Joblib exports |
 | Local backend | PostgreSQL 16, SQLAlchemy 2, Alembic, Psycopg 3, FastAPI, Pydantic, Uvicorn, HTTPX |
 | Local client | React, TypeScript, Vite, React Router, TanStack Query and Recharts |
-| Delivery (planned) | Compose, CI/CD and a cost-reviewed AWS deployment |
+| Delivery | Docker Compose, GitHub Actions and a proposed Terraform deployment |
 
 ## Project structure
 
@@ -221,7 +221,7 @@ Tests launch the installed package in an isolated interpreter from a temporary d
 3. **Phases 7–9** — Simulate inventory policies and expose results through the database, API and dashboard.
 4. **Phases 10–13** — Harden, package, deploy with approval and publish reproducible evidence.
 
-See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 8 closed with PR #7. Phase 9 closed with PR #8. Phase 10 closed with PR #9. Phase 11 awaits container verification and review. Further model selection needs a new evaluation period.
+See [all 13 phases and acceptance criteria](ROADMAP.md). Phase 8 closed with PR #7. Phase 9 closed with PR #8. Phase 10 closed with PR #9. Phase 11 closed with PR #10. Phase 12A passed a local synthetic TLS rehearsal. Release checks and CI are pending. Deployment requires separate approval. Further model selection needs a new evaluation period.
 
 ## Author
 

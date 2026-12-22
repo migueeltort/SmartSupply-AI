@@ -1,0 +1,23 @@
+# Synthetic only. A second process uses the same reviewed Nginx image for TLS.
+services:
+  edge:
+    image: ${COMPOSE_PROJECT_NAME}-web:${SS_IMAGE_TAG:-local}
+    pull_policy: never
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777"]
+    pids_limit: 64
+    mem_limit: 64m
+    networks: [entry]
+    depends_on:
+      web: {condition: service_healthy}
+    ports: ["${SS_TLS_BIND:-127.0.0.1:18443}:8443"]
+    volumes:
+      - "${SS_TLS_DIR:?Specify private TLS directory}:/run/edge:ro"
+    command: ["-c", "/run/edge/nginx.conf", "-g", "daemon off;"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "3", "-O", "/dev/null", "http://127.0.0.1:8181/check"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
